@@ -724,29 +724,18 @@ catch (InvalidOperationException)
         </button>
       </div>
       <pre><code class="language-csharp">string[] colors = { &quot;Red&quot;, &quot;Green&quot;, &quot;Blue&quot; };
+
 // --- Successful Case ---
 string secondColor = colors.ElementAt(1);
-Console.WriteLine($&quot;The element at index 1 is: {secondColor}&quot;); // Output:
-Green
+Console.WriteLine($&quot;The element at index 1 is: {secondColor}&quot;); // Output: Green
+
 // --- Unsuccessful Case ---
 // The valid indices are 0, 1, and 2. Index 5 is out of bounds.
 string nonExistentColor = colors.ElementAtOrDefault(5);
-// 'nonExistentColor' will be null (the default for string), no exception is
-thrown.
-Console.WriteLine($&quot;The element at index 5 is: {nonExistentColor ?? &quot;Not</code></pre>
-    </div>
-  
-<p>Found&quot;}&quot;); // Output: Not Found</p>
+// 'nonExistentColor' will be null (the default for string), no exception is thrown.
+Console.WriteLine($&quot;The element at index 5 is: {nonExistentColor ?? &quot;Not Found&quot;}&quot;); // Output: Not Found
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">try
+try
 {
     // This call will throw an exception.
     string errorColor = colors.ElementAt(5);

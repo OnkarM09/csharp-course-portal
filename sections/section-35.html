@@ -478,8 +478,8 @@ public class OldUser
     </div>
   
 <p>This is boilerplate for simply taking constructor parameters and making them available as properties. While record types addressed this, their value-based equality semantics weren't always desired for classes.</p>
-    <h3 id="sec-35-lec-1-primary-constructors-in-classes-syntax">Syntax</h3>
-<p>and Behavior in C# 12: With primary constructors, you declare parameters directly after the class name, similar to records:</p>
+    <h3 id="sec-35-lec-1-primary-constructors-in-classes-syntax">Syntax and Behavior in C# 12:</h3>
+<p>With primary constructors, you declare parameters directly after the class name, similar to records:</p>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -581,8 +581,8 @@ public class NewUser(string name, int age)
 // Console.WriteLine(livingRoomSensor.GetStatus());// livingRoomSensor.UpdateReading(23.1);// Console.WriteLine(livingRoomSensor.GetStatus());</code></pre>
     </div>
   
-    <h3 id="sec-35-lec-1-primary-constructors-in-classes-example">Example</h3>
-<p>2: Chaining with Secondary Constructors</p>
+    <h3 id="sec-35-lec-1-primary-constructors-in-classes-example">Example 2: Chaining with Secondary Constructors</h3>
+<p></p>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -625,8 +625,8 @@ public class NewUser(string name, int age)
 // defaultProduct.DisplayProduct();</code></pre>
     </div>
   
-    <h3 id="sec-35-lec-1-primary-constructors-in-classes-example">Example</h3>
-<p>3: Using Primary Constructor Parameters in Methods and Instance Members</p>
+    <h3 id="sec-35-lec-1-primary-constructors-in-classes-example">Example 3: Using Primary Constructor Parameters in Methods and Instance</h3>
+<p>Members</p>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -733,8 +733,8 @@ int[] evens = [2, 4, 6];</code></pre>
       <li><strong>Empty Collection:</strong> List&lt;int&gt; emptyList = []; // Creates an empty List&lt;int&gt; int[] emptyArray = []; // Creates an empty int[]</li>
     </ul>
     <h3 id="sec-35-lec-2-collection-expressions-real-world-examples">Real-World Examples</h3>
-    <h3 id="sec-35-lec-2-collection-expressions-example">Example</h3>
-<p>1: Creating and Combining Different Collections</p>
+    <h3 id="sec-35-lec-2-collection-expressions-example">Example 1: Creating and Combining Different Collections</h3>
+<p></p>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -784,17 +784,19 @@ using System.Collections.Generic;</code></pre>
         // Creating a HashSet
         HashSet&lt;int&gt; uniqueNumbers = [1, 2, 3, 2, 4]; // Set will contain {1, 2, 3,
         4}
-        Console.WriteLine($&quot;Unique Numbers: [{string.Join(&quot;, &quot;,uniqueNumbers)}]&quot;);Console.WriteLine(&quot;\n--- Collection Expressions Demo Finished ---&quot;);
+        Console.WriteLine($&quot;Unique Numbers: [{string.Join(&quot;, &quot;,uniqueNumbers)}]&quot;);
+        Console.WriteLine(&quot;\n--- Collection Expressions Demo Finished ---&quot;);
     }
-    // Call from Main:
-    // public static void Main(string[] args)
-    // {
-        // 	CollectionExpressionsDemo.RunExamples();
-        // }</code></pre>
+}
+// Call from Main:
+// public static void Main(string[] args)
+// {
+//     CollectionExpressionsDemo.RunExamples();
+// }</code></pre>
     </div>
   
-    <h3 id="sec-35-lec-2-collection-expressions-example">Example</h3>
-<p>2: Usage in Method Parameters and Return Types Collection expressions make method calls more concise when passing collections. C#</p>
+    <h3 id="sec-35-lec-2-collection-expressions-example">Example 2: Usage in Method Parameters and Return Types Collection expre</h3>
+<p>ssions make method calls more concise when passing collections. C#</p>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -923,8 +925,8 @@ var greet = (string name = &quot;Guest&quot;) =&gt; Console.WriteLine($&quot;Hel
     // }</code></pre>
     </div>
   
-    <h3 id="sec-35-lec-3-default-parameters-in-lambda-expressions-example">Example</h3>
-<p>2: Event Handling (Conceptual Example) While often handled by method overloads, this demonstrates how a lambda assigned to a delegate could use default parameters.</p>
+    <h3 id="sec-35-lec-3-default-parameters-in-lambda-expressions-example">Example 2: Event Handling (Conceptual Example) While often handled by m</h3>
+<p>ethod overloads, this demonstrates how a lambda assigned to a delegate could use default parameters.</p>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -996,8 +998,8 @@ public static class EventHandlingDemo
       <li><strong>Reduced readability:</strong> Complex type signatures can obscure the intent of the code.</li>
       <li><strong>Maintenance overhead:</strong> If the complex type definition changed, you'd have to update every instance of its usage.</li>
     </ul>
-    <h3 id="sec-35-lec-4-alias-any-type-example">Example</h3>
-<p>of old way (pre-C# 12):</p>
+    <h3 id="sec-35-lec-4-alias-any-type-example">Example: Legacy Approach</h3>
+<p></p>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -1033,8 +1035,8 @@ person)
 }</code></pre>
     </div>
   
-    <h3 id="sec-35-lec-4-alias-any-type-syntax">Syntax</h3>
-<p>and Behavior in C# 12: The syntax for aliasing remains the same, but the types you can alias are now greatly expanded:</p>
+    <h3 id="sec-35-lec-4-alias-any-type-syntax">Syntax and Behavior in C# 12:</h3>
+<p>The syntax for aliasing remains the same, but the types you can alias are now greatly expanded:</p>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -1116,8 +1118,8 @@ public class OrderProcessor
 // new OrderProcessor().DisplayOrderInfo();</code></pre>
     </div>
   
-    <h3 id="sec-35-lec-4-alias-any-type-example">Example</h3>
-<p>2: Aliasing Array and Generic Collection Types</p>
+    <h3 id="sec-35-lec-4-alias-any-type-example">Example 2: Aliasing Array and Generic Collection Types</h3>
+<p></p>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -1176,8 +1178,8 @@ public class ConfigurationManager
 // new ConfigurationManager().ShowConfiguration();</code></pre>
     </div>
   
-    <h3 id="sec-35-lec-4-alias-any-type-example">Example</h3>
-<p>3: Aliasing Pointer Types (Requires unsafe context)</p>
+    <h3 id="sec-35-lec-4-alias-any-type-example">Example 3: Aliasing Pointer Types (Requires unsafe context)</h3>
+<p></p>
 
     <div class="code-block-container">
       <div class="code-header">

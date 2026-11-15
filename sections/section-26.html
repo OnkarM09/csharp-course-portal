@@ -1178,8 +1178,8 @@ Console.WriteLine($&quot;s1 is null or whitespace?</code></pre>
 <p>While C# and its LINQ library provide many high-level, convenient methods for string manipulation, interviewers often ask you to solve string problems using basic loops. This isn't because you would do it this way in daily work, but because it tests your fundamental problem-solving skills, your logical thinking, and your ability to handle edge cases manually.</p>
 <p>A string can be treated like a read-only array of characters (char). Length. This makes the for loop a perfect tool for low-level string manipulation.</p>
 <p>This lecture covers a comprehensive set of classic interview problems solved using this fundamental approach. Category 1: Basic Manipulation &amp; Counting These examples cover fundamental iteration and conditional logic.</p>
-    <h3 id="sec-26-lec-20-strings-with-for-loop-example">Example</h3>
-<p>1: Count a Specific Character</p>
+    <h3 id="sec-26-lec-20-strings-with-for-loop-example">Example 1: Count a Specific Character</h3>
+<p></p>
     <ul>
       <li><strong>Task:</strong> Write a function to count how many times a specific character appears in a string.</li>
       <li><strong>Logic:</strong> Initialize a counter to zero. Loop through each character of the string. In each iteration, if the character at the current index matches the target character, increment the counter.</li>
@@ -1248,8 +1248,8 @@ vowelCount, out int consonantCount)
 }</code></pre>
     </div>
   
-    <h3 id="sec-26-lec-20-strings-with-for-loop-example">Example</h3>
-<p>3: Extract All Digits from a String Task: Write a function that takes a string and returns a new string containing only the digits found in the original. Logic: Use a StringBuilder for efficient string building. Iterate through the input string. IsDigit() method to check if it's a number. If it is, append it to the StringBuilder.</p>
+    <h3 id="sec-26-lec-20-strings-with-for-loop-example">Example 3: Extract All Digits from a String Task: Write a function that</h3>
+<p>takes a string and returns a new string containing only the digits found in the original. Logic: Use a StringBuilder for efficient string building. Iterate through the input string. IsDigit() method to check if it's a number. If it is, append it to the StringBuilder.</p>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -1275,8 +1275,8 @@ vowelCount, out int consonantCount)
     </div>
   
 <p>Category 2: Reversing &amp; Palindromes These examples test classic algorithmic patterns.</p>
-    <h3 id="sec-26-lec-20-strings-with-for-loop-example">Example</h3>
-<p>4: Reverse a String Manually Task: Write a function that returns a new string with its characters in reverse order. Logic: The most efficient way is to iterate through the original string from back to front and build a new string using a StringBuilder.</p>
+    <h3 id="sec-26-lec-20-strings-with-for-loop-example">Example 4: Reverse a String Manually Task: Write a function that return</h3>
+<p>s a new string with its characters in reverse order. Logic: The most efficient way is to iterate through the original string from back to front and build a new string using a StringBuilder.</p>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -1298,8 +1298,8 @@ vowelCount, out int consonantCount)
 }</code></pre>
     </div>
   
-    <h3 id="sec-26-lec-20-strings-with-for-loop-example">Example</h3>
-<p>5: Check for a Palindrome Task: Write a function that returns true if a string is a palindrome (reads the same forwards and backwards). Logic: Use a &quot;two-pointer&quot; approach. One pointer starts at the beginning (left) and one starts at the end (right).</p>
+    <h3 id="sec-26-lec-20-strings-with-for-loop-example">Example 5: Check for a Palindrome Task: Write a function that returns t</h3>
+<p>rue if a string is a palindrome (reads the same forwards and backwards). Logic: Use a &quot;two-pointer&quot; approach. One pointer starts at the beginning (left) and one starts at the end (right).</p>
 <p>Compare the characters at each pointer. If they don't match, it's not a palindrome. If they do, move both pointers one step closer to the middle and repeat until they cross.</p>
 
     <div class="code-block-container">
@@ -1328,8 +1328,8 @@ vowelCount, out int consonantCount)
 }</code></pre>
     </div>
   
-    <h3 id="sec-26-lec-20-strings-with-for-loop-example">Example</h3>
-<p>6: Check if Two Strings are Anagrams Task: Determine if two strings are anagrams of each other (i.e., they contain the same characters in different orders, like &quot;listen&quot; and &quot;silent&quot;). Logic: A common approach is to use frequency count arrays. If both strings have the same counts of each character, they are anagrams.</p>
+    <h3 id="sec-26-lec-20-strings-with-for-loop-example">Example 6: Check if Two Strings are Anagrams Task: Determine if two str</h3>
+<p>ings are anagrams of each other (i.e., they contain the same characters in different orders, like &quot;listen&quot; and &quot;silent&quot;). Logic: A common approach is to use frequency count arrays. If both strings have the same counts of each character, they are anagrams.</p>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -1366,8 +1366,8 @@ vowelCount, out int consonantCount)
     </div>
   
 <p>Category 3: Character Frequency &amp; Duplicates These examples test your ability to use helper data structures to track information.</p>
-    <h3 id="sec-26-lec-20-strings-with-for-loop-example">Example</h3>
-<p>7: Find the Most Frequent Character Task: Find the character that appears most often in a string. Logic: Use a frequency map (an integer array) to store the count for each possible character. Iterate through the string once to populate the map, then iterate through the map to find the character with the highest count. public char FindMostFrequentCharacter(string input)</p>
+    <h3 id="sec-26-lec-20-strings-with-for-loop-example">Example 7: Find the Most Frequent Character Task: Find the character th</h3>
+<p>at appears most often in a string. Logic: Use a frequency map (an integer array) to store the count for each possible character. Iterate through the string once to populate the map, then iterate through the map to find the character with the highest count. public char FindMostFrequentCharacter(string input)</p>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -1427,8 +1427,8 @@ vowelCount, out int consonantCount)
 }</code></pre>
     </div>
   
-    <h3 id="sec-26-lec-20-strings-with-for-loop-example">Example</h3>
-<p>9: Find the First Non-Repeated Character Task: Find the first character in a string that does not repeat itself anywhere</p>
+    <h3 id="sec-26-lec-20-strings-with-for-loop-example">Example 9: Find the First Non-Repeated Character Task: Find the first c</h3>
+<p>haracter in a string that does not repeat itself anywhere</p>
 
     <div class="code-block-container">
       <div class="code-header">

@@ -1676,8 +1676,8 @@ public static void ContinuationWithResult()
 <p>TaskContinuationOptions (Crucial for Control): This enum provides powerful options to control when and how the continuation task executes based on the antecedent's completion status. This is very important for robust error handling and conditional logic in task workflows. Option Description None (Default) The continuation executes when the antecedent completes, regardless of its final status (Success, Faulted, Canceled).</p>
 <p>OnlyOnRanToCompletion The continuation executes only if the antecedent task completes successfully (no exceptions, not canceled). OnlyOnFaulted The continuation executes only if the antecedent task completed due to an unhandled exception. OnlyOnCanceled The continuation executes only if the antecedent task was canceled.</p>
 <p>, faulted or canceled). , ran to completion or was canceled). , ran to completion or faulted). AttachedToParent The continuation task is implicitly a child of its parent, meaning the parent will wait for it.</p>
-    <h3 id="sec-32-lec-10-continuation-chain-task-continuewith-example">Example</h3>
-<p>with TaskContinuationOptions:</p>
+    <h3 id="sec-32-lec-10-continuation-chain-task-continuewith-example">Example with TaskContinuationOptions</h3>
+<p></p>
 
     <div class="code-block-container">
       <div class="code-header">

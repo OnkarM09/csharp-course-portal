@@ -1043,8 +1043,8 @@ generator.CreateReport(</code></pre>
 <p>Method overloading is a form of compile-time polymorphism. When you call an overloaded method, the C# compiler analyzes the arguments you have provided (the number of arguments and their types) and, at compile time, determines the &quot;best&quot; overloaded version to call. This process is called overload resolution.</p>
 <p>If the compiler cannot find an exact match or an unambiguous best match through implicit conversions, it will produce a compile-time error. Why and When to Use It The goal of overloading is to provide a more flexible and intuitive API for a class. It allows you to create a single, memorable method name (like Add or Log) that can perform the same logical operation on different sets or types of data, without forcing the developer to remember different method names for each variation.</p>
 <p>WriteLine() method is a perfect real-world example; it has many overloads to handle printing strings, integers, doubles, booleans, and so on. Common Examples</p>
-    <h3 id="sec-6-lec-10-method-overloading-example">Example</h3>
-<p>1: A Calculator with different Add methods C#</p>
+    <h3 id="sec-6-lec-10-method-overloading-example">Example 1: A Calculator with different Add methods C#</h3>
+<p></p>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -1093,8 +1093,8 @@ Calculator calc = new Calculator();</code></pre>
     </div>
   
 <p>calc.Add(5, 10.2); // Calls Overload 3, because the int '5' can be safely converted to a double.</p>
-    <h3 id="sec-6-lec-10-method-overloading-example">Example</h3>
-<p>2: A CreateUser method with different inputs C#</p>
+    <h3 id="sec-6-lec-10-method-overloading-example">Example 2: A CreateUser method with different inputs C#</h3>
+<p></p>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -1140,8 +1140,8 @@ Calculator calc = new Calculator();</code></pre>
       <li>When you need to create a method that swaps the values of two variables.</li>
       <li>When you want to swap which objects two reference variables are pointing to. Common Examples</li>
     </ul>
-    <h3 id="sec-6-lec-11-parameter-modifiers-ref-example">Example</h3>
-<p>1: Swapping Two Integers (Classic Use Case) C#</p>
+    <h3 id="sec-6-lec-11-parameter-modifiers-ref-example">Example 1: Swapping Two Integers (Classic Use Case) C#</h3>
+<p></p>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -1418,8 +1418,8 @@ Console.WriteLine(&quot;New value at index 2: &quot; + robbie._memoryBanks[2]); 
     </ol>
     <h3 id="sec-6-lec-16-parameter-modifiers-params-when-to-use-it">When to Use It</h3>
 <p>Use params when it is more convenient or intuitive for the user of your method to provide a list of items rather than an array. It's perfect for aggregate functions, formatting utilities, or any method that logically operates on a collection of similar items. WriteLine(). Common Examples</p>
-    <h3 id="sec-6-lec-16-parameter-modifiers-params-example">Example</h3>
-<p>1: A flexible Sum method C#</p>
+    <h3 id="sec-6-lec-16-parameter-modifiers-params-example">Example 1: A flexible Sum method C#</h3>
+<p></p>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -1463,8 +1463,8 @@ int[] myNumbers = { 1, 1, 2, 3, 5, 8 };</code></pre>
     </div>
   
 <p>int sum5 = calc.Sum(myNumbers); // Processing 6 numbers. sum5 is 20</p>
-    <h3 id="sec-6-lec-16-parameter-modifiers-params-example">Example</h3>
-<p>2: A simple logger C#</p>
+    <h3 id="sec-6-lec-16-parameter-modifiers-params-example">Example 2: A simple logger C#</h3>
+<p></p>
 
     <div class="code-block-container">
       <div class="code-header">

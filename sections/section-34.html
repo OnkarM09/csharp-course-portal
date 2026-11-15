@@ -470,8 +470,8 @@
 <p>Raw string literals are a new string literal format introduced in C# 11 that significantly simplifies working with strings containing special characters, multiple lines, or embedded code (like JSON, XML, or regular expressions). They eliminate the need for cumbersome escape sequences, making the string content much more readable and closer to its intended literal form. Problem Solved:</p>
     <h3 id="sec-34-lec-2-raw-string-literals-before-c-11">Before C# 11</h3>
 <p>, if you wanted to include special characters like backslashes (\), quotes (&quot;), or newlines (\n) directly in a string, you had to use escape sequences. For multi-line strings, you often had to concatenate multiple lines or use @ verbatim string literals, which still required escaping double quotes.</p>
-    <h3 id="sec-34-lec-2-raw-string-literals-example">Example</h3>
-<p>of old way: string json1 = &quot;{\n \&quot;name\&quot;: \&quot;Alice\&quot;,\n \&quot;age\&quot;: 30\n}&quot;; // Requires escaping newlines and quotes</p>
+    <h3 id="sec-34-lec-2-raw-string-literals-example">Example: Legacy Approach</h3>
+<p>string json1 = &quot;{\n \&quot;name\&quot;: \&quot;Alice\&quot;,\n \&quot;age\&quot;: 30\n}&quot;; // Requires escaping newlines and quotes</p>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -487,8 +487,8 @@
     </div>
   
 <p>This becomes very unreadable with complex JSON, XML, SQL queries, or regular expressions.</p>
-    <h3 id="sec-34-lec-2-raw-string-literals-syntax">Syntax</h3>
-<p>of Raw String Literals: Raw string literals start and end with at least three double-quote characters (&quot;&quot;&quot;).</p>
+    <h3 id="sec-34-lec-2-raw-string-literals-syntax">Syntax of Raw String Literals:</h3>
+<p>Raw string literals start and end with at least three double-quote characters (&quot;&quot;&quot;).</p>
     <ul>
       <li><strong>No Escaping:</strong> Inside the delimiters, all characters (including newlines and double quotes) are interpreted literally. You don't need \ or &quot;&quot; for escaping.</li>
       <li><strong>Indentation:</strong> The content's indentation relative to the closing delimiter is removed. This allows you to indent your raw string literal cleanly within your code without that indentation being part of the string itself.</li>
@@ -525,8 +525,8 @@
     </div>
   
 <p>Notice how the leading whitespace before &quot;This is&quot; is automatically removed because it aligns with the closing &quot;&quot;&quot;.</p>
-    <h3 id="sec-34-lec-2-raw-string-literals-example">Example</h3>
-<p>with Embedded Quotes:</p>
+    <h3 id="sec-34-lec-2-raw-string-literals-example">Example with Embedded Quotes</h3>
+<p></p>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -546,8 +546,8 @@ Console.WriteLine(json);
 // Output is exactly the JSON as written, no escapes needed.</code></pre>
     </div>
   
-    <h3 id="sec-34-lec-2-raw-string-literals-example">Example</h3>
-<p>with Interpolation and Literal Curly Braces: If your string contains curly braces that are not for interpolation, or if you need to use specific interpolation formatting:</p>
+    <h3 id="sec-34-lec-2-raw-string-literals-example">Example with Interpolation and Literal Curly Braces:</h3>
+<p>If your string contains curly braces that are not for interpolation, or if you need to use specific interpolation formatting:</p>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -595,8 +595,8 @@ doubled {{ and }}</code></pre>
 Console.WriteLine(&quot;\n--- Interpolation 2 ---&quot;);Console.WriteLine(template);</code></pre>
     </div>
   
-    <h3 id="sec-34-lec-2-raw-string-literals-example">Example</h3>
-<p>with Delimiter Length Adjustment: If your string content itself contains &quot;&quot;&quot;, you need to use a longer delimiter:</p>
+    <h3 id="sec-34-lec-2-raw-string-literals-example">Example with Delimiter Length Adjustment:</h3>
+<p>If your string content itself contains &quot;&quot;&quot;, you need to use a longer delimiter:</p>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -888,8 +888,8 @@ memory&quot;, &quot;details&quot; });
 message&quot; });</code></pre>
     </div>
   
-    <h3 id="sec-34-lec-3-list-pattern-example">Example</h3>
-<p>3: Processing Data Streams / Protocols Imagine a simple byte array representing a network packet header.</p>
+    <h3 id="sec-34-lec-3-list-pattern-example">Example 3: Processing Data Streams / Protocols Imagine a simple byte ar</h3>
+<p>ray representing a network packet header.</p>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -944,8 +944,8 @@ header
       <li><strong>Placement:</strong> A list pattern can contain at most one slice pattern (..). You cannot have [.., _, ..] because it would be ambiguous.</li>
       <li><strong>Supported Types:</strong> Slice patterns work with types that can be &quot;sliced&quot; in a meaningful way, primarily Array, List&lt;T&gt;, Span&lt;T&gt;, ReadOnlySpan&lt;T&gt;, and types that are &quot;sliceable&quot; by convention for pattern matching. Illustrative Examples:</li>
     </ul>
-    <h3 id="sec-34-lec-4-slice-pattern-example">Example</h3>
-<p>1: Basic Slice Pattern (Ignoring Middle Elements)</p>
+    <h3 id="sec-34-lec-4-slice-pattern-example">Example 1: Basic Slice Pattern (Ignoring Middle Elements)</h3>
+<p></p>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -1053,8 +1053,8 @@ int[] shortNumbers = { 5, 6 };</code></pre>
 }</code></pre>
     </div>
   
-    <h3 id="sec-34-lec-4-slice-pattern-example">Example</h3>
-<p>2: Capturing a Slice</p>
+    <h3 id="sec-34-lec-4-slice-pattern-example">Example 2: Capturing a Slice</h3>
+<p></p>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -1139,8 +1139,8 @@ string[] logLine = { &quot;INFO&quot;, &quot;2023-01-01&quot;, &quot;10:00:00&qu
 
     <h2 id="sec-34-lec-5-var-pattern">5. Var Pattern</h2>
 <p>The var pattern is a relatively small but useful enhancement in C# 11 that allows you to use the var keyword in a pattern matching context where it was previously not permitted, specifically within a property pattern. Problem Solved / Enhancement: Prior to C# 11, if you wanted to deconstruct an object using a property pattern and assign a property's value to a new variable, you had to explicitly state the type of the property, even if that type was obvious or you didn't strictly need to specify it.</p>
-    <h3 id="sec-34-lec-5-var-pattern-example">Example</h3>
-<p>of old way (pre C# 11):</p>
+    <h3 id="sec-34-lec-5-var-pattern-example">Example: Legacy Approach</h3>
+<p></p>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -1218,8 +1218,8 @@ Product p = new(&quot;Laptop&quot;, 1200.50m);
 <p>What the var pattern really does (in broader pattern matching context): The var pattern, when used in general pattern matching (not just property patterns), is an unconditional pattern. It always succeeds and captures the value of the matched expression into a new local variable.</p>
 <p>Its type is implicitly the type of the expression being matched. It's equivalent to a declaration pattern (Type variableName) where Type is var.</p>
     <h3 id="sec-34-lec-5-var-pattern-example">Example: s:</h3>
-    <h3 id="sec-34-lec-5-var-pattern-example">Example</h3>
-<p>1: Using var in Property Patterns</p>
+    <h3 id="sec-34-lec-5-var-pattern-example">Example 1: Using var in Property Patterns</h3>
+<p></p>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -1259,8 +1259,8 @@ public static void ProcessOrder(Order order)
 // ProcessOrder(new Order { OrderId = 2, CustomerName = &quot;Bob&quot;, TotalAmount = 200.00m, OrderDate = DateTime.Now.AddDays(-5), Status = &quot;Shipped&quot; });</code></pre>
     </div>
   
-    <h3 id="sec-34-lec-5-var-pattern-example">Example</h3>
-<p>2: Combining var Pattern with List Pattern and other patterns While var in property patterns is new, the var pattern has existed in other contexts. This example shows its use in various pattern matching scenarios.</p>
+    <h3 id="sec-34-lec-5-var-pattern-example">Example 2: Combining var Pattern with List Pattern and other patterns W</h3>
+<p>hile var in property patterns is new, the var pattern has existed in other contexts. This example shows its use in various pattern matching scenarios.</p>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -1503,8 +1503,8 @@ result in a compile-time error, clearly demonstrating their file-local scope.</c
       <li><strong>Default Constructors:</strong> If a type has a required member but no explicit constructor, the compiler will generate a default parameterless constructor. However, this default constructor will not initialize the required member, meaning you must use an object initializer when creating an instance.</li>
     </ul>
     <h3 id="sec-34-lec-7-required-members-example">Example: Scenarios:</h3>
-    <h3 id="sec-34-lec-7-required-members-example">Example</h3>
-<p>1: Basic Usage with Class</p>
+    <h3 id="sec-34-lec-7-required-members-example">Example 1: Basic Usage with Class</h3>
+<p></p>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -1562,15 +1562,16 @@ public static class RequiredMembersDemo
         &quot;charlie@example.com&quot; };
         Console.WriteLine(&quot;\nRequired Members Demo Finished.&quot;);
     }
-    // Call from Main:
-    // public static void Main(string[] args)
-    // {
-        // 	RequiredMembersDemo.RunExamples();
-        // }</code></pre>
+}
+// Call from Main:
+// public static void Main(string[] args)
+// {
+//     RequiredMembersDemo.RunExamples();
+// }</code></pre>
     </div>
   
-    <h3 id="sec-34-lec-7-required-members-example">Example</h3>
-<p>2: Required Members in Structs C# 11 also introduces auto-default structs (next section), which work well with required members.</p>
+    <h3 id="sec-34-lec-7-required-members-example">Example 2: Required Members in Structs C# 11 also introduces auto-defau</h3>
+<p>lt structs (next section), which work well with required members.</p>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -1602,8 +1603,8 @@ public static class RequiredStructDemo
 }</code></pre>
     </div>
   
-    <h3 id="sec-34-lec-7-required-members-example">Example</h3>
-<p>3: Inheritance with Required Members</p>
+    <h3 id="sec-34-lec-7-required-members-example">Example 3: Inheritance with Required Members</h3>
+<p></p>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -1688,8 +1689,8 @@ public static class RequiredInheritanceDemo
     </ul>
     <h3 id="sec-34-lec-8-auto-default-structs-syntax">Syntax: and Behavior:</h3>
 <p>There's no new keyword; it's a change in how the compiler handles struct initialization.</p>
-    <h3 id="sec-34-lec-8-auto-default-structs-example">Example</h3>
-<p>1: Parameterless Constructor in Structs (C# 11+)</p>
+    <h3 id="sec-34-lec-8-auto-default-structs-example">Example 1: Parameterless Constructor in Structs (C# 11+)</h3>
+<p></p>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -1751,8 +1752,8 @@ public static class AutoDefaultStructsDemo
     <ul>
       <li>Point3D p3 = new Point3D { X = 5, Z = 15, Label = &quot;Custom&quot; }; uses an object initializer. Y is not set here, so it automatically defaults to 0.</li>
     </ul>
-    <h3 id="sec-34-lec-8-auto-default-structs-example">Example</h3>
-<p>2: Interaction with required Members The required members feature (discussed previously) works synergistically with auto-default structs. If a struct has required members, they must still be explicitly initialized, either in a constructor or an object initializer, overriding the auto-defaulting behavior for those specific members.</p>
+    <h3 id="sec-34-lec-8-auto-default-structs-example">Example 2: Interaction with required Members The required members featu</h3>
+<p>re (discussed previously) works synergistically with auto-default structs. If a struct has required members, they must still be explicitly initialized, either in a constructor or an object initializer, overriding the auto-defaulting behavior for those specific members.</p>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -1851,8 +1852,8 @@ public static class AutoDefaultAndRequiredStructsDemo
 }</code></pre>
     </div>
   
-    <h3 id="sec-34-lec-9-ref-fields-key-characteristics-and-rules">Key Characteristics and Rules</h3>
-<p>of ref Fields:</p>
+    <h3 id="sec-34-lec-9-ref-fields-key-characteristics-and-rules">Key Characteristics and Rules of ref Fields</h3>
+<p></p>
     <ol>
       <li><strong>Must be in a ref struct:</strong> ref fields are only allowed within ref struct types. They cannot be used in regular structs or classes.</li>
       <li><strong>ref readonly:</strong> You can declare a ref readonly field, meaning the reference itself can be reassigned (if not also readonly), but the data it points to cannot be modified through this field.</li>
