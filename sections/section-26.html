@@ -1211,7 +1211,7 @@ Console.WriteLine($&quot;s1 is null or whitespace?</code></pre>
 }</code></pre>
     </div>
   
-    <h3 id="sec-26-lec-20-strings-with-for-loop-example">Example: 2: Count Vowels and Consonants</h3>
+    <h3 id="sec-26-lec-20-strings-with-for-loop-example-2">Example: 2: Count Vowels and Consonants</h3>
 <p>Task: Write a function that counts the number of vowels and consonants in a string. Logic: Iterate through the string. For each character, first check if it's a letter.</p>
 <p>If it is, then check if it's one of the vowels (a, e, i, o, u). If so, increment the vowel counter; otherwise, increment the consonant counter. It's best practice to convert the character to lowercase first to simplify the vowel check.</p>
 
@@ -1248,7 +1248,7 @@ vowelCount, out int consonantCount)
 }</code></pre>
     </div>
   
-    <h3 id="sec-26-lec-20-strings-with-for-loop-example">Example 3: Extract All Digits from a String Task: Write a function that</h3>
+    <h3 id="sec-26-lec-20-strings-with-for-loop-example-3">Example 3: Extract All Digits from a String Task: Write a function that</h3>
 <p>takes a string and returns a new string containing only the digits found in the original. Logic: Use a StringBuilder for efficient string building. Iterate through the input string. IsDigit() method to check if it's a number. If it is, append it to the StringBuilder.</p>
 
     <div class="code-block-container">
@@ -1275,7 +1275,7 @@ vowelCount, out int consonantCount)
     </div>
   
 <p>Category 2: Reversing &amp; Palindromes These examples test classic algorithmic patterns.</p>
-    <h3 id="sec-26-lec-20-strings-with-for-loop-example">Example 4: Reverse a String Manually Task: Write a function that return</h3>
+    <h3 id="sec-26-lec-20-strings-with-for-loop-example-4">Example 4: Reverse a String Manually Task: Write a function that return</h3>
 <p>s a new string with its characters in reverse order. Logic: The most efficient way is to iterate through the original string from back to front and build a new string using a StringBuilder.</p>
 
     <div class="code-block-container">
@@ -1298,7 +1298,7 @@ vowelCount, out int consonantCount)
 }</code></pre>
     </div>
   
-    <h3 id="sec-26-lec-20-strings-with-for-loop-example">Example 5: Check for a Palindrome Task: Write a function that returns t</h3>
+    <h3 id="sec-26-lec-20-strings-with-for-loop-example-5">Example 5: Check for a Palindrome Task: Write a function that returns t</h3>
 <p>rue if a string is a palindrome (reads the same forwards and backwards). Logic: Use a &quot;two-pointer&quot; approach. One pointer starts at the beginning (left) and one starts at the end (right).</p>
 <p>Compare the characters at each pointer. If they don't match, it's not a palindrome. If they do, move both pointers one step closer to the middle and repeat until they cross.</p>
 
@@ -1328,7 +1328,7 @@ vowelCount, out int consonantCount)
 }</code></pre>
     </div>
   
-    <h3 id="sec-26-lec-20-strings-with-for-loop-example">Example 6: Check if Two Strings are Anagrams Task: Determine if two str</h3>
+    <h3 id="sec-26-lec-20-strings-with-for-loop-example-6">Example 6: Check if Two Strings are Anagrams Task: Determine if two str</h3>
 <p>ings are anagrams of each other (i.e., they contain the same characters in different orders, like &quot;listen&quot; and &quot;silent&quot;). Logic: A common approach is to use frequency count arrays. If both strings have the same counts of each character, they are anagrams.</p>
 
     <div class="code-block-container">
@@ -1366,7 +1366,7 @@ vowelCount, out int consonantCount)
     </div>
   
 <p>Category 3: Character Frequency &amp; Duplicates These examples test your ability to use helper data structures to track information.</p>
-    <h3 id="sec-26-lec-20-strings-with-for-loop-example">Example 7: Find the Most Frequent Character Task: Find the character th</h3>
+    <h3 id="sec-26-lec-20-strings-with-for-loop-example-7">Example 7: Find the Most Frequent Character Task: Find the character th</h3>
 <p>at appears most often in a string. Logic: Use a frequency map (an integer array) to store the count for each possible character. Iterate through the string once to populate the map, then iterate through the map to find the character with the highest count. public char FindMostFrequentCharacter(string input)</p>
 
     <div class="code-block-container">
@@ -1399,7 +1399,7 @@ vowelCount, out int consonantCount)
 }</code></pre>
     </div>
   
-    <h3 id="sec-26-lec-20-strings-with-for-loop-example">Example: 8: Remove Duplicate Characters</h3>
+    <h3 id="sec-26-lec-20-strings-with-for-loop-example-8">Example: 8: Remove Duplicate Characters</h3>
 <p>Task: Return a new string with all duplicate characters removed (e.g., &quot;programming&quot; becomes &quot;progamin&quot;). Logic: Iterate through the input string. Use a HashSet&lt;char&gt; to keep track of characters you have already &quot;seen&quot; and added to your result. A HashSet provides an extremely fast Contains check.</p>
 
     <div class="code-block-container">
@@ -1427,7 +1427,7 @@ vowelCount, out int consonantCount)
 }</code></pre>
     </div>
   
-    <h3 id="sec-26-lec-20-strings-with-for-loop-example">Example 9: Find the First Non-Repeated Character Task: Find the first c</h3>
+    <h3 id="sec-26-lec-20-strings-with-for-loop-example-9">Example 9: Find the First Non-Repeated Character Task: Find the first c</h3>
 <p>haracter in a string that does not repeat itself anywhere</p>
 
     <div class="code-block-container">
@@ -1478,7 +1478,7 @@ vowelCount, out int consonantCount)
     </div>
   
 <p>Category 4: Word &amp; Sentence Manipulation These examples test your ability to break a problem down into smaller steps.</p>
-    <h3 id="sec-26-lec-20-strings-with-for-loop-example">Example</h3>
+    <h3 id="sec-26-lec-20-strings-with-for-loop-example-10">Example</h3>
 <p>10: Reverse the Order of Words in a Sentence Task: Given &quot;the quick brown fox&quot;, return &quot;fox brown quick the&quot;. Logic: This is not a simple character reversal. First, split the string into an array of words. Then, iterate through that array backwards, appending each word to a StringBuilder.</p>
 
     <div class="code-block-container">
@@ -1506,7 +1506,7 @@ vowelCount, out int consonantCount)
 }</code></pre>
     </div>
   
-    <h3 id="sec-26-lec-20-strings-with-for-loop-example">Example</h3>
+    <h3 id="sec-26-lec-20-strings-with-for-loop-example-11">Example</h3>
 <p>11: Capitalize the First Letter of Each Word Task: Convert a string to &quot;title case&quot; where the first letter of each word is capitalized. Logic: Split the sentence into an array of words. Loop through the array.</p>
 <p>For each word, create a new word string by taking the first character, converting it to uppercase, and appending the rest of the word's substring. Join the modified words back together.</p>
 
@@ -1533,7 +1533,7 @@ vowelCount, out int consonantCount)
 }</code></pre>
     </div>
   
-    <h3 id="sec-26-lec-20-strings-with-for-loop-example">Example</h3>
+    <h3 id="sec-26-lec-20-strings-with-for-loop-example-12">Example</h3>
 <p>12: Find the Longest Word in a Sentence Task: Find and return the longest word from a given sentence. Logic: Split the sentence into an array of words. Initialize a variable longestWord to an empty string.</p>
 <p>Loop through the words array. In each iteration, if the current word's length is greater than the length of longestWord, update longestWord.</p>
 
@@ -1562,7 +1562,7 @@ vowelCount, out int consonantCount)
     </div>
   
 <p>Category 5: Advanced String Logic These examples mimic more difficult interview challenges.</p>
-    <h3 id="sec-26-lec-20-strings-with-for-loop-example">Example</h3>
+    <h3 id="sec-26-lec-20-strings-with-for-loop-example-13">Example</h3>
 <p>13: String to Integer (atoi) Task: Manually implement the int.Parse method without using built-in parsing functions. Logic: This is complex. You need to handle optional leading whitespace, an optional sign (+ or -), and then build the number digit by digit while checking for overflow.</p>
 
     <div class="code-block-container">
@@ -1598,7 +1598,7 @@ public int Atoi(string s)
 }</code></pre>
     </div>
   
-    <h3 id="sec-26-lec-20-strings-with-for-loop-example">Example</h3>
+    <h3 id="sec-26-lec-20-strings-with-for-loop-example-14">Example</h3>
 <p>IndexOf to find the starting index of a substring (needle) within a larger string (haystack). Logic: Use nested loops. The outer loop iterates through the haystack. The inner loop starts from the current outer loop position and checks if the characters match the needle sequentially.</p>
 
     <div class="code-block-container">
@@ -1633,7 +1633,7 @@ public int Atoi(string s)
 }</code></pre>
     </div>
   
-    <h3 id="sec-26-lec-20-strings-with-for-loop-example">Example</h3>
+    <h3 id="sec-26-lec-20-strings-with-for-loop-example-15">Example</h3>
 <p>15: Validate an IP Address String Task: Check if a string is a valid IPv4 address (e.g., &quot;192.168.1.1&quot;). Logic: An IP address must have four parts separated by three dots. Each part must be a number between 0 and 255 and cannot have leading zeros (unless it's just &quot;0&quot;).</p>
 
     <div class="code-block-container">
@@ -1786,7 +1786,7 @@ You cannot add two DateTime objects together. Instead, you add a TimeSpan</code>
     </div>
   
 <p>to a DateTime, or you use the built-in Add... methods. Since DateTime is a value type, these methods are immutable; they return a new DateTime object with the result and do not modify the original.</p>
-    <h3 id="sec-26-lec-23-date-subtraction-and-addition-example">Example</h3>
+    <h3 id="sec-26-lec-23-date-subtraction-and-addition-example-2">Example</h3>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -2249,59 +2249,59 @@ Key: {key}, Value: {value}&quot;); }</code></pre>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-26-lec-20-strings-with-for-loop-example" class="toc-link">Example: 2: Count Vowels and Conson</a>
+        <a href="#sec-26-lec-20-strings-with-for-loop-example-2" class="toc-link">Example: 2: Count Vowels and Conson</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-26-lec-20-strings-with-for-loop-example" class="toc-link">Example</a>
+        <a href="#sec-26-lec-20-strings-with-for-loop-example-3" class="toc-link">Example 3: Extract All Digits from a String Task: Write a function that</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-26-lec-20-strings-with-for-loop-example" class="toc-link">Example</a>
+        <a href="#sec-26-lec-20-strings-with-for-loop-example-4" class="toc-link">Example 4: Reverse a String Manually Task: Write a function that return</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-26-lec-20-strings-with-for-loop-example" class="toc-link">Example</a>
+        <a href="#sec-26-lec-20-strings-with-for-loop-example-5" class="toc-link">Example 5: Check for a Palindrome Task: Write a function that returns t</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-26-lec-20-strings-with-for-loop-example" class="toc-link">Example</a>
+        <a href="#sec-26-lec-20-strings-with-for-loop-example-6" class="toc-link">Example 6: Check if Two Strings are Anagrams Task: Determine if two str</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-26-lec-20-strings-with-for-loop-example" class="toc-link">Example</a>
+        <a href="#sec-26-lec-20-strings-with-for-loop-example-7" class="toc-link">Example 7: Find the Most Frequent Character Task: Find the character th</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-26-lec-20-strings-with-for-loop-example" class="toc-link">Example: 8: Remove Duplicate Charac</a>
+        <a href="#sec-26-lec-20-strings-with-for-loop-example-8" class="toc-link">Example: 8: Remove Duplicate Charac</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-26-lec-20-strings-with-for-loop-example" class="toc-link">Example</a>
+        <a href="#sec-26-lec-20-strings-with-for-loop-example-9" class="toc-link">Example 9: Find the First Non-Repeated Character Task: Find the first c</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-26-lec-20-strings-with-for-loop-example" class="toc-link">Example</a>
+        <a href="#sec-26-lec-20-strings-with-for-loop-example-10" class="toc-link">Example</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-26-lec-20-strings-with-for-loop-example" class="toc-link">Example</a>
+        <a href="#sec-26-lec-20-strings-with-for-loop-example-11" class="toc-link">Example</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-26-lec-20-strings-with-for-loop-example" class="toc-link">Example</a>
+        <a href="#sec-26-lec-20-strings-with-for-loop-example-12" class="toc-link">Example</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-26-lec-20-strings-with-for-loop-example" class="toc-link">Example</a>
+        <a href="#sec-26-lec-20-strings-with-for-loop-example-13" class="toc-link">Example</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-26-lec-20-strings-with-for-loop-example" class="toc-link">Example</a>
+        <a href="#sec-26-lec-20-strings-with-for-loop-example-14" class="toc-link">Example</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-26-lec-20-strings-with-for-loop-example" class="toc-link">Example</a>
+        <a href="#sec-26-lec-20-strings-with-for-loop-example-15" class="toc-link">Example</a>
       </li>
     
       <li class="toc-item ">
@@ -2337,7 +2337,7 @@ Key: {key}, Value: {value}&quot;); }</code></pre>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-26-lec-23-date-subtraction-and-addition-example" class="toc-link">Example</a>
+        <a href="#sec-26-lec-23-date-subtraction-and-addition-example-2" class="toc-link">Example</a>
       </li>
     
       <li class="toc-item ">

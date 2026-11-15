@@ -581,7 +581,7 @@ public class NewUser(string name, int age)
 // Console.WriteLine(livingRoomSensor.GetStatus());// livingRoomSensor.UpdateReading(23.1);// Console.WriteLine(livingRoomSensor.GetStatus());</code></pre>
     </div>
   
-    <h3 id="sec-35-lec-1-primary-constructors-in-classes-example">Example 2: Chaining with Secondary Constructors</h3>
+    <h3 id="sec-35-lec-1-primary-constructors-in-classes-example-2">Example 2: Chaining with Secondary Constructors</h3>
 <p></p>
 
     <div class="code-block-container">
@@ -625,7 +625,7 @@ public class NewUser(string name, int age)
 // defaultProduct.DisplayProduct();</code></pre>
     </div>
   
-    <h3 id="sec-35-lec-1-primary-constructors-in-classes-example">Example 3: Using Primary Constructor Parameters in Methods and Instance</h3>
+    <h3 id="sec-35-lec-1-primary-constructors-in-classes-example-3">Example 3: Using Primary Constructor Parameters in Methods and Instance</h3>
 <p>Members</p>
 
     <div class="code-block-container">
@@ -771,6 +771,9 @@ using System.Collections.Generic;</code></pre>
         // Combining arrays with spread element
         int[] topScores = [95, 98];
         int[] allScores = [.. scores, .. topScores, 100];
+        Console.WriteLine(        // Combining arrays with spread element
+        int[] topScores = [95, 98];
+        int[] allScores = [.. scores, .. topScores, 100];
         Console.WriteLine($&quot;All Scores: [{string.Join(&quot;, &quot;, allScores)}]&quot;); // [90, 85,
         92, 78, 95, 98, 100]
         // Combining lists or arrays into a new List
@@ -783,7 +786,49 @@ using System.Collections.Generic;</code></pre>
         Console.WriteLine($&quot;Greeting Span: {new string(greeting)}&quot;);
         // Creating a HashSet
         HashSet&lt;int&gt; uniqueNumbers = [1, 2, 3, 2, 4]; // Set will contain {1, 2, 3,
-        4}
+        4}quot;All Scores: [{string.Join(&quot;, &quot;, allScores)}]&quot;); // Output: [90, 85, 92, 78, 95, 98, 100]
+
+        // Combining lists or arrays into a new List
+        List&lt;string&gt; moreFruits = [&quot;Date&quot;, &quot;Elderberry&quot;];
+        List&lt;string&gt; fullFruitList = [.. fruits, &quot;Grape&quot;, .. moreFruits];
+        Console.WriteLine(        // Combining arrays with spread element
+        int[] topScores = [95, 98];
+        int[] allScores = [.. scores, .. topScores, 100];
+        Console.WriteLine($&quot;All Scores: [{string.Join(&quot;, &quot;, allScores)}]&quot;); // [90, 85,
+        92, 78, 95, 98, 100]
+        // Combining lists or arrays into a new List
+        List&lt;string&gt; moreFruits = [&quot;Date&quot;, &quot;Elderberry&quot;];
+        List&lt;string&gt; fullFruitList = [.. fruits, &quot;Grape&quot;, .. moreFruits];
+        Console.WriteLine($&quot;Full Fruit List: [{string.Join(&quot;, &quot;, fullFruitList)}]&quot;); //
+        [Apple, Banana, Cherry, Grape, Date, Elderberry]
+        // Creating a Span&lt;char&gt; from literal values
+        Span&lt;char&gt; greeting = ['H', 'e', 'l', 'l', 'o'];
+        Console.WriteLine($&quot;Greeting Span: {new string(greeting)}&quot;);
+        // Creating a HashSet
+        HashSet&lt;int&gt; uniqueNumbers = [1, 2, 3, 2, 4]; // Set will contain {1, 2, 3,
+        4}quot;Full Fruit List: [{string.Join(&quot;, &quot;, fullFruitList)}]&quot;); // Output: [Apple, Banana, Cherry, Grape, Date, Elderberry]
+
+        // Creating a Span&lt;char&gt; from literal values
+        Span&lt;char&gt; greeting = ['H', 'e', 'l', 'l', 'o'];
+        Console.WriteLine(        // Combining arrays with spread element
+        int[] topScores = [95, 98];
+        int[] allScores = [.. scores, .. topScores, 100];
+        Console.WriteLine($&quot;All Scores: [{string.Join(&quot;, &quot;, allScores)}]&quot;); // [90, 85,
+        92, 78, 95, 98, 100]
+        // Combining lists or arrays into a new List
+        List&lt;string&gt; moreFruits = [&quot;Date&quot;, &quot;Elderberry&quot;];
+        List&lt;string&gt; fullFruitList = [.. fruits, &quot;Grape&quot;, .. moreFruits];
+        Console.WriteLine($&quot;Full Fruit List: [{string.Join(&quot;, &quot;, fullFruitList)}]&quot;); //
+        [Apple, Banana, Cherry, Grape, Date, Elderberry]
+        // Creating a Span&lt;char&gt; from literal values
+        Span&lt;char&gt; greeting = ['H', 'e', 'l', 'l', 'o'];
+        Console.WriteLine($&quot;Greeting Span: {new string(greeting)}&quot;);
+        // Creating a HashSet
+        HashSet&lt;int&gt; uniqueNumbers = [1, 2, 3, 2, 4]; // Set will contain {1, 2, 3,
+        4}quot;Greeting Span: {new string(greeting)}&quot;);
+
+        // Creating a HashSet
+        HashSet&lt;int&gt; uniqueNumbers = [1, 2, 3, 2, 4]; // Set will contain {1, 2, 3, 4}
         Console.WriteLine($&quot;Unique Numbers: [{string.Join(&quot;, &quot;,uniqueNumbers)}]&quot;);
         Console.WriteLine(&quot;\n--- Collection Expressions Demo Finished ---&quot;);
     }
@@ -795,7 +840,7 @@ using System.Collections.Generic;</code></pre>
 // }</code></pre>
     </div>
   
-    <h3 id="sec-35-lec-2-collection-expressions-example">Example 2: Usage in Method Parameters and Return Types Collection expre</h3>
+    <h3 id="sec-35-lec-2-collection-expressions-example-2">Example 2: Usage in Method Parameters and Return Types Collection expre</h3>
 <p>ssions make method calls more concise when passing collections. C#</p>
 
     <div class="code-block-container">
@@ -925,7 +970,7 @@ var greet = (string name = &quot;Guest&quot;) =&gt; Console.WriteLine($&quot;Hel
     // }</code></pre>
     </div>
   
-    <h3 id="sec-35-lec-3-default-parameters-in-lambda-expressions-example">Example 2: Event Handling (Conceptual Example) While often handled by m</h3>
+    <h3 id="sec-35-lec-3-default-parameters-in-lambda-expressions-example-2">Example 2: Event Handling (Conceptual Example) While often handled by m</h3>
 <p>ethod overloads, this demonstrates how a lambda assigned to a delegate could use default parameters.</p>
 
     <div class="code-block-container">
@@ -1080,7 +1125,7 @@ using ActionList = System.Collections.Generic.List&lt;System.Action&lt;int&gt;&g
       <li><strong>No Circular References:</strong> You cannot create circular aliases (e.g., using A = B; using B = A;).</li>
     </ul>
     <h3 id="sec-35-lec-4-alias-any-type-real-world-examples">Real-World Examples</h3>
-    <h3 id="sec-35-lec-4-alias-any-type-example">Example: 1: Aliasing Tuple Types</h3>
+    <h3 id="sec-35-lec-4-alias-any-type-example-2">Example: 1: Aliasing Tuple Types</h3>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -1118,7 +1163,7 @@ public class OrderProcessor
 // new OrderProcessor().DisplayOrderInfo();</code></pre>
     </div>
   
-    <h3 id="sec-35-lec-4-alias-any-type-example">Example 2: Aliasing Array and Generic Collection Types</h3>
+    <h3 id="sec-35-lec-4-alias-any-type-example-3">Example 2: Aliasing Array and Generic Collection Types</h3>
 <p></p>
 
     <div class="code-block-container">
@@ -1178,7 +1223,7 @@ public class ConfigurationManager
 // new ConfigurationManager().ShowConfiguration();</code></pre>
     </div>
   
-    <h3 id="sec-35-lec-4-alias-any-type-example">Example 3: Aliasing Pointer Types (Requires unsafe context)</h3>
+    <h3 id="sec-35-lec-4-alias-any-type-example-4">Example 3: Aliasing Pointer Types (Requires unsafe context)</h3>
 <p></p>
 
     <div class="code-block-container">
@@ -1386,11 +1431,11 @@ public unsafe class UnsafeOperations
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-35-lec-1-primary-constructors-in-classes-example" class="toc-link">Example</a>
+        <a href="#sec-35-lec-1-primary-constructors-in-classes-example-2" class="toc-link">Example 2: Chaining with Secondary Constructors</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-35-lec-1-primary-constructors-in-classes-example" class="toc-link">Example</a>
+        <a href="#sec-35-lec-1-primary-constructors-in-classes-example-3" class="toc-link">Example 3: Using Primary Constructor Parameters in Methods and Instance</a>
       </li>
     
       <li class="toc-item ">
@@ -1414,7 +1459,7 @@ public unsafe class UnsafeOperations
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-35-lec-2-collection-expressions-example" class="toc-link">Example</a>
+        <a href="#sec-35-lec-2-collection-expressions-example-2" class="toc-link">Example 2: Usage in Method Parameters and Return Types Collection expre</a>
       </li>
     
       <li class="toc-item ">
@@ -1442,7 +1487,7 @@ public unsafe class UnsafeOperations
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-35-lec-3-default-parameters-in-lambda-expressions-example" class="toc-link">Example</a>
+        <a href="#sec-35-lec-3-default-parameters-in-lambda-expressions-example-2" class="toc-link">Example 2: Event Handling (Conceptual Example) While often handled by m</a>
       </li>
     
       <li class="toc-item ">
@@ -1470,15 +1515,15 @@ public unsafe class UnsafeOperations
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-35-lec-4-alias-any-type-example" class="toc-link">Example: 1: Aliasing Tuple Types</a>
+        <a href="#sec-35-lec-4-alias-any-type-example-2" class="toc-link">Example: 1: Aliasing Tuple Types</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-35-lec-4-alias-any-type-example" class="toc-link">Example</a>
+        <a href="#sec-35-lec-4-alias-any-type-example-3" class="toc-link">Example 2: Aliasing Array and Generic Collection Types</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-35-lec-4-alias-any-type-example" class="toc-link">Example</a>
+        <a href="#sec-35-lec-4-alias-any-type-example-4" class="toc-link">Example 3: Aliasing Pointer Types (Requires unsafe context)</a>
       </li>
     
       <li class="toc-item ">

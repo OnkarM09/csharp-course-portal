@@ -490,8 +490,7 @@ public class Car
 {
     // 1. Fields: These are variables that store the state of an object.
     // By convention, we make fields private to protect them (Encapsulation).
-    // The underscore prefix (_) is a common naming convention for private
-    fields.
+    // The underscore prefix (_) is a common naming convention for private fields.
     private string _color;
     private string _model;
     private int _currentSpeed;
@@ -539,18 +538,15 @@ Creating an Object (Instantiation)</code></pre>
       <pre><code class="language-csharp">// The Main method where our program runs
 static void Main(string[] args)
 {
-    // 1. Declaration: Declare a variable that can hold a reference to a Car
-    object.
+    // 1. Declaration: Declare a variable that can hold a reference to a Car object.
     Car myFirstCar;
-    // 2. Instantiation: Use the 'new' keyword to create a new Car object in
-    memory
-    // 	and assign its memory address to our variable.
+    // 2. Instantiation: Use the 'new' keyword to create a new Car object in memory
+    // and assign its memory address to our variable.
     myFirstCar = new Car();
     // Or, more commonly, do it all in one line:
     Car mySecondCar = new Car();
     // Now we have two distinct Car objects in memory.
-}
-Accessing Members</code></pre>
+}</code></pre>
     </div>
   
 <p>You interact with an object's public members using the dot operator (.). C#</p>
@@ -610,7 +606,7 @@ Console.WriteLine($&quot;My first car's color is: {myFirstCar.GetColor()}&quot;)
       <pre><code class="language-csharp">Console.WriteLine($&quot;My second car's color is: {mySecondCar.GetColor()}&quot;); //</code></pre>
     </div>
   
-    <h3 id="sec-4-lec-2-creating-classes-objects-output">Output: Blue</h3>
+    <h3 id="sec-4-lec-2-creating-classes-objects-output-2">Output: Blue</h3>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -620,11 +616,9 @@ Console.WriteLine($&quot;My first car's color is: {myFirstCar.GetColor()}&quot;)
           Copy
         </button>
       </div>
-      <pre><code class="language-csharp">// IMPORTANT: You cannot access private fields directly from outside the
-class.
+      <pre><code class="language-csharp">// IMPORTANT: You cannot access private fields directly from outside the class.
 // The following line would cause a compiler error:
-// myFirstCar._currentSpeed = 100; // ERROR! '_currentSpeed' is
-inaccessible.</code></pre>
+// myFirstCar._currentSpeed = 100; // ERROR! '_currentSpeed' is inaccessible.</code></pre>
     </div>
   
 
@@ -824,7 +818,7 @@ Console.WriteLine($&quot;Car B color: {carB.GetColor()}&quot;); // Output: Yello
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-4-lec-2-creating-classes-objects-output" class="toc-link">Output: Blue</a>
+        <a href="#sec-4-lec-2-creating-classes-objects-output-2" class="toc-link">Output: Blue</a>
       </li>
     
       <li class="toc-item ">

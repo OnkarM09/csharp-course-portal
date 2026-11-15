@@ -577,7 +577,7 @@ using System.Threading.Tasks;</code></pre>
     </div>
   
 <p>RunFactorialCalculations (which is an async method) doesn't block while waiting for factorialTask to complete. This allows the &quot;Main thread&quot; to print its messages and simulate other work concurrently.</p>
-    <h3 id="sec-33-lec-2-async-and-await-example">Example 2: Asynchronous File I/O (File</h3>
+    <h3 id="sec-33-lec-2-async-and-await-example-2">Example 2: Asynchronous File I/O (File</h3>
 <p>.ReadAllTextAsync) Reading a large file can be an I/O-bound operation. Using async I/O methods keeps your application responsive.</p>
 
     <div class="code-block-container">
@@ -637,7 +637,7 @@ public class FileIOExample
   
 <p>ReadAllTextAsync is an async I/O method. , because it's on disk), the current thread is returned to the thread pool. It doesn't block.</p>
 <p>When the file read completes, a thread from the thread pool picks up the async method's continuation and executes the remaining code. This is crucial for keeping applications responsive during I/O operations.</p>
-    <h3 id="sec-33-lec-2-async-and-await-example">Example 3: Concurrent Asynchronous Operations with Task</h3>
+    <h3 id="sec-33-lec-2-async-and-await-example-3">Example 3: Concurrent Asynchronous Operations with Task</h3>
 <p>.WhenAll Often, you need to perform several independent asynchronous operations and wait for all of them to complete. Task.WhenAll is perfect for this.</p>
 
     <div class="code-block-container">
@@ -796,7 +796,7 @@ public class AsyncErrorHandlingExample1
     </div>
   
 <p>Explanation: When GetDataAsync(true) throws InvalidOperationException, the await expression captures it and re-throws it within the try block of RunBasicErrorHandling, allowing it to be caught by the appropriate catch block. The finally block executes regardless of whether an exception occurred.</p>
-    <h3 id="sec-33-lec-3-error-handling-in-async-methods-example">Example 2: Handling Exceptions from Multiple Concurrent Tasks (Task</h3>
+    <h3 id="sec-33-lec-3-error-handling-in-async-methods-example-2">Example 2: Handling Exceptions from Multiple Concurrent Tasks (Task</h3>
 <p>.WhenAll) When you await Task.WhenAll(task1, task2, ...), if any of the awaited tasks fault, the await Task.WhenAll expression will throw a single AggregateException that contains all the exceptions from all the faulted tasks. You must catch AggregateException and iterate through its InnerExceptions collection.</p>
 
     <div class="code-block-container">
@@ -880,7 +880,7 @@ public class AsyncErrorHandlingExample2
     </div>
   
 <p>Explanation: Even though SimulateOperationC throws an exception earlier, Task.WhenAll waits for all tasks to complete their execution (either successfully, faulted, or canceled) before propagating any exceptions. When it propagates, it aggregates all exceptions from all faulted tasks into a single AggregateException. This ensures you don't miss any errors from concurrent operations.</p>
-    <h3 id="sec-33-lec-3-error-handling-in-async-methods-example">Example 3: Exception Handling in a Continuation Chain (with ContinueWit</h3>
+    <h3 id="sec-33-lec-3-error-handling-in-async-methods-example-3">Example 3: Exception Handling in a Continuation Chain (with ContinueWit</h3>
 <p>h and await) While await simplifies most chains, sometimes you explicitly use ContinueWith for conditional execution. Exceptions still propagate.</p>
 
     <div class="code-block-container">
@@ -1404,11 +1404,11 @@ all exceptions from all faulted tasks.</code></pre>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-33-lec-2-async-and-await-example" class="toc-link">Example</a>
+        <a href="#sec-33-lec-2-async-and-await-example-2" class="toc-link">Example 2: Asynchronous File I/O (File</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-33-lec-2-async-and-await-example" class="toc-link">Example</a>
+        <a href="#sec-33-lec-2-async-and-await-example-3" class="toc-link">Example 3: Concurrent Asynchronous Operations with Task</a>
       </li>
     
       <li class="toc-item ">
@@ -1420,11 +1420,11 @@ all exceptions from all faulted tasks.</code></pre>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-33-lec-3-error-handling-in-async-methods-example" class="toc-link">Example</a>
+        <a href="#sec-33-lec-3-error-handling-in-async-methods-example-2" class="toc-link">Example 2: Handling Exceptions from Multiple Concurrent Tasks (Task</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-33-lec-3-error-handling-in-async-methods-example" class="toc-link">Example</a>
+        <a href="#sec-33-lec-3-error-handling-in-async-methods-example-3" class="toc-link">Example 3: Exception Handling in a Continuation Chain (with ContinueWit</a>
       </li>
     
       <li class="toc-item ">

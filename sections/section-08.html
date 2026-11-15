@@ -644,7 +644,7 @@ Car originalCar = new Car(&quot;Mustang&quot;);</code></pre>
       <li>With an email and a username.</li>
       <li>With an email, username, and a specific ID. Instead of forcing the user to pass null or default values, you provide a dedicated constructor for each common scenario. Constructor Chaining with : this(...) A critical best practice when overloading constructors is to avoid duplicating initialization logic. If you have three constructors that all set the name field, and you later need to change how name is processed, you'd have to update three places. To solve this, you use constructor chaining. The : this(...) syntax allows one constructor to call another constructor in the same class. The best practice is to have one &quot;master&quot; constructor that does all the real work, and have the simpler constructors call it, providing default values for the parameters they don't have.</li>
     </ul>
-    <h3 id="sec-8-lec-4-constructor-overloading-example">Example</h3>
+    <h3 id="sec-8-lec-4-constructor-overloading-example-2">Example</h3>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -867,7 +867,7 @@ Book book2 = new Book
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-8-lec-4-constructor-overloading-example" class="toc-link">Example</a>
+        <a href="#sec-8-lec-4-constructor-overloading-example-2" class="toc-link">Example</a>
       </li>
     
       <li class="toc-item toc-sub-item">

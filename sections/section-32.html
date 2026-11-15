@@ -531,24 +531,12 @@
         </button>
       </div>
       <pre><code class="language-csharp">Task myTask = Task.Run(() =&gt; { /* do some work */ });
-Console.WriteLine($&quot;Task Status: {myTask.Status}&quot;); // Will likely be
-WaitingToRun or Running quickly</code></pre>
-    </div>
-  
-<p>myTask.Wait(); // Wait for completion</p>
+Console.WriteLine($&quot;Task Status: {myTask.Status}&quot;); // Will likely be WaitingToRun or Running quickly
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">Console.WriteLine($&quot;Task Status after completion:</code></pre>
+myTask.Wait(); // Wait for completion
+Console.WriteLine($&quot;Task Status after completion: {myTask.Status}&quot;); // RanToCompletion or Faulted</code></pre>
     </div>
   
-<p>{myTask.Status}&quot;); // RanToCompletion or Faulted</p>
     <ul>
       <li>Task.IsCompleted (Property, bool):</li>
       <li><strong>Purpose:</strong> A convenience property that returns true if the task has finished execution, regardless of whether it completed successfully, was canceled, or faulted.</li>
@@ -769,10 +757,11 @@ about their completion or exceptions</code></pre>
     // Await the completion of all tasks
     await Task.WhenAll(downloadImage, downloadText,downloadJson);
     Console.WriteLine(&quot;WhenAll: All downloads completed!&quot;);
-    Console.WriteLine(await downloadImage); // Access resultsConsole.WriteLine(await downloadText);Console.WriteLine(await downloadJson);
+    Console.WriteLine(await downloadImage); // Access results
+    Console.WriteLine(await downloadText);
+    Console.WriteLine(await downloadJson);
 }
-// Call SimulateMultipleDownloads().Wait() or await it from an
-async Main/caller</code></pre>
+// Call SimulateMultipleDownloads().Wait() or await it from an async Main/caller</code></pre>
     </div>
   
     <ul>
@@ -1673,9 +1662,69 @@ public static void ContinuationWithResult()
 }</code></pre>
     </div>
   
-<p>TaskContinuationOptions (Crucial for Control): This enum provides powerful options to control when and how the continuation task executes based on the antecedent's completion status. This is very important for robust error handling and conditional logic in task workflows. Option Description None (Default) The continuation executes when the antecedent completes, regardless of its final status (Success, Faulted, Canceled).</p>
-<p>OnlyOnRanToCompletion The continuation executes only if the antecedent task completes successfully (no exceptions, not canceled). OnlyOnFaulted The continuation executes only if the antecedent task completed due to an unhandled exception. OnlyOnCanceled The continuation executes only if the antecedent task was canceled.</p>
-<p>, faulted or canceled). , ran to completion or was canceled). , ran to completion or faulted). AttachedToParent The continuation task is implicitly a child of its parent, meaning the parent will wait for it.</p>
+<p>TaskContinuationOptions (Crucial for Control): <p>This enum provides powerful options to control when and how the continuation task executes based on the antecedent's completion status. This is critical for robust error handling and conditional workflow pipelines.</p>
+
+    <div class="table-responsive">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Option</th>
+            <th>Execution Condition &amp; Behavior</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>None</code> (Default)</td>
+            <td>The continuation executes when the antecedent completes, regardless of its final status (Success, Faulted, Canceled).</td>
+          </tr>
+          <tr>
+            <td><code>OnlyOnRanToCompletion</code></td>
+            <td>The continuation executes only if the antecedent task completes successfully (no unhandled exceptions, not canceled).</td>
+          </tr>
+          <tr>
+            <td><code>OnlyOnFaulted</code></td>
+            <td>The continuation executes only if the antecedent task completed due to an unhandled exception.</td>
+          </tr>
+          <tr>
+            <td><code>OnlyOnCanceled</code></td>
+            <td>The continuation executes only if the antecedent task was canceled.</td>
+          </tr>
+          <tr>
+            <td><code>NotOnRanToCompletion</code></td>
+            <td>The continuation executes only if the antecedent task did not complete successfully (i.e., faulted or canceled).</td>
+          </tr>
+          <tr>
+            <td><code>NotOnFaulted</code></td>
+            <td>The continuation executes only if the antecedent task did not fault (i.e., ran to completion or was canceled).</td>
+          </tr>
+          <tr>
+            <td><code>NotOnCanceled</code></td>
+            <td>The continuation executes only if the antecedent task was not canceled (i.e., ran to completion or faulted).</td>
+          </tr>
+          <tr>
+            <td><code>AttachedToParent</code></td>
+            <td>The continuation task is implicitly a child of its parent, meaning the parent will wait for it.</td>
+          </tr>
+          <tr>
+            <td><code>DenyChildAttach</code></td>
+            <td>Prevents the continuation from becoming a child task if the parent task is created with <code>AttachedToParent</code>. (Default for <code>Task.Run</code> internally)</td>
+          </tr>
+          <tr>
+            <td><code>ExecuteSynchronously</code></td>
+            <td>Attempts to run the continuation on the same thread that completed the antecedent task. Use with caution to avoid blocking antecedent thread.</td>
+          </tr>
+          <tr>
+            <td><code>LongRunning</code></td>
+            <td>Hints to the scheduler that the continuation will be long-running and may benefit from a dedicated thread.</td>
+          </tr>
+          <tr>
+            <td><code>PreferFairness</code></td>
+            <td>Hints to the scheduler to prioritize FIFO queue scheduling, potentially at the expense of throughput.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
     <h3 id="sec-32-lec-10-continuation-chain-task-continuewith-example">Example with TaskContinuationOptions</h3>
 <p></p>
 
@@ -1707,30 +1756,9 @@ public static void ContinuationWithResult()
         else // outcome == 3
         {
             Console.WriteLine(&quot;Main operation being canceled.&quot;);
-            // For a task to be truly canceled, it needs a CancellationToken
-            DenyChildAttach
-            Prevents the continuation from becoming a
-            child task if the parent task is created with
-            AttachedToParent. (Default for Task.Run
-            internally)
-            ExecuteSynchronously
-            Attempts to run the continuation on the
-            same thread that completed the antecedent
-            task. Use with caution, as it can block if the
-            antecedent's thread is busy.
-            LongRunning
-            Hints to the scheduler that the continuation
-            will be long-running and might require a
-            new dedicated thread.
-            PreferFairness
-            A hint to the scheduler to be more fair in
-            scheduling, potentially at the expense of
-            performance.
-            // For this demo, we'll simulate it by just throwing
-            // an OperationCanceledException, though a proper cancellation
-            // uses CancellationTokenSource.Cancel().
-            throw new OperationCanceledException(&quot;Operation was
-            canceled.&quot;);
+            // For a task to be truly canceled, it needs a CancellationToken.
+            // For this demo, we'll simulate it by throwing an OperationCanceledException.
+            throw new OperationCanceledException(&quot;Operation was canceled.&quot;);
         }
     });
     // Continuation for successful completion

@@ -1,7 +1,7 @@
 # Technical Issues & Defects Log
 
 **Project:** C# Masterclass Documentation Portal  
-**Branch:** `csharp-portal-comprehensive-audit`  
+**Branch:** `fix/course-content-integrity`  
 **Authoritative Reference:** `D:\Dot net core\C#\Notes-20260207T163821Z-1-001`  
 **Live Site:** `https://csharp-course-portal.onkarmeherwade.workers.dev/`  
 **Audit Date:** 2026-11-15  
@@ -24,6 +24,10 @@ During the comprehensive audit across all 37 sections, curriculum files, CSS/JS 
 | **ISS-08** | UI / UX & Layout | `index.html`, `assets/css/docs.css` | Moderate | ✅ RESOLVED |
 | **ISS-09** | UI / Controls | `sections/*.html` | Minor | ✅ RESOLVED |
 | **ISS-10** | Cloudflare Routing | Workers / Pages Deployment | Info | ✅ VERIFIED |
+| **ISS-11** | Code Boundaries & Prose | `sections/section-32.html` | Major | ✅ RESOLVED |
+| **ISS-12** | HTML ID Uniqueness | 18 Section HTML Files | Major | ✅ RESOLVED |
+| **ISS-13** | Trailing Headings in Code | `sections/section-02, 04, 06, 07, 10, 13, 17, 32.html` | Moderate | ✅ RESOLVED |
+| **ISS-14** | Homepage Curriculum Stat | `index.html`, `index.min.html` | Minor | ✅ RESOLVED |
 
 ---
 
@@ -110,6 +114,38 @@ During the comprehensive audit across all 37 sections, curriculum files, CSS/JS 
 - **Severity:** Informational
 - **Root Cause:** Requests to `/sections/section-XX.html` return `307 Temporary Redirect` to `/sections/section-XX` without the `.html` extension.
 - **Verification:** Verified that `/sections/section-XX` returns `200 OK` with `Content-Type: text/html; charset=utf-8` and loads all assets seamlessly.
+
+### ISS-11: Prose & Tables Injected Inside C# Code Blocks in Section 32
+- **Location:** `sections/section-32.html` (Lines 98,900–100,500)
+- **Category:** Code Boundaries / Semantic Integrity
+- **Severity:** Major
+- **Root Cause:** Multi-column table descriptions of `TaskContinuationOptions` (`DenyChildAttach`, `ExecuteSynchronously`, `LongRunning`, `PreferFairness`) were extracted from page 35 of the PDF directly into the `ContinuationWithOptions()` method body. Additionally, `myTask.Wait()` was split across a code block and `<p>` tag.
+- **Remediation:** Extracted the entire `TaskContinuationOptions` comparison into a responsive HTML table before the example. Cleaned up `ContinuationWithOptions()` and reunited `myTask.Wait()` into an atomic code block.
+- **Verification:** Verified with `tests/content-integrity-checker.js` (0 embedded prose lines, 0 unclosed tags).
+
+### ISS-12: Duplicate HTML IDs Across 18 Section Files
+- **Location:** 18 Section HTML Files (`section-02`, `04`, `05`, `06`, `08`, `15`, `16`, `22`, `24`, `25`, `26`, `27`, `28`, `29`, `30`, `33`, `34`, `35`)
+- **Category:** HTML Standards & Accessibility
+- **Severity:** Major
+- **Root Cause:** Multiple examples or subsections within a single lecture were assigned the exact same ID (e.g. `sec-26-lec-20-strings-with-for-loop-example` occurred 15 times).
+- **Remediation:** Programmatically disambiguated all 116 duplicate IDs by appending unique sequential suffixes (`-2`, `-3`, etc.) to both headings and their corresponding Table of Contents links.
+- **Verification:** `tests/content-integrity-checker.js` verified 0 duplicate IDs across 1,768 validated IDs.
+
+### ISS-13: Trailing Headings Trapped Inside `<pre><code>` Blocks
+- **Location:** `sections/section-02, 04, 06, 07, 10, 13, 17, 32.html`
+- **Category:** Code Block Boundaries
+- **Severity:** Moderate
+- **Root Cause:** Headings (e.g. `Nested if Statements`, `Accessing Members`, `Common Examples`, `InvalidCastException`, `Smith`) were extracted inside the preceding code block before the closing `</code></pre>` tag.
+- **Remediation:** Stripped all 9 trailing non-code lines from `<pre><code>` blocks and normalized code boundary endings.
+- **Verification:** `find_trailing_headings_in_code.js` confirmed 0 trailing headings remain.
+
+### ISS-14: Homepage Curriculum Statistic Inaccuracy
+- **Location:** `index.html`, `index.min.html`
+- **Category:** Course Metadata
+- **Severity:** Minor
+- **Root Cause:** Hero banner badge displayed `37 Masterclass Modules` instead of accurately reflecting the curriculum hierarchy of 8 Modules and 37 Sections.
+- **Remediation:** Updated badge to `8 Modules • 37 Sections`.
+- **Verification:** Verified in Playwright browser snapshot.
 
 ---
 *Report compiled autonomously by Antigravity Deep Audit Engine.*

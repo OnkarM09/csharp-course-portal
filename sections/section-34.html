@@ -525,7 +525,7 @@
     </div>
   
 <p>Notice how the leading whitespace before &quot;This is&quot; is automatically removed because it aligns with the closing &quot;&quot;&quot;.</p>
-    <h3 id="sec-34-lec-2-raw-string-literals-example">Example with Embedded Quotes</h3>
+    <h3 id="sec-34-lec-2-raw-string-literals-example-2">Example with Embedded Quotes</h3>
 <p></p>
 
     <div class="code-block-container">
@@ -546,7 +546,7 @@ Console.WriteLine(json);
 // Output is exactly the JSON as written, no escapes needed.</code></pre>
     </div>
   
-    <h3 id="sec-34-lec-2-raw-string-literals-example">Example with Interpolation and Literal Curly Braces:</h3>
+    <h3 id="sec-34-lec-2-raw-string-literals-example-3">Example with Interpolation and Literal Curly Braces:</h3>
 <p>If your string contains curly braces that are not for interpolation, or if you need to use specific interpolation formatting:</p>
 
     <div class="code-block-container">
@@ -595,7 +595,7 @@ doubled {{ and }}</code></pre>
 Console.WriteLine(&quot;\n--- Interpolation 2 ---&quot;);Console.WriteLine(template);</code></pre>
     </div>
   
-    <h3 id="sec-34-lec-2-raw-string-literals-example">Example with Delimiter Length Adjustment:</h3>
+    <h3 id="sec-34-lec-2-raw-string-literals-example-4">Example with Delimiter Length Adjustment:</h3>
 <p>If your string content itself contains &quot;&quot;&quot;, you need to use a longer delimiter:</p>
 
     <div class="code-block-container">
@@ -847,7 +847,7 @@ Shape square = new(&quot;Square&quot;, new Point[] { new(0,0), new(1,0),new(1,1)
 // ProcessArguments(new string[] { &quot;unknown&quot;, &quot;arg1&quot;, &quot;arg2&quot; });</code></pre>
     </div>
   
-    <h3 id="sec-34-lec-3-list-pattern-example">Example: 2: Analyzing Log Entries</h3>
+    <h3 id="sec-34-lec-3-list-pattern-example-2">Example: 2: Analyzing Log Entries</h3>
 <p>Assume LogEntry is a string array where [0] is timestamp, [1] is level, [2] is message.</p>
 
     <div class="code-block-container">
@@ -888,7 +888,7 @@ memory&quot;, &quot;details&quot; });
 message&quot; });</code></pre>
     </div>
   
-    <h3 id="sec-34-lec-3-list-pattern-example">Example 3: Processing Data Streams / Protocols Imagine a simple byte ar</h3>
+    <h3 id="sec-34-lec-3-list-pattern-example-3">Example 3: Processing Data Streams / Protocols Imagine a simple byte ar</h3>
 <p>ray representing a network packet header.</p>
 
     <div class="code-block-container">
@@ -1053,7 +1053,7 @@ int[] shortNumbers = { 5, 6 };</code></pre>
 }</code></pre>
     </div>
   
-    <h3 id="sec-34-lec-4-slice-pattern-example">Example 2: Capturing a Slice</h3>
+    <h3 id="sec-34-lec-4-slice-pattern-example-2">Example 2: Capturing a Slice</h3>
 <p></p>
 
     <div class="code-block-container">
@@ -1217,8 +1217,8 @@ Product p = new(&quot;Laptop&quot;, 1200.50m);
   
 <p>What the var pattern really does (in broader pattern matching context): The var pattern, when used in general pattern matching (not just property patterns), is an unconditional pattern. It always succeeds and captures the value of the matched expression into a new local variable.</p>
 <p>Its type is implicitly the type of the expression being matched. It's equivalent to a declaration pattern (Type variableName) where Type is var.</p>
-    <h3 id="sec-34-lec-5-var-pattern-example">Example: s:</h3>
-    <h3 id="sec-34-lec-5-var-pattern-example">Example 1: Using var in Property Patterns</h3>
+    <h3 id="sec-34-lec-5-var-pattern-example-2">Example: s:</h3>
+    <h3 id="sec-34-lec-5-var-pattern-example-3">Example 1: Using var in Property Patterns</h3>
 <p></p>
 
     <div class="code-block-container">
@@ -1259,7 +1259,7 @@ public static void ProcessOrder(Order order)
 // ProcessOrder(new Order { OrderId = 2, CustomerName = &quot;Bob&quot;, TotalAmount = 200.00m, OrderDate = DateTime.Now.AddDays(-5), Status = &quot;Shipped&quot; });</code></pre>
     </div>
   
-    <h3 id="sec-34-lec-5-var-pattern-example">Example 2: Combining var Pattern with List Pattern and other patterns W</h3>
+    <h3 id="sec-34-lec-5-var-pattern-example-4">Example 2: Combining var Pattern with List Pattern and other patterns W</h3>
 <p>hile var in property patterns is new, the var pattern has existed in other contexts. This example shows its use in various pattern matching scenarios.</p>
 
     <div class="code-block-container">
@@ -1503,7 +1503,7 @@ result in a compile-time error, clearly demonstrating their file-local scope.</c
       <li><strong>Default Constructors:</strong> If a type has a required member but no explicit constructor, the compiler will generate a default parameterless constructor. However, this default constructor will not initialize the required member, meaning you must use an object initializer when creating an instance.</li>
     </ul>
     <h3 id="sec-34-lec-7-required-members-example">Example: Scenarios:</h3>
-    <h3 id="sec-34-lec-7-required-members-example">Example 1: Basic Usage with Class</h3>
+    <h3 id="sec-34-lec-7-required-members-example-2">Example 1: Basic Usage with Class</h3>
 <p></p>
 
     <div class="code-block-container">
@@ -1521,15 +1521,14 @@ result in a compile-time error, clearly demonstrating their file-local scope.</c
     public required DateTime RegistrationDate { get; set; }
     // No explicit constructor needed if only object initializer is used.
     // However, if you add a constructor, it must initialize required members.
-    public User(string username) // If this were the only ctor, it would be an
-    error if Email/RegDate aren't set here.
+    // If this were the only ctor, it would be an error if Email/RegDate aren't set here.
+    public User(string username)
     {
         Username = username; // Initializes Username
-        // Compiler error if Email and RegistrationDate are not initialized here
-        or via object initializer
+        // Compiler error if Email and RegistrationDate are not initialized here or via object initializer
     }
-    public User() { } // Empty constructor, requires object initializer for all
-    'required' members
+    // Empty constructor, requires object initializer for all 'required' members
+    public User() { }
     public void PrintInfo()
     {
         Console.WriteLine($&quot;Username: {Username}, Email: {Email}, RegDate:{RegistrationDate.ToShortDateString()}&quot;);
@@ -1570,7 +1569,7 @@ public static class RequiredMembersDemo
 // }</code></pre>
     </div>
   
-    <h3 id="sec-34-lec-7-required-members-example">Example 2: Required Members in Structs C# 11 also introduces auto-defau</h3>
+    <h3 id="sec-34-lec-7-required-members-example-3">Example 2: Required Members in Structs C# 11 also introduces auto-defau</h3>
 <p>lt structs (next section), which work well with required members.</p>
 
     <div class="code-block-container">
@@ -1603,7 +1602,7 @@ public static class RequiredStructDemo
 }</code></pre>
     </div>
   
-    <h3 id="sec-34-lec-7-required-members-example">Example 3: Inheritance with Required Members</h3>
+    <h3 id="sec-34-lec-7-required-members-example-4">Example 3: Inheritance with Required Members</h3>
 <p></p>
 
     <div class="code-block-container">
@@ -1752,7 +1751,7 @@ public static class AutoDefaultStructsDemo
     <ul>
       <li>Point3D p3 = new Point3D { X = 5, Z = 15, Label = &quot;Custom&quot; }; uses an object initializer. Y is not set here, so it automatically defaults to 0.</li>
     </ul>
-    <h3 id="sec-34-lec-8-auto-default-structs-example">Example 2: Interaction with required Members The required members featu</h3>
+    <h3 id="sec-34-lec-8-auto-default-structs-example-2">Example 2: Interaction with required Members The required members featu</h3>
 <p>re (discussed previously) works synergistically with auto-default structs. If a struct has required members, they must still be explicitly initialized, either in a constructor or an object initializer, overriding the auto-defaulting behavior for those specific members.</p>
 
     <div class="code-block-container">
@@ -2243,15 +2242,15 @@ public static class RefFieldsDemo
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-34-lec-2-raw-string-literals-example" class="toc-link">Example</a>
+        <a href="#sec-34-lec-2-raw-string-literals-example-2" class="toc-link">Example with Embedded Quotes</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-34-lec-2-raw-string-literals-example" class="toc-link">Example</a>
+        <a href="#sec-34-lec-2-raw-string-literals-example-3" class="toc-link">Example with Interpolation and Literal Curly Braces:</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-34-lec-2-raw-string-literals-example" class="toc-link">Example</a>
+        <a href="#sec-34-lec-2-raw-string-literals-example-4" class="toc-link">Example with Delimiter Length Adjustment:</a>
       </li>
     
       <li class="toc-item ">
@@ -2275,11 +2274,11 @@ public static class RefFieldsDemo
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-34-lec-3-list-pattern-example" class="toc-link">Example: 2: Analyzing Log Entries</a>
+        <a href="#sec-34-lec-3-list-pattern-example-2" class="toc-link">Example: 2: Analyzing Log Entries</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-34-lec-3-list-pattern-example" class="toc-link">Example</a>
+        <a href="#sec-34-lec-3-list-pattern-example-3" class="toc-link">Example 3: Processing Data Streams / Protocols Imagine a simple byte ar</a>
       </li>
     
       <li class="toc-item ">
@@ -2295,7 +2294,7 @@ public static class RefFieldsDemo
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-34-lec-4-slice-pattern-example" class="toc-link">Example</a>
+        <a href="#sec-34-lec-4-slice-pattern-example-2" class="toc-link">Example 2: Capturing a Slice</a>
       </li>
     
       <li class="toc-item ">
@@ -2311,15 +2310,15 @@ public static class RefFieldsDemo
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-34-lec-5-var-pattern-example" class="toc-link">Example: s:</a>
+        <a href="#sec-34-lec-5-var-pattern-example-2" class="toc-link">Example: s:</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-34-lec-5-var-pattern-example" class="toc-link">Example</a>
+        <a href="#sec-34-lec-5-var-pattern-example-3" class="toc-link">Example 1: Using var in Property Patterns</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-34-lec-5-var-pattern-example" class="toc-link">Example</a>
+        <a href="#sec-34-lec-5-var-pattern-example-4" class="toc-link">Example 2: Combining var Pattern with List Pattern and other patterns W</a>
       </li>
     
       <li class="toc-item ">
@@ -2359,15 +2358,15 @@ public static class RefFieldsDemo
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-34-lec-7-required-members-example" class="toc-link">Example</a>
+        <a href="#sec-34-lec-7-required-members-example-2" class="toc-link">Example 1: Basic Usage with Class</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-34-lec-7-required-members-example" class="toc-link">Example</a>
+        <a href="#sec-34-lec-7-required-members-example-3" class="toc-link">Example 2: Required Members in Structs C# 11 also introduces auto-defau</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-34-lec-7-required-members-example" class="toc-link">Example</a>
+        <a href="#sec-34-lec-7-required-members-example-4" class="toc-link">Example 3: Inheritance with Required Members</a>
       </li>
     
       <li class="toc-item ">
@@ -2387,7 +2386,7 @@ public static class RefFieldsDemo
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-34-lec-8-auto-default-structs-example" class="toc-link">Example</a>
+        <a href="#sec-34-lec-8-auto-default-structs-example-2" class="toc-link">Example 2: Interaction with required Members The required members featu</a>
       </li>
     
       <li class="toc-item ">

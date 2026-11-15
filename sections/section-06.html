@@ -660,7 +660,7 @@ destroyed.</code></pre>
     </div>
   
 <p>To Pass the Current Object as a Parameter: A method might need to call another method and pass the current object as an argument.</p>
-    <h3 id="sec-6-lec-5-this-keyword-example">Example</h3>
+    <h3 id="sec-6-lec-5-this-keyword-example-2">Example</h3>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -831,7 +831,7 @@ Console.WriteLine(wallE.PowerLevel); // Output: 100</code></pre>
     </div>
   
 <p>Consequence 2: Reassigning the Reference (The Interview &quot;Gotcha&quot;) What happens if you try to assign a completely new object to the parameter inside the method?</p>
-    <h3 id="sec-6-lec-7-object-reference-as-arguments-example">Example: 2: Failed Reassignment</h3>
+    <h3 id="sec-6-lec-7-object-reference-as-arguments-example-2">Example: 2: Failed Reassignment</h3>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -927,8 +927,7 @@ not affected.</code></pre>
         </button>
       </div>
       <pre><code class="language-csharp">// This is NOT allowed:
-// public void InvalidMethod(int optional = 10, int required) { ... }
-Common Examples</code></pre>
+// public void InvalidMethod(int optional = 10, int required) { ... }</code></pre>
     </div>
   
 <p>A very common use case is for methods with configuration flags. C#</p>
@@ -1093,7 +1092,7 @@ Calculator calc = new Calculator();</code></pre>
     </div>
   
 <p>calc.Add(5, 10.2); // Calls Overload 3, because the int '5' can be safely converted to a double.</p>
-    <h3 id="sec-6-lec-10-method-overloading-example">Example 2: A CreateUser method with different inputs C#</h3>
+    <h3 id="sec-6-lec-10-method-overloading-example-2">Example 2: A CreateUser method with different inputs C#</h3>
 <p></p>
 
     <div class="code-block-container">
@@ -1181,7 +1180,7 @@ Console.WriteLine($&quot;OUTSIDE METHOD (Before): x={x}, y={y}&quot;);</code></p
       <pre><code class="language-csharp">Console.WriteLine($&quot;OUTSIDE METHOD (After): x={x}, y={y}&quot;); // Output: x=10, y=5</code></pre>
     </div>
   
-    <h3 id="sec-6-lec-11-parameter-modifiers-ref-example">Example: 2: Swapping Object References</h3>
+    <h3 id="sec-6-lec-11-parameter-modifiers-ref-example-2">Example: 2: Swapping Object References</h3>
 <p>This is a more advanced example. Without ref, the swap would only happen to the local copies of the references inside the method. With ref, we are swapping the actual references held by the p1 and p2 variables. C#</p>
 
     <div class="code-block-container">
@@ -1463,7 +1462,7 @@ int[] myNumbers = { 1, 1, 2, 3, 5, 8 };</code></pre>
     </div>
   
 <p>int sum5 = calc.Sum(myNumbers); // Processing 6 numbers. sum5 is 20</p>
-    <h3 id="sec-6-lec-16-parameter-modifiers-params-example">Example 2: A simple logger C#</h3>
+    <h3 id="sec-6-lec-16-parameter-modifiers-params-example-2">Example 2: A simple logger C#</h3>
 <p></p>
 
     <div class="code-block-container">
@@ -1821,7 +1820,7 @@ userDiscountCode)
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-6-lec-5-this-keyword-example" class="toc-link">Example</a>
+        <a href="#sec-6-lec-5-this-keyword-example-2" class="toc-link">Example</a>
       </li>
     
       <li class="toc-item ">
@@ -1853,7 +1852,7 @@ userDiscountCode)
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-6-lec-7-object-reference-as-arguments-example" class="toc-link">Example: 2: Failed Reassignment</a>
+        <a href="#sec-6-lec-7-object-reference-as-arguments-example-2" class="toc-link">Example: 2: Failed Reassignment</a>
       </li>
     
       <li class="toc-item ">
@@ -1901,7 +1900,7 @@ userDiscountCode)
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-6-lec-10-method-overloading-example" class="toc-link">Example</a>
+        <a href="#sec-6-lec-10-method-overloading-example-2" class="toc-link">Example 2: A CreateUser method with different inputs C#</a>
       </li>
     
       <li class="toc-item ">
@@ -1929,7 +1928,7 @@ userDiscountCode)
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-6-lec-11-parameter-modifiers-ref-example" class="toc-link">Example: 2: Swapping Object Referen</a>
+        <a href="#sec-6-lec-11-parameter-modifiers-ref-example-2" class="toc-link">Example: 2: Swapping Object Referen</a>
       </li>
     
       <li class="toc-item ">
@@ -2025,7 +2024,7 @@ userDiscountCode)
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-6-lec-16-parameter-modifiers-params-example" class="toc-link">Example</a>
+        <a href="#sec-6-lec-16-parameter-modifiers-params-example-2" class="toc-link">Example 2: A simple logger C#</a>
       </li>
     
       <li class="toc-item ">

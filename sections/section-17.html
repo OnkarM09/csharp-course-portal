@@ -599,32 +599,22 @@ public class Program
 // --- In your Main method ---
 User user1 = new User { FullName = &quot;John Doe&quot;, Nickname = &quot;Johnny&quot; };
 User user2 = new User { FullName = &quot;Jane Smith&quot;, Nickname = null };
-// The old way using an if statement:
-string displayName1;</code></pre>
-    </div>
-  
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
+// The old way using an if statement:
+string displayName1;
+if (user1.Nickname != null)
+{
     displayName1 = user1.Nickname;
 }
 else
 {
     displayName1 = user1.FullName;
 }
-Console.WriteLine($&quot;Welcome, {displayName1}&quot;); // Output: Welcome,
-Johnny
+Console.WriteLine($&quot;Welcome, {displayName1}&quot;); // Output: Welcome, Johnny
+
 // The modern, concise way using the ?? operator:
 string displayName2 = user2.Nickname ?? user2.FullName;
-Console.WriteLine($&quot;Welcome, {displayName2}&quot;); // Output: Welcome, Jane
-Smith</code></pre>
+Console.WriteLine($&quot;Welcome, {displayName2}&quot;); // Output: Welcome, Jane Smith</code></pre>
     </div>
   
 
