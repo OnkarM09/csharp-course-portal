@@ -19,7 +19,7 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
       </button>
       <button class="sidebar-toggle-btn" id="sidebarToggleBtn" title="Toggle Sidebar (Collapse/Expand)" aria-label="Toggle Sidebar" aria-expanded="true">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
         <span class="sidebar-toggle-text">&laquo; Collapse</span>
       </button>
       <a href="../index.html" class="brand-link">
@@ -42,7 +42,7 @@
       </button>
 
       <button class="theme-toggle-btn" aria-label="Toggle dark/light theme">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg>
       </button>
     </div>
   </header>
@@ -57,7 +57,7 @@
       <div class="sidebar-top-bar">
         <span class="sidebar-top-title">Course Outline</span>
         <button class="sidebar-close-btn mobile-only-btn" id="sidebarCloseBtn" title="Close Sidebar" aria-label="Close navigation sidebar">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
           <span>Close</span>
         </button>
       </div>
@@ -417,7 +417,7 @@
 
       <!-- Floating Expand Button when Sidebar is Collapsed -->
       <button class="expand-sidebar-pill" id="expandSidebarPill" title="Expand Sidebar">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
         <span>&raquo; Expand Sidebar</span>
       </button>
 
@@ -450,29 +450,30 @@
 
       <!-- Body Content -->
       <article class="docs-content">
-        
-    <h2 id="sec-9-lec-1-introduction-to-properties-working-with-prope">Lecture 1: Introduction to Properties &amp; Working with Properties</h2>
+<h2 id="sec-9-lec-1-introduction-to-properties-working-with-prope">Lecture 1: Introduction to Properties &amp; Working with Properties</h2>
     <h3 id="sec-9-lec-1-introduction-to-properties-working-with-prope-introduction">Introduction</h3>
-<p>In modern C# programming, properties are the preferred way to expose data from a class. A property is a class member that provides a flexible and controlled mechanism to read, write, or compute the value of a private field. Name = &quot;Test&quot;), but internally, it is actually a special pair of methods called accessors (get and set).</p>
-<p>This combination gives you the ease of use of a field with the power and safety of a method, perfectly embodying the principle of encapsulation. The Problem Properties Solve: The Old Way</p>
-<p>Before properties, if you wanted to protect a private field, you had to write explicit &quot;getter&quot; and &quot;setter&quot; methods. C#</p>
+<p>In modern C# programming, <strong>properties</strong> are the preferred way to expose data from a class. A property is a class member that provides a flexible and controlled mechanism to <strong>read, write, or compute</strong> the value of a private field. To the outside world, a property looks and feels like a public field (<code>myObject.Name = &quot;Test&quot;</code>), but internally, it is actually a special pair of methods called <strong>accessors (<code>get</code> and <code>set</code>)</strong>.</p>
+<p>This combination gives you the ease of use of a field with the power and safety of a method, perfectly embodying the principle of <strong>encapsulation</strong>.</p>
+<p><strong>The Problem Properties Solve (The Old Way):</strong> Before properties, if you wanted to protect a private field, you had to write explicit &quot;getter&quot; and &quot;setter&quot; methods:</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
       <pre><code class="language-csharp">public class Student
 {
     private string _name; // The private data
+
     // &quot;Getter&quot; method
     public string GetName()
     {
         return _name;
     }
+
     // &quot;Setter&quot; method
     public void SetName(string name)
     {
@@ -482,26 +483,30 @@
         }
     }
 }
-// Usage: student.SetName(&quot;John&quot;); string name = student.GetName();</code></pre>
+
+// Usage:
+// student.SetName(&quot;John&quot;);
+// string name = student.GetName();</code></pre>
     </div>
-  
-<p>This works, but it's verbose and not very intuitive. Properties provide a much cleaner syntax for this exact pattern. How They Work: Backing Fields and Accessors A fully implemented property consists of two parts:</p>
+<p>This works, but it's verbose and not very intuitive. Properties provide a much cleaner syntax for this exact pattern.</p>
+<p><strong>How They Work: Backing Fields and Accessors:</strong> A fully implemented property consists of two parts:</p>
     <ol>
-      <li><strong>A private backing field:</strong> This is the actual variable that stores the data on the heap.</li>
-      <li><strong>A public property:</strong> This contains the get and/or set accessors that control access to the backing field.</li>
+      <li><strong>A private backing field:</strong> This is the actual variable that stores the data on the <strong>heap</strong>.</li>
+      <li><strong>A public property:</strong> This contains the <code>get</code> and/or <code>set</code> accessors that control access to the backing field:
+        <ul>
+          <li>The <strong><code>get</code> accessor</strong> is a method with no parameters executed when the property's value is read. It must return a value of the property's type.</li>
+          <li>The <strong><code>set</code> accessor</strong> is a method executed when a value is assigned to the property. It has an implicit parameter named <strong><code>value</code></strong> containing the assigned right-hand value.</li>
+        </ul>
+      </li>
     </ol>
-    <ul>
-      <li>The get accessor is a method with no parameters that is executed when the property's value is read. It must return a value of the property's type.</li>
-      <li>The set accessor is a method that is executed when a value is assigned to the property. It has an implicit parameter named value, which contains the value from the right side of the assignment operator.</li>
-    </ul>
-    <h3 id="sec-9-lec-1-introduction-to-properties-working-with-prope-example">Example</h3>
-<p>The Modern Property Syntax Let's refactor the Student class to use a property. C#</p>
+    <h3 id="sec-9-lec-1-introduction-to-properties-working-with-prope-example">Example: The Modern Property Syntax</h3>
+<p>Let's refactor the <code>Student</code> class to use a <strong>property</strong>:</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -509,6 +514,7 @@
 {
     // 1. A private &quot;backing field&quot; to hold the data.
     private string _name;
+
     // 2. A public property to control access to the backing field.
     public string Name
     {
@@ -518,8 +524,8 @@
             // It simply returns the value of the backing field.
             return _name;
         }
-        // The 'set' accessor is executed when you assign a value to the
-        property.
+
+        // The 'set' accessor is executed when you assign a value to the property.
         set
         {
             // 'value' is an implicit keyword holding the assigned value.
@@ -536,47 +542,40 @@
         }
     }
 }
+
 // --- In your Main method ---
 Student student = new Student();
-// This assignment calls the 'set' accessor. The string &quot;John&quot; becomes the</code></pre>
-    </div>
-  
-<p>'value' parameter. student.Name = &quot;John&quot;;</p>
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">// This read operation calls the 'get' accessor.
+// This assignment calls the 'set' accessor.
+// The string &quot;John&quot; becomes the 'value' parameter.
+student.Name = &quot;John&quot;;
+
+// This read operation calls the 'get' accessor.
 string currentName = student.Name;
 Console.WriteLine(currentName); // Output: John
-// This assignment will trigger our validation logic.</code></pre>
+
+// This assignment will trigger our validation logic.
+student.Name = &quot;&quot;; // Output: Error: Name cannot be null or empty.</code></pre>
     </div>
-  
-<p>student.Name = &quot;&quot;; // Output: Error: Name cannot be null or empty.</p>
 
     <h2 id="sec-9-lec-2-read-only-properties">Lecture 2: Read-Only Properties</h2>
     <h3 id="sec-9-lec-2-read-only-properties-introduction">Introduction</h3>
-<p>A read-only property is one that can be read from outside the class but cannot be changed. This is essential for exposing data that should be immutable to the consumer of your object.</p>
+<p>A <strong>read-only property</strong> is one that can be read from outside the class but <strong>cannot be changed</strong>. This is essential for exposing data that should be <strong>immutable</strong> to the consumer of your object.</p>
     <h3 id="sec-9-lec-2-read-only-properties-how-it-works">How It Works</h3>
-<p>You can create a read-only property in several ways. The most common is by simply omitting the set accessor. This means there is no mechanism for external code to assign a value to the property.</p>
-<p>Another modern and common way is to use an expression-bodied member, which is a concise syntax using =&gt; for properties that have only a get accessor and return the result of a single expression.</p>
-    <h3 id="sec-9-lec-2-read-only-properties-when-to-use">When to Use: &amp; Real-World Examples</h3>
+<p>You can create a read-only property by simply <strong>omitting the <code>set</code> accessor</strong>, leaving no mechanism for external code to assign a value to the property.</p>
+<p>Another modern and common way is to use an <strong>expression-bodied member</strong>, a concise syntax using <code>=&gt;</code> for properties that have only a <code>get</code> accessor and return a single expression.</p>
+    <h3 id="sec-9-lec-2-read-only-properties-when-to-use">When to Use &amp; Real-World Examples</h3>
     <ul>
-      <li><strong>Computed Values:</strong> When a property's value is calculated from other data in the object. A FullName property that combines FirstName and LastName is a classic example.</li>
-      <li><strong>Exposing Internal State:</strong> To allow external code to see the value of a private field without being able to change it.</li>
+      <li><strong>Computed Values:</strong> When a property's value is calculated from other data in the object (e.g., a <code>FullName</code> property combining <code>FirstName</code> and <code>LastName</code>).</li>
+      <li><strong>Exposing Internal State:</strong> Allowing external code to inspect the value of a private field without being able to mutate it.</li>
     </ul>
-    <h3 id="sec-9-lec-2-read-only-properties-example">Example</h3>
+    <h3 id="sec-9-lec-2-read-only-properties-example">Example: Read-Only &amp; Computed Properties</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -585,17 +584,18 @@ Console.WriteLine(currentName); // Output: John
     private string _firstName;
     private string _lastName;
     public readonly DateTime DateOfBirth;
+
     public Person(string firstName, string lastName, DateTime dob)
     {
         _firstName = firstName;
         _lastName = lastName;
         DateOfBirth = dob;
     }
-    // Read-only property for a computed value using expression-bodied
-    syntax.
-    // There is no backing field for this property; its value is computed on
-    the fly.
+
+    // Read-only property for a computed value using expression-bodied syntax.
+    // There is no backing field for this property; its value is computed on the fly.
     public string FullName =&gt; $&quot;{_firstName} {_lastName}&quot;;
+
     // Read-only property to calculate age.
     public int Age
     {
@@ -610,35 +610,37 @@ Console.WriteLine(currentName); // Output: John
         }
     }
 }
+
 // --- In your Main method ---
 Person p = new Person(&quot;Jane&quot;, &quot;Doe&quot;, new DateTime(1990, 5, 15));
-Console.WriteLine(p.FullName); // Output: Jane DoeConsole.WriteLine($&quot;Age: {p.Age}&quot;);
-// The following line would cause a compiler error because FullName is
-read-only.
-// p.FullName = &quot;John Smith&quot;; // ERROR! Property or indexer</code></pre>
+Console.WriteLine(p.FullName); // Output: Jane Doe
+Console.WriteLine($&quot;Age: {p.Age}&quot;);
+
+// The following line would cause a compiler error because FullName is read-only:
+// p.FullName = &quot;John Smith&quot;;
+// ERROR! Property or indexer 'Person.FullName' cannot be assigned to -- it is read only.</code></pre>
     </div>
-  
-<p>'Person.FullName' cannot be assigned to — it is read only.</p>
 
     <h2 id="sec-9-lec-3-write-only-properties">Lecture 3: Write-Only Properties</h2>
     <h3 id="sec-9-lec-3-write-only-properties-introduction">Introduction</h3>
-<p>A write-only property is the opposite of a read-only property: it can be written to from outside the class, but its value cannot be read back.</p>
+<p>A <strong>write-only property</strong> is the opposite of a read-only property: it can be <strong>written to</strong> from outside the class, but its value <strong>cannot be read back</strong>.</p>
     <h3 id="sec-9-lec-3-write-only-properties-how-it-works">How It Works</h3>
-<p>You create a write-only property by providing only a set accessor and omitting the get accessor. Why and When to Use It Write-only properties are extremely rare and often considered a sign of questionable design because they are counter-intuitive. An object should generally be able to report its own state.</p>
-<p>The most common (and often only valid) use case is for setting sensitive data that should never be read back, like a password. The set accessor would take the incoming password, hash it, and store the secure hash in a private field. There would be no get accessor to prevent anyone from ever reading the raw password.</p>
-    <h3 id="sec-9-lec-3-write-only-properties-example">Example</h3>
+<p>You create a write-only property by providing <strong>only a <code>set</code> accessor</strong> and omitting the <code>get</code> accessor.</p>
+<p><strong>Why and When to Use It:</strong> Write-only properties are extremely rare and often considered questionable design because an object should generally be able to report its state. The most common valid use case is <strong>setting sensitive data</strong> (such as a password) that gets hashed and stored internally without ever exposing the raw value back.</p>
+    <h3 id="sec-9-lec-3-write-only-properties-example">Example: Write-Only Password Property</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
       <pre><code class="language-csharp">public class PasswordManager
 {
     private string _hashedPassword;
+
     // This is a write-only property.
     public string Password
     {
@@ -646,52 +648,57 @@ read-only.
         {
             if (string.IsNullOrEmpty(value) || value.Length &lt; 8)
             {
-                Console.WriteLine(&quot;Error: Password must be at least 8characters.&quot;);
+                Console.WriteLine(&quot;Error: Password must be at least 8 characters.&quot;);
             }
             else
             {
                 // In a real app, you would use a strong hashing algorithm.
-                _hashedPassword = $&quot;HASHED({value})&quot;;Console.WriteLine(&quot;Password has been set successfully.&quot;);
+                _hashedPassword = $&quot;HASHED({value})&quot;;
+                Console.WriteLine(&quot;Password has been set successfully.&quot;);
             }
         }
     }
 }
-// --- In your Main method ---
-PasswordManager pm = new PasswordManager();</code></pre>
-    </div>
-  
-<p>pm.Password = &quot;MySecret123!&quot;; // This calls the 'set' accessor.</p>
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">// The following line would cause a compiler error because there is no 'get'
-accessor.
-// string myPass = pm.Password; // ERROR! The property</code></pre>
+// --- In your Main method ---
+PasswordManager pm = new PasswordManager();
+pm.Password = &quot;MySecret123!&quot;; // This calls the 'set' accessor.
+
+// The following line would cause a compiler error because there is no 'get' accessor:
+// string myPass = pm.Password;
+// ERROR! 'PasswordManager.Password' lacks the get accessor.</code></pre>
     </div>
-  
-<p>'PasswordManager.Password' cannot be used in this context because it lacks the get accessor.</p>
 
     <h2 id="sec-9-lec-4-auto-implemented-properties">Lecture 4: Auto-Implemented Properties</h2>
     <h3 id="sec-9-lec-4-auto-implemented-properties-introduction">Introduction</h3>
-<p>Auto-Implemented Properties, often called &quot;auto-properties,&quot; are a concise C# feature that dramatically simplifies property declaration. They are used in the common scenario where a property's get and set accessors do not need any custom logic; they simply read from and write to a backing field. This feature allows you to declare the property in a single line without having to explicitly declare the private backing field yourself.</p>
+<p><strong>Auto-Implemented Properties</strong> (&quot;auto-properties&quot;) are a concise C# feature that dramatically simplifies property declaration when the <code>get</code> and <code>set</code> accessors need <strong>no custom logic</strong>—allowing you to declare the property in a single line without explicitly writing a private backing field.</p>
     <h3 id="sec-9-lec-4-auto-implemented-properties-how-it-works">How It Works: Compiler Magic</h3>
-<p>When you use the auto-property syntax, you are giving an instruction to the C# compiler. When you write this: C# public string Name { get; set; } The compiler automatically generates this for you behind the scenes: C# private string _name_backingField; // A hidden, private backing field with a &quot;mangled&quot; name. public string Name</p>
+<p>When you write an auto-property like this:</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
-      <pre><code class="language-csharp">{
+      <pre><code class="language-csharp">public string Name { get; set; }</code></pre>
+    </div>
+<p>The C# compiler <strong>automatically generates</strong> a hidden private backing field and standard accessors behind the scenes:</p>
+
+    <div class="code-block-container">
+      <div class="code-header">
+        <span class="code-lang-label">C#</span>
+        <button class="copy-btn" aria-label="Copy code">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code class="language-csharp">private string _name_backingField; // Hidden, compiler-generated backing field
+
+public string Name
+{
     get
     {
         return this._name_backingField;
@@ -702,18 +709,16 @@ accessor.
     }
 }</code></pre>
     </div>
-  
-<p>You never see or interact with this hidden backing field directly, but it is there, created by the compiler to store the property's value. This gives you the best of both worlds: a clean, one-line declaration in your code, with the proper encapsulated implementation generated for you.</p>
+<p>You never interact with this hidden backing field directly, giving you the best of both worlds: a clean one-line declaration with proper <strong>encapsulation</strong> generated automatically.</p>
     <h3 id="sec-9-lec-4-auto-implemented-properties-when-to-use-it">When to Use It</h3>
-<p>This is now the standard and default way to create properties in C#. You should always start by creating an auto-property. Only if you later discover that you need to add validation or computation logic to the get or set accessor should you expand it to a fully implemented property with an explicit backing field.</p>
-    <h3 id="sec-9-lec-4-auto-implemented-properties-example">Example</h3>
-<p>A Data Transfer Object (DTO) or a simple model class is a perfect use case for auto-properties, as they are typically just containers for data. C#</p>
+<p>This is the <strong>standard and default way</strong> to create properties in C#. Always start with an auto-property, and only expand to a full property with an explicit backing field if you later need custom validation or computation logic.</p>
+    <h3 id="sec-9-lec-4-auto-implemented-properties-example">Example: Auto-Properties in a Model / DTO</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -726,193 +731,203 @@ accessor.
     public decimal Price { get; set; }
     public string Sku { get; set; }
 }
+
 // --- In your Main method ---
 Product laptop = new Product();
 laptop.Id = 101;
 laptop.Name = &quot;SuperBook Pro&quot;;
 laptop.Price = 1299.99M;
 laptop.Sku = &quot;SBP-2025-BL&quot;;
-Console.WriteLine($&quot;Product: {laptop.Name} (ID: {laptop.Id}) costs{laptop.Price:C}&quot;);</code></pre>
+
+Console.WriteLine($&quot;Product: {laptop.Name} (ID: {laptop.Id}) costs {laptop.Price:C}&quot;);</code></pre>
     </div>
-  
 
     <h2 id="sec-9-lec-5-auto-implemented-property-accessor-accessibil">Lecture 5: Auto-Implemented Property Accessor Accessibility</h2>
     <h3 id="sec-9-lec-5-auto-implemented-property-accessor-accessibil-introduction">Introduction</h3>
-<p>Even when using the concise syntax of auto-properties, C# allows you to specify different access modifiers for the get and set accessors individually. This gives you fine-grained control over how a property can be read and written, allowing you to create powerful and safe data patterns.</p>
-    <h3 id="sec-9-lec-5-auto-implemented-property-accessor-accessibil-how-it-works">How It Works: &amp; Rules</h3>
-<p>You can add an access modifier (private, protected, internal) directly to the get or set keyword. The key rule is that the modifier on an individual accessor must be more restrictive than the accessibility of the property itself. For example, you can have a public property with a private set, but you cannot have a private property with a public set.</p>
-    <h3 id="sec-9-lec-5-auto-implemented-property-accessor-accessibil-when-to-use-it">When to Use It</h3>
-<p>The private set Pattern The most common and powerful use case for this feature is creating a property with a public getter and a private setter. C# public int Id { get; private set; } This pattern creates a property that is read-only to the outside world, but can still be set from code within the class itself. This is the modern, preferred way to create fields that should be set once (typically in the constructor) and then remain immutable from an external perspective for the lifetime of the object.</p>
-    <h3 id="sec-9-lec-5-auto-implemented-property-accessor-accessibil-example">Example</h3>
-<p>Let's refactor our Product class. A product's ID should never change after it has been created. C#</p>
+<p>Even with auto-properties, C# lets you specify <strong>different access modifiers for the <code>get</code> and <code>set</code> accessors individually</strong>, giving you fine-grained control over how a property can be read and written.</p>
+    <h3 id="sec-9-lec-5-auto-implemented-property-accessor-accessibil-how-it-works">How It Works &amp; Rules</h3>
+<p>You can add an access modifier (<code>private</code>, <code>protected</code>, <code>internal</code>) directly to <code>get</code> or <code>set</code>. The key rule is that the modifier on an individual accessor <strong>must be more restrictive</strong> than the accessibility of the property itself (e.g., a <code>public</code> property can have a <code>private set</code>, not the reverse).</p>
+    <h3 id="sec-9-lec-5-auto-implemented-property-accessor-accessibil-when-to-use-it">When to Use It: The private set Pattern</h3>
+<p>The most common and powerful pattern is a <strong>public getter with a private setter</strong>:</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code class="language-csharp">public int Id { get; private set; }</code></pre>
+    </div>
+<p>This creates a property that is <strong>read-only to the outside world</strong>, while still modifiable within the class itself (typically in the constructor)—keeping state like IDs <strong>externally immutable</strong> for the object's lifetime.</p>
+    <h3 id="sec-9-lec-5-auto-implemented-property-accessor-accessibil-example">Example: Public Get, Private Set</h3>
+
+    <div class="code-block-container">
+      <div class="code-header">
+        <span class="code-lang-label">C#</span>
+        <button class="copy-btn" aria-label="Copy code">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
       <pre><code class="language-csharp">public class Product
 {
-    // This property can be read by anyone...
-    public int Id { get; private set; } // ...but can only be set by code inside
-    this class.
+    // This property can be read by anyone,
+    // but can only be set by code inside this class.
+    public int Id { get; private set; }
     public string Name { get; set; }
     public decimal Price { get; set; }
+
     // We can set the private setter in the constructor.
     public Product(int id)
     {
         this.Id = id;
     }
+
     public void ChangeName(string newName)
     {
         // We can change a regular property.
         this.Name = newName;
     }
 }
+
 // --- In your Main method ---
 Product phone = new Product(202);
 phone.Name = &quot;SuperPhone 12&quot;;
+
 // You can READ the Id from outside.
 Console.WriteLine($&quot;Created product with ID: {phone.Id}&quot;);
-// But you CANNOT WRITE to the Id from outside.
-// The following line would cause a compiler error.
-// phone.Id = 203; // ERROR! The property or indexer 'Product.Id' cannot</code></pre>
+
+// But you CANNOT WRITE to the Id from outside:
+// phone.Id = 203;
+// ERROR! 'Product.Id' cannot be used in this context because the set accessor is inaccessible.</code></pre>
     </div>
-  
-<p>be used in this context because the set accessor is inaccessible.</p>
 
     <div class="callout callout-tip">
       <div class="callout-header">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5"></path></svg>
         <span>Best Practice &amp; Architecture Tip</span>
-        
       </div>
       <div class="callout-content">
         <ul>
-  <li>Question: &quot;How would you create a property that is read-only to the public</li>
-</ul>
-  <p>but can be set internally by the class?&quot;</p>
-<ul>
-  <li>Ideal Answer: &quot;I would use an auto-property with a public getter and a</li>
-</ul>
-  <p>private setter, like public string Name { get; private set; }. This allows the</p>
-  <p>property to be set within the class, typically in the constructor, while still</p>
-  <p>appearing as read-only to any external code, which is excellent for</p>
-  <p>encapsulation.&quot;</p>
-
+    <li><strong>Question:</strong> &quot;How would you create a property that is read-only to the public but can be set internally by the class?&quot;</li>
+    <li><strong>Ideal Answer:</strong> &quot;I would use an auto-property with a <strong>public getter and a private setter</strong>, like <code>public string Name { get; private set; }</code>. This allows the property to be set within the class (typically in the constructor) while appearing read-only to external code, which is excellent for <strong>encapsulation</strong>.&quot;</li>
+  </ul>
       </div>
     </div>
-  
 
     <h2 id="sec-9-lec-6-auto-implemented-property-initializers">Lecture 6: Auto-Implemented Property Initializers</h2>
     <h3 id="sec-9-lec-6-auto-implemented-property-initializers-introduction">Introduction</h3>
-<p>This is a modern C# feature (introduced in C# 6.0) that allows you to provide a default value for an auto-implemented property directly at the point of its declaration. This makes code more concise and readable by removing the need to set default values inside the constructor.</p>
+<p>Introduced in C# 6.0, <strong>auto-property initializers</strong> let you provide a <strong>default value directly at the point of declaration</strong>, removing the need to initialize default values inside every constructor.</p>
     <h3 id="sec-9-lec-6-auto-implemented-property-initializers-how-it-works">How It Works</h3>
-<p>It's syntactic sugar. When you write public string Status { get; set; } = &quot;Active&quot;;, the compiler ensures that when a new object of this class is created, the hidden backing field for the Status property will be initialized with the value &quot;Active&quot;. This happens before the constructor runs, making it a reliable way to set default states.</p>
+<p>It is <strong>syntactic sugar</strong>. When you write <code>public string Status { get; set; } = &quot;Active&quot;;</code>, the compiler initializes the hidden backing field with <code>&quot;Active&quot;</code> <strong>before the constructor runs</strong>, ensuring a reliable default state.</p>
     <h3 id="sec-9-lec-6-auto-implemented-property-initializers-when-to-use-it">When to Use It</h3>
-<p>Use auto-property initializers anytime you want a property to have a sensible default value other than the system defaults (0, false, null). This makes your objects more robust and predictable from the moment they are created.</p>
-    <h3 id="sec-9-lec-6-auto-implemented-property-initializers-example">Example</h3>
-<p>Consider a Customer class where new customers should have a default status and join date. C#</p>
+<p>Use auto-property initializers whenever a property needs a <strong>sensible default value</strong> other than the system defaults (<code>0</code>, <code>false</code>, <code>null</code>).</p>
+    <h3 id="sec-9-lec-6-auto-implemented-property-initializers-example">Example: Property Initializers</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
       <pre><code class="language-csharp">public class Customer
 {
     public int Id { get; private set; }
+
     // Auto-property initializer sets a default value.
     public string Status { get; set; } = &quot;Active&quot;;
-    // This initializer calls a static method to get its default value.
+
+    // This initializer calls a static property to get its default value.
     public DateTime MemberSince { get; private set; } = DateTime.UtcNow;
+
     public string Name { get; set; }
+
     public Customer(int id, string name)
     {
         this.Id = id;
         this.Name = name;
-        // We no longer need to set Status or MemberSince here.
-        // They are already initialized by the time the constructor runs.
+        // Status and MemberSince are already initialized before the constructor runs.
     }
 }
+
 // --- In your Main method ---
 Customer newCustomer = new Customer(1, &quot;Jane Doe&quot;);
 Console.WriteLine($&quot;Customer: {newCustomer.Name}&quot;);
-Console.WriteLine($&quot;Status: {newCustomer.Status}&quot;); // Output: Active
-Console.WriteLine($&quot;Member Since: {newCustomer.MemberSince}&quot;); //</code></pre>
+Console.WriteLine($&quot;Status: {newCustomer.Status}&quot;);             // Output: Active
+Console.WriteLine($&quot;Member Since: {newCustomer.MemberSince}&quot;); // Output: Current date/time</code></pre>
     </div>
-  
-    <h3 id="sec-9-lec-6-auto-implemented-property-initializers-output">Output</h3>
-<p>The current date/time</p>
 
     <h2 id="sec-9-lec-7-imp-points-to-remember-about-properties">Lecture 7: IMP Points to Remember about Properties</h2>
     <h3 id="sec-9-lec-7-imp-points-to-remember-about-properties-introduction">Introduction</h3>
-<p>This lecture consolidates the most critical, practical, and interview-worthy points about working with properties.</p>
+<p>This lecture consolidates the most critical, practical, and interview-worthy points about working with <strong>properties</strong>.</p>
     <ol>
-      <li>Properties are Methods in Disguise This is the most fundamental concept to understand. A property is not a direct variable; it is syntactic sugar over one or two methods (get and/or set). Understanding this explains why you can add logic to them and control their accessibility. An interviewer might ask &quot;What is the difference between a public field and a public property?&quot; The answer is that a property provides a layer of abstraction and control through its accessors, while a public field offers no protection or logic whatsoever.</li>
-      <li>Auto-Properties Are The Standard In modern C#, you should always start with an auto-property. C# public string Name { get; set; } Only expand it to a full property with an explicit backing field if and when you need to add custom logic to the get or set accessor. This keeps your code clean and concise.</li>
-      <li>The public { get; private set; } Pattern is a Cornerstone of Encapsulation This pattern is extremely common and powerful. It allows you to create properties that are publicly readable but can only be modified from within the class. This is the ideal way to handle properties like IDs, creation dates, or any state that should be immutable to the outside world after an object is created.</li>
-      <li>Properties vs. Methods: A Guideline An interview question might be, &quot;When do you use a property versus a method?&quot; Here’s a good guideline:</li>
-    </ol>
+      <li><strong>Properties are Methods in Disguise:</strong> A property is not a direct variable; it is <strong>syntactic sugar over one or two methods (<code>get</code> and/or <code>set</code>)</strong>. Unlike a public field, a property provides a layer of abstraction, validation, and access control.</li>
+      <li><strong>Auto-Properties Are The Standard:</strong> Always start with an auto-property (<code>public string Name { get; set; }</code>), and expand to an explicit backing field only when custom accessor logic is needed.</li>
+      <li><strong>The <code>public { get; private set; }</code> Pattern is a Cornerstone of Encapsulation:</strong> Ideal for IDs, creation timestamps, or any state that should be publicly readable yet immutable from outside after creation.</li>
+      <li><strong>Properties vs. Methods: A Guideline:</strong>
 
     <div class="callout callout-tip">
       <div class="callout-header">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5"></path></svg>
         <span>Best Practice &amp; Architecture Tip</span>
-        
       </div>
       <div class="callout-content">
         <ul>
-      <li>Use a Property if:</li>
-      <li>The member represents a piece of data or an attribute of the object (e.g., Name, Color, Age).</li>
-      <li>Getting the value is a fast, simple operation that does not have significant side effects.</li>
-      <li>Use a Method if:</li>
-      <li>The member performs an action or a verb (e.g., Save(), Calculate(), Convert()).</li>
-      <li>The operation is complex, slow, or has noticeable side effects.</li>
-      <li>The operation takes parameters. (Properties do not, but indexers do).</li>
-    </ul>
-
+    <li><strong>Use a Property if:</strong>
+      <ul>
+        <li>The member represents a <strong>piece of data or an attribute</strong> of the object (e.g., <code>Name</code>, <code>Color</code>, <code>Age</code>).</li>
+        <li>Getting the value is a <strong>fast, simple operation</strong> without significant side effects.</li>
+      </ul>
+    </li>
+    <li><strong>Use a Method if:</strong>
+      <ul>
+        <li>The member performs an <strong>action or a verb</strong> (e.g., <code>Save()</code>, <code>Calculate()</code>, <code>Convert()</code>).</li>
+        <li>The operation is <strong>complex, slow, or has noticeable side effects</strong>, or takes parameters.</li>
+      </ul>
+    </li>
+  </ul>
       </div>
     </div>
-  
+      </li>
+    </ol>
+
     <h2 id="sec-9-lec-8-intro-to-indexers-working-with-indexers">Lecture 8: Intro to Indexers &amp; Working with Indexers</h2>
     <h3 id="sec-9-lec-8-intro-to-indexers-working-with-indexers-introduction">Introduction</h3>
-<p>An indexer is a special type of class member that allows an object of your class to be accessed using the familiar square bracket [] notation, just like an array or a dictionary. Its purpose is to provide a more natural and intuitive syntax for accessing elements when your class logically represents a collection or list of items. Instead of writing myTeam.GetPlayer(0), an indexer allows you to write the much cleaner myTeam[0].</p>
+<p>An <strong>indexer</strong> is a special class member that allows an object of your class to be accessed using <strong>square bracket <code>[]</code> notation</strong>, just like an array or dictionary. Instead of writing <code>myTeam.GetPlayer(0)</code>, an indexer lets you write the much cleaner <code>myTeam[0]</code>.</p>
     <h3 id="sec-9-lec-8-intro-to-indexers-working-with-indexers-how-it-works">How It Works: Syntax and Mechanics</h3>
-<p>An indexer looks very similar to a property, but with two key differences:</p>
+<p>An indexer looks very similar to a property, with <strong>two key differences</strong>:</p>
     <ol>
-      <li>It is declared using the this keyword as its name.</li>
-      <li>It takes one or more parameters inside the square brackets, which become the &quot;index&quot; or &quot;key&quot;. Like a property, an indexer has get and set accessors.</li>
+      <li>It is declared using the <strong><code>this</code> keyword</strong> as its name.</li>
+      <li>It takes <strong>one or more parameters inside square brackets</strong>, which become the &quot;index&quot; or &quot;key&quot;.</li>
     </ol>
     <ul>
-      <li>The get accessor is executed when you read from the indexer (e.g., var player = myTeam[0];). The index value (0) is passed into the indexer's parameter.</li>
-      <li>The set accessor is executed when you assign a value to the indexer (e.g., myTeam[0] = &quot;New Player&quot;;). It receives both the index value (0) and the assigned value (in the implicit value keyword).</li>
+      <li>The <strong><code>get</code> accessor</strong> executes when you read (<code>var player = myTeam[0];</code>), receiving the index parameter.</li>
+      <li>The <strong><code>set</code> accessor</strong> executes when you assign (<code>myTeam[0] = &quot;New Player&quot;;</code>), receiving both the index and the implicit <code>value</code> parameter.</li>
     </ul>
     <h3 id="sec-9-lec-8-intro-to-indexers-working-with-indexers-when-to-use-it">When to Use It</h3>
-<p>You should implement an indexer when the primary purpose of your class is to encapsulate and manage an internal collection (like an array, list, or dictionary). It provides a simplified &quot;front-end&quot; for a more complex &quot;back-end&quot; storage mechanism.</p>
-    <h3 id="sec-9-lec-8-intro-to-indexers-working-with-indexers-example">Example</h3>
-<p>Let's create a Team class that internally stores player names in a List&lt;string&gt;. We will expose access to this list through an indexer, adding our own bounds- checking logic for safety. C#</p>
+<p>Implement an indexer when the primary purpose of your class is to <strong>encapsulate and manage an internal collection</strong> (array, list, or dictionary), providing a clean front-end over internal storage.</p>
+    <h3 id="sec-9-lec-8-intro-to-indexers-working-with-indexers-example">Example: Encapsulating a List with an Indexer</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
       <pre><code class="language-csharp">using System;
 using System.Collections.Generic;
+
 public class Team
 {
     // The private backing collection.
     private List&lt;string&gt; _players = new List&lt;string&gt;();
+
     // The indexer declaration. It takes an integer 'index'.
     public string this[int index]
     {
@@ -927,6 +942,7 @@ public class Team
             // Return null or throw an exception if the index is out of bounds.
             return null;
         }
+
         // The 'set' accessor for adding or updating a player's name.
         set
         {
@@ -942,60 +958,66 @@ public class Team
             }
         }
     }
+
     public int PlayerCount =&gt; _players.Count;
 }
+
 // --- In your Main method ---
 Team myTeam = new Team();
+
 // Use the 'set' accessor of the indexer to add players.
 myTeam[0] = &quot;Alice&quot;;
 myTeam[1] = &quot;Bob&quot;;
 myTeam[2] = &quot;Charlie&quot;;
+
 // Use the 'get' accessor of the indexer to read player names.
 Console.WriteLine($&quot;Player at index 1 is: {myTeam[1]}&quot;); // Output: Bob
+
 // Update a player using the setter.
 myTeam[0] = &quot;Alicia&quot;;
-Console.WriteLine($&quot;Player at index 0 is now: {myTeam[0]}&quot;); // Output:
-Alicia
+Console.WriteLine($&quot;Player at index 0 is now: {myTeam[0]}&quot;); // Output: Alicia
+
 // Access an invalid index.
-Console.WriteLine($&quot;Player at index 5 is: {myTeam[5] ?? &quot;Not Found&quot;}&quot;); //</code></pre>
+Console.WriteLine($&quot;Player at index 5 is: {myTeam[5] ?? &quot;Not Found&quot;}&quot;); // Output: Not Found</code></pre>
     </div>
-  
-    <h3 id="sec-9-lec-8-intro-to-indexers-working-with-indexers-output">Output: Not Found</h3>
 
     <h2 id="sec-9-lec-9-indexer-overloading">Lecture 9: Indexer Overloading</h2>
     <h3 id="sec-9-lec-9-indexer-overloading-introduction">Introduction</h3>
-<p>Just like methods, indexers can be overloaded. This means you can declare multiple indexers in the same class, as long as their signatures are different. The signature of an indexer is determined by the number and/or type of its parameters (the values inside the square brackets).</p>
+<p>Just like methods, <strong>indexers can be overloaded</strong>. You can declare multiple indexers in the same class as long as their <strong>signatures (number and/or types of index parameters) differ</strong>.</p>
     <h3 id="sec-9-lec-9-indexer-overloading-how-it-works">How It Works</h3>
-<p>The C# compiler determines which indexer to call based on the data type of the index you provide in the square brackets. This allows you to provide multiple, intuitive ways to look up data in your encapsulated collection. For example, you can have one indexer to look up an item by its integer position and another to look up the same item by its string name or key.</p>
+<p>The C# compiler selects which indexer to invoke based on the <strong>data type of the index argument</strong> inside the square brackets—allowing both positional integer lookup and key-based string lookup.</p>
     <h3 id="sec-9-lec-9-indexer-overloading-when-to-use-it">When to Use It</h3>
-<p>Indexer overloading is perfect for classes that represent more complex collections where items can be identified in multiple ways. A common pattern is to have an int indexer for positional access and a string indexer for key-based lookup, making the class behave like both an array and a dictionary.</p>
-    <h3 id="sec-9-lec-9-indexer-overloading-example">Example</h3>
-<p>Let's enhance our Team class. Instead of just storing names, it will now store Player objects. We will provide an int indexer to get a player by their position and a string indexer to look up a player by their name. C#</p>
+<p>Ideal for collection-wrapping classes where items can be identified in multiple ways (e.g., an <code>int</code> indexer for position and a <code>string</code> indexer for key-based lookup).</p>
+    <h3 id="sec-9-lec-9-indexer-overloading-example">Example: Overloaded int and string Indexers</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
       <pre><code class="language-csharp">using System;
 using System.Collections.Generic;
 using System.Linq;
+
 public class Player
 {
     public string Name { get; set; }
     public int JerseyNumber { get; set; }
 }
+
 public class Team
 {
     private List&lt;Player&gt; _players = new List&lt;Player&gt;();
+
     // Method to add players to the team
     public void AddPlayer(Player player)
     {
         _players.Add(player);
     }
+
     // --- Indexer Overload 1: Takes an integer index ---
     public Player this[int index]
     {
@@ -1008,58 +1030,62 @@ public class Team
             return null;
         }
     }
+
     // --- Indexer Overload 2: Takes a string name ---
     public Player this[string name]
     {
         get
         {
             // Use LINQ to find the first player with a matching name.
-            return _players.FirstOrDefault(p =&gt; p.Name.Equals(name,StringComparison.OrdinalIgnoreCase));
+            return _players.FirstOrDefault(
+                p =&gt; p.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
         }
     }
 }
+
 // --- In your Main method ---
 Team myTeam = new Team();
 myTeam.AddPlayer(new Player { Name = &quot;Alice&quot;, JerseyNumber = 10 });
 myTeam.AddPlayer(new Player { Name = &quot;Bob&quot;, JerseyNumber = 7 });
+
 // Using the INT indexer
 Player firstPlayer = myTeam[0];
-Console.WriteLine($&quot;Player at index 0 is {firstPlayer.Name}, Jersey#{firstPlayer.JerseyNumber}&quot;);
+Console.WriteLine(
+    $&quot;Player at index 0 is {firstPlayer.Name}, Jersey #{firstPlayer.JerseyNumber}&quot;);
+
 // Using the STRING indexer
 Player bob = myTeam[&quot;Bob&quot;];
 Console.WriteLine($&quot;Looked up Bob by name. Jersey #{bob.JerseyNumber}&quot;);
+
 Player charlie = myTeam[&quot;Charlie&quot;];
 Console.WriteLine($&quot;Is Charlie on the team? {charlie == null}&quot;);</code></pre>
     </div>
-  
 
     <h2 id="sec-9-lec-10-imp-points-to-remember-about-properties-index">Lecture 10: IMP Points to Remember about Properties &amp; Indexers</h2>
     <h3 id="sec-9-lec-10-imp-points-to-remember-about-properties-index-introduction">Introduction</h3>
-<p>This lecture consolidates the most critical, practical, and interview-worthy points about both properties and indexers.</p>
+<p>This lecture consolidates the most critical, practical, and interview-worthy points about both <strong>properties and indexers</strong>.</p>
     <ol>
-      <li>Properties are Methods in Disguise This is the most fundamental concept. A property is not a direct variable; it is syntactic sugar over one or two methods (get and/or set). This explains why you can add logic to them, control their accessibility, and why they are central to encapsulation.</li>
-      <li>Auto-Properties Are The Standard In modern C#, you should always start with an auto-property (public string Name { get; set; }). Only expand it to a full property with an explicit backing field if and when you need to add custom logic to the get or set accessor.</li>
-      <li>The public { get; private set; } Pattern is a Cornerstone of Encapsulation This pattern is extremely common and powerful. It allows you to create properties that are publicly readable but can only be modified from within the class, making it ideal for IDs or state that should be immutable to the outside world after an object is created.</li>
-      <li>Indexers Provide &quot;Array-Like&quot; Syntax The entire purpose of an indexer is to make an object that represents a collection more intuitive to use. It's syntactic sugar that makes your class feel like a built-in array or dictionary.</li>
-      <li>Properties vs. Indexers: A Key Interview Topic Be prepared to clearly articulate the differences.</li>
-    </ol>
+      <li><strong>Properties are Methods in Disguise:</strong> Syntactic sugar over <code>get</code>/<code>set</code> methods, enabling validation, logic, and access control central to <strong>encapsulation</strong>.</li>
+      <li><strong>Auto-Properties Are The Standard:</strong> Start with <code>public string Name { get; set; }</code> and expand only when custom logic is required.</li>
+      <li><strong>The <code>public { get; private set; }</code> Pattern is a Cornerstone of Encapsulation:</strong> Publicly readable, internally mutable, externally immutable after construction.</li>
+      <li><strong>Indexers Provide &quot;Array-Like&quot; Syntax:</strong> Makes collection-encapsulating classes feel like built-in arrays or dictionaries.</li>
+      <li><strong>Properties vs. Indexers: A Key Interview Topic:</strong>
 
     <div class="callout callout-tip">
       <div class="callout-header">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5"></path></svg>
         <span>Best Practice &amp; Architecture Tip</span>
-        
       </div>
       <div class="callout-content">
         <ul>
-      <li><strong>Access:</strong> Properties are accessed by a static name known at compile time (myObject.Name). Indexers are accessed by a dynamic index or key whose value is often not known until run-time (myObject[key]).</li>
-      <li><strong>Static Members:</strong> Properties can be declared as static (e.g., DateTime.Now). Indexers must always be instance members; they operate on a specific object.</li>
-      <li><strong>Parameters:</strong> Properties do not take parameters in their call. Indexers always take at least one parameter (the index).</li>
-    </ul>
-
+    <li><strong>Access:</strong> Properties are accessed by a <strong>static name</strong> known at compile time (<code>myObject.Name</code>). Indexers are accessed by a <strong>dynamic index or key</strong> whose value may only be known at run-time (<code>myObject[key]</code>).</li>
+    <li><strong>Static Members:</strong> Properties can be declared as <strong><code>static</code></strong> (e.g., <code>DateTime.Now</code>). Indexers must <strong>always be instance members</strong>.</li>
+    <li><strong>Parameters:</strong> Properties do not take parameters; indexers <strong>always take at least one parameter</strong> (the index).</li>
+  </ul>
       </div>
     </div>
-  
+      </li>
+    </ol>
       </article>
 
       <!-- Section Completion Tracker -->
@@ -1075,7 +1101,7 @@ Console.WriteLine($&quot;Is Charlie on the team? {charlie == null}&quot;);</code
       </div>
 
       <!-- Bottom Navigation Prev / Next -->
-      <nav class="bottom-nav">
+      <nav class="bottom-nav" aria-label="Section navigation">
         
     <a href="section-08.html" class="nav-card prev">
       <span class="nav-direction">&larr; Previous Section</span>
@@ -1098,182 +1124,172 @@ Console.WriteLine($&quot;Is Charlie on the team? {charlie == null}&quot;);</code
     </main>
 
     <!-- Right Table of Contents (TOC) -->
-    <aside class="docs-toc">
+    <aside class="docs-toc" aria-label="On This Page">
       <div class="toc-title">On This Page</div>
       <ul class="toc-list">
-        
       <li class="toc-item ">
-        <a href="#sec-9-lec-1-introduction-to-properties-working-with-prope" class="toc-link">Lecture 1: Introduction to Properties &amp; Working </a>
+        <a href="#sec-9-lec-1-introduction-to-properties-working-with-prope" class="toc-link">Lecture 1: Introduction to Properties &amp; Working with Properties</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-9-lec-1-introduction-to-properties-working-with-prope-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-9-lec-1-introduction-to-properties-working-with-prope-example" class="toc-link">Example</a>
+        <a href="#sec-9-lec-1-introduction-to-properties-working-with-prope-example" class="toc-link">Example: The Modern Property Syntax</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-9-lec-2-read-only-properties" class="toc-link">Lecture 2: Read-Only Properties</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-9-lec-2-read-only-properties-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-9-lec-2-read-only-properties-how-it-works" class="toc-link">How It Works</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-9-lec-2-read-only-properties-when-to-use" class="toc-link">When to Use: &amp; Real-World Examples</a>
+        <a href="#sec-9-lec-2-read-only-properties-when-to-use" class="toc-link">When to Use &amp; Real-World Examples</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-9-lec-2-read-only-properties-example" class="toc-link">Example</a>
+        <a href="#sec-9-lec-2-read-only-properties-example" class="toc-link">Example: Read-Only &amp; Computed Properties</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-9-lec-3-write-only-properties" class="toc-link">Lecture 3: Write-Only Properties</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-9-lec-3-write-only-properties-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-9-lec-3-write-only-properties-how-it-works" class="toc-link">How It Works</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-9-lec-3-write-only-properties-example" class="toc-link">Example</a>
+        <a href="#sec-9-lec-3-write-only-properties-example" class="toc-link">Example: Write-Only Password Property</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-9-lec-4-auto-implemented-properties" class="toc-link">Lecture 4: Auto-Implemented Properties</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-9-lec-4-auto-implemented-properties-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-9-lec-4-auto-implemented-properties-how-it-works" class="toc-link">How It Works: Compiler Magic</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-9-lec-4-auto-implemented-properties-when-to-use-it" class="toc-link">When to Use It</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-9-lec-4-auto-implemented-properties-example" class="toc-link">Example</a>
+        <a href="#sec-9-lec-4-auto-implemented-properties-example" class="toc-link">Example: Auto-Properties in a Model / DTO</a>
       </li>
-    
+
       <li class="toc-item ">
-        <a href="#sec-9-lec-5-auto-implemented-property-accessor-accessibil" class="toc-link">Lecture 5: Auto-Implemented Property Accessor Ac</a>
+        <a href="#sec-9-lec-5-auto-implemented-property-accessor-accessibil" class="toc-link">Lecture 5: Auto-Implemented Property Accessor Accessibility</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-9-lec-5-auto-implemented-property-accessor-accessibil-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-9-lec-5-auto-implemented-property-accessor-accessibil-how-it-works" class="toc-link">How It Works: &amp; Rules</a>
+        <a href="#sec-9-lec-5-auto-implemented-property-accessor-accessibil-how-it-works" class="toc-link">How It Works &amp; Rules</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-9-lec-5-auto-implemented-property-accessor-accessibil-when-to-use-it" class="toc-link">When to Use It</a>
+        <a href="#sec-9-lec-5-auto-implemented-property-accessor-accessibil-when-to-use-it" class="toc-link">When to Use It: The private set Pattern</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-9-lec-5-auto-implemented-property-accessor-accessibil-example" class="toc-link">Example</a>
+        <a href="#sec-9-lec-5-auto-implemented-property-accessor-accessibil-example" class="toc-link">Example: Public Get, Private Set</a>
       </li>
-    
+
       <li class="toc-item ">
-        <a href="#sec-9-lec-6-auto-implemented-property-initializers" class="toc-link">Lecture 6: Auto-Implemented Property Initializer</a>
+        <a href="#sec-9-lec-6-auto-implemented-property-initializers" class="toc-link">Lecture 6: Auto-Implemented Property Initializers</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-9-lec-6-auto-implemented-property-initializers-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-9-lec-6-auto-implemented-property-initializers-how-it-works" class="toc-link">How It Works</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-9-lec-6-auto-implemented-property-initializers-when-to-use-it" class="toc-link">When to Use It</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-9-lec-6-auto-implemented-property-initializers-example" class="toc-link">Example</a>
+        <a href="#sec-9-lec-6-auto-implemented-property-initializers-example" class="toc-link">Example: Property Initializers</a>
       </li>
-    
-      <li class="toc-item toc-sub-item">
-        <a href="#sec-9-lec-6-auto-implemented-property-initializers-output" class="toc-link">Output</a>
-      </li>
-    
+
       <li class="toc-item ">
-        <a href="#sec-9-lec-7-imp-points-to-remember-about-properties" class="toc-link">Lecture 7: IMP Points to Remember about Properti</a>
+        <a href="#sec-9-lec-7-imp-points-to-remember-about-properties" class="toc-link">Lecture 7: IMP Points to Remember about Properties</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-9-lec-7-imp-points-to-remember-about-properties-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item ">
-        <a href="#sec-9-lec-8-intro-to-indexers-working-with-indexers" class="toc-link">Lecture 8: Intro to Indexers &amp; Working with Inde</a>
+        <a href="#sec-9-lec-8-intro-to-indexers-working-with-indexers" class="toc-link">Lecture 8: Intro to Indexers &amp; Working with Indexers</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-9-lec-8-intro-to-indexers-working-with-indexers-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-9-lec-8-intro-to-indexers-working-with-indexers-how-it-works" class="toc-link">How It Works: Syntax and Mechanics</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-9-lec-8-intro-to-indexers-working-with-indexers-when-to-use-it" class="toc-link">When to Use It</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-9-lec-8-intro-to-indexers-working-with-indexers-example" class="toc-link">Example</a>
+        <a href="#sec-9-lec-8-intro-to-indexers-working-with-indexers-example" class="toc-link">Example: Encapsulating a List with an Indexer</a>
       </li>
-    
-      <li class="toc-item toc-sub-item">
-        <a href="#sec-9-lec-8-intro-to-indexers-working-with-indexers-output" class="toc-link">Output: Not Found</a>
-      </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-9-lec-9-indexer-overloading" class="toc-link">Lecture 9: Indexer Overloading</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-9-lec-9-indexer-overloading-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-9-lec-9-indexer-overloading-how-it-works" class="toc-link">How It Works</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-9-lec-9-indexer-overloading-when-to-use-it" class="toc-link">When to Use It</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-9-lec-9-indexer-overloading-example" class="toc-link">Example</a>
+        <a href="#sec-9-lec-9-indexer-overloading-example" class="toc-link">Example: Overloaded int and string Indexers</a>
       </li>
-    
+
       <li class="toc-item ">
-        <a href="#sec-9-lec-10-imp-points-to-remember-about-properties-index" class="toc-link">Lecture 10: IMP Points to Remember about Propert</a>
+        <a href="#sec-9-lec-10-imp-points-to-remember-about-properties-index" class="toc-link">Lecture 10: IMP Points to Remember about Properties &amp; Indexers</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-9-lec-10-imp-points-to-remember-about-properties-index-introduction" class="toc-link">Introduction</a>
       </li>
-    
       </ul>
     </aside>
 

@@ -19,7 +19,7 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
       </button>
       <button class="sidebar-toggle-btn" id="sidebarToggleBtn" title="Toggle Sidebar (Collapse/Expand)" aria-label="Toggle Sidebar" aria-expanded="true">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
         <span class="sidebar-toggle-text">&laquo; Collapse</span>
       </button>
       <a href="../index.html" class="brand-link">
@@ -42,7 +42,7 @@
       </button>
 
       <button class="theme-toggle-btn" aria-label="Toggle dark/light theme">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg>
       </button>
     </div>
   </header>
@@ -57,7 +57,7 @@
       <div class="sidebar-top-bar">
         <span class="sidebar-top-title">Course Outline</span>
         <button class="sidebar-close-btn mobile-only-btn" id="sidebarCloseBtn" title="Close Sidebar" aria-label="Close navigation sidebar">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
           <span>Close</span>
         </button>
       </div>
@@ -417,7 +417,7 @@
 
       <!-- Floating Expand Button when Sidebar is Collapsed -->
       <button class="expand-sidebar-pill" id="expandSidebarPill" title="Expand Sidebar">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
         <span>&raquo; Expand Sidebar</span>
       </button>
 
@@ -453,32 +453,47 @@
         
     <h2 id="sec-15-lec-1-overview-of-system-object-class">Lecture 1: Overview of System.Object class</h2>
     <h3 id="sec-15-lec-1-overview-of-system-object-class-introduction">Introduction</h3>
-<p>Object (or its C# alias, object) is the most important class. It is the ultimate base class, the universal ancestor from which every single type in C# implicitly derives. Object.</p>
-<p>This design choice is the foundation of C#'s powerful and unified type system. Internal Class Hierarchy and Design The hierarchy ensures that every type shares a common foundation. Here's how it's structured:</p>
+<p>In the .NET type system, <strong><code>System.Object</code></strong> (or its C# alias, <code>object</code>) is the most important class. It is the <strong>ultimate base class</strong>, the universal ancestor from which every single type in C# implicitly derives. Whether you create a <code>class</code>, a <code>struct</code>, an <code>enum</code>, or even use a primitive type like <code>int</code> or <code>double</code>, they all ultimately trace their lineage back to <code>System.Object</code>. This design choice is the foundation of C#'s powerful and <strong>unified type system</strong>.</p>
+    <h4>Internal Class Hierarchy and Design</h4>
+<p>The hierarchy ensures that every type shares a common foundation. Here's how it's structured:</p>
     <ul>
-      <li>System.Object: The root of everything.</li>
-      <li>Reference Types (class, delegate, string, etc.): These types inherit directly from System.Object.</li>
-      <li>Value Types (struct, enum, int, double, etc.): These types inherit from a special abstract class called System.ValueType, which in turn inherits directly from System.Object. Why was it designed like that? The Unified Type System The primary reason for this design is to create a unified type system. By having a single, common base class, the .NET framework guarantees that every single variable, regardless of its specific type, shares a baseline set of functionalities. This provides several powerful benefits:</li>
+      <li><strong><code>System.Object</code>:</strong> The <strong>root</strong> of everything.
+        <ul>
+          <li><strong>Reference Types</strong> (<code>class</code>, <code>delegate</code>, <code>string</code>, etc.): These types inherit <strong>directly from <code>System.Object</code></strong>.</li>
+          <li><strong>Value Types</strong> (<code>struct</code>, <code>enum</code>, <code>int</code>, <code>double</code>, etc.): These types inherit from a special abstract class called <strong><code>System.ValueType</code></strong>, which in turn inherits directly from <code>System.Object</code>.</li>
+        </ul>
+      </li>
     </ul>
+    <h4>Why was it designed like that? The Unified Type System</h4>
+<p>The primary reason for this design is to create a <strong>unified type system</strong>. By having a single, common base class, the .NET framework guarantees that every single variable, regardless of its specific type, shares a <strong>baseline set of functionalities</strong>. This provides several powerful benefits:</p>
     <ol>
-      <li><strong>Polymorphism:</strong> It allows you to write methods that can operate on any type. You can create a variable of type object and assign literally any value to it, because everything &quot;is an&quot; object.</li>
-      <li><strong>Common Services:</strong> It ensures that every object has access to a fundamental set of methods for basic operations like comparing for equality (Equals), getting a string representation (ToString), and retrieving type information (GetType).</li>
-      <li>General-Purpose Collections: Before generics, this design allowed for the creation of collections like ArrayList that could store a mix of any data types, because they could all be treated as their base object type. (This led to boxing/unboxing, which we'll cover soon). Interview Perspective</li>
+      <li><strong>Polymorphism:</strong> It allows you to write methods that can operate on any type. You can create a variable of type <code>object</code> and assign literally any value to it, because everything &quot;is an&quot; <code>object</code>.</li>
+      <li><strong>Common Services:</strong> It ensures that every object has access to a fundamental set of methods for basic operations like comparing for equality (<code>Equals</code>), getting a string representation (<code>ToString</code>), and retrieving type information (<code>GetType</code>).</li>
+      <li><strong>General-Purpose Collections:</strong> Before generics, this design allowed for the creation of collections like <code>ArrayList</code> that could store a mix of any data types, because they could all be treated as their base <code>object</code> type. (This led to <strong>boxing/unboxing</strong>, which we'll cover soon).</li>
     </ol>
-    <ul>
-      <li><strong>Question:</strong> &quot;What is the role of System.Object in C#?&quot;</li>
-      <li><strong>Ideal Answer:</strong> &quot;System.Object is the ultimate base class for all types in the .NET framework, creating a unified type system. Every type, including both reference types and value types, implicitly inherits from it. This design guarantees that every object has a common set of methods like ToString(), Equals(), and GetHashCode(), enabling a powerful level of polymorphism where any type can be treated as an object.&quot;</li>
-    </ul>
+    <div class="callout callout-tip">
+      <div class="callout-header">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5"></path></svg>
+        <span>Interview Perspective</span>
+      </div>
+      <div class="callout-content">
+        <ul>
+          <li><strong>Question:</strong> &quot;What is the role of <code>System.Object</code> in C#?&quot;</li>
+          <li><strong>Ideal Answer:</strong> &quot;<strong><code>System.Object</code></strong> is the ultimate base class for all types in the .NET framework, creating a <strong>unified type system</strong>. Every type, including both <strong>reference types</strong> and <strong>value types</strong>, implicitly inherits from it. This design guarantees that every object has a common set of methods like <code>ToString()</code>, <code>Equals()</code>, and <code>GetHashCode()</code>, enabling a powerful level of <strong>polymorphism</strong> where any type can be treated as an <code>object</code>.&quot;</li>
+        </ul>
+      </div>
+    </div>
 
     <h2 id="sec-15-lec-2-understanding-and-overriding-methods-of-objec">Lecture 2: Understanding and Overriding Methods of Object class</h2>
     <h3 id="sec-15-lec-2-understanding-and-overriding-methods-of-objec-introduction">Introduction</h3>
-<p>Object, it also inherits its public and protected instance methods. These methods provide foundational behavior, but their default implementations are often too generic. To make your classes behave intelligently, you will frequently override these methods to provide your own custom logic. The Four Important Instance Methods</p>
+<p>Since every class you create implicitly inherits from <strong><code>System.Object</code></strong>, it also inherits its <code>public</code> and <code>protected</code> instance methods. These methods provide foundational behavior, but their default implementations are often too generic. To make your classes behave intelligently, you will frequently <strong><code>override</code> these methods</strong> to provide your own custom logic.</p>
+    <h4>The Four Important Instance Methods</h4>
     <ol>
-      <li>ToString()</li>
+      <li><strong><code>ToString()</code></strong></li>
     </ol>
     <ul>
-      <li><strong>Default Behavior:</strong> The default implementation of ToString() is not very useful. It simply returns a string containing the fully qualified name of the type (e.g., &quot;MyProject.Person&quot;).</li>
-      <li><strong>Overriding (virtual):</strong> This method is marked as virtual, meaning it is designed to be overridden. You should override ToString() in your classes to provide a meaningful, human-readable string representation of the object's current state. This is invaluable for logging and debugging.</li>
+      <li><strong>Default Behavior:</strong> The default implementation of <code>ToString()</code> is not very useful. It simply returns a string containing the <strong>fully qualified name of the type</strong> (e.g., <code>&quot;MyProject.Person&quot;</code>).</li>
+      <li><strong>Overriding (<code>virtual</code>):</strong> This method is marked as <strong><code>virtual</code></strong>, meaning it is designed to be overridden. You should override <code>ToString()</code> in your classes to provide a meaningful, human-readable string representation of the object's current state. This is invaluable for <strong>logging and debugging</strong>.</li>
     </ul>
     <h3 id="sec-15-lec-2-understanding-and-overriding-methods-of-objec-example">Example</h3>
 
@@ -486,7 +501,7 @@
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -505,22 +520,25 @@ Car myCar = new Car { Model = &quot;Mustang&quot;, Year = 2023 };
 Console.WriteLine(myCar.ToString()); // Output: 2023 Mustang</code></pre>
     </div>
   
-    <ol>
-      <li>Equals(object obj)</li>
+    <ol start="2">
+      <li><strong><code>Equals(object obj)</code></strong></li>
     </ol>
     <ul>
-      <li><strong>Default Behavior:</strong> This is a critical interview topic. The default behavior depends on the type:</li>
-      <li>For reference types (class), it performs reference equality. It returns true only if two variables point to the exact same object in memory.</li>
-      <li>For value types (struct), it performs value equality. It uses reflection to compare all fields of the two structs for equality.</li>
-      <li><strong>Overriding (virtual):</strong> You override Equals() to define a custom meaning of &quot;equality&quot; for your class, usually by comparing the values of key fields or properties.</li>
-      <li><strong>Example:</strong> C#</li>
+      <li><strong>Default Behavior:</strong> This is a critical interview topic. The default behavior depends on the type:
+        <ul>
+          <li>For <strong>reference types (<code>class</code>)</strong>, it performs <strong>reference equality</strong>. It returns <code>true</code> only if two variables point to the exact same object in memory.</li>
+          <li>For <strong>value types (<code>struct</code>)</strong>, it performs <strong>value equality</strong>. It uses reflection to compare all fields of the two structs for equality.</li>
+        </ul>
+      </li>
+      <li><strong>Overriding (<code>virtual</code>):</strong> You override <code>Equals()</code> to define a custom meaning of <strong>&quot;equality&quot;</strong> for your class, usually by comparing the values of key fields or properties.</li>
     </ul>
+    <p><strong>Example:</strong></p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -544,29 +562,29 @@ Console.WriteLine(p1.Equals(p2)); // Output: True
 Console.WriteLine(p1.Equals(p3)); // Output: False</code></pre>
     </div>
   
-    <ol>
-      <li>GetHashCode()</li>
+    <ol start="3">
+      <li><strong><code>GetHashCode()</code></strong></li>
     </ol>
     <ul>
-      <li>What is a Hash Code? A hash code is a numeric value of a fixed size that is generated from an object. It's not unique, but a good hashing algorithm will produce a wide distribution of values, minimizing collisions (when two different objects produce the same hash code). The primary purpose of a hash code is to enable high-performance lookups in hash-based collections like Dictionary&lt;TKey, TValue&gt; and HashSet&lt;T&gt;.</li>
-      <li>How do Hash-Based Collections Work? When you add an item to a Dictionary, the dictionary doesn't loop through all its existing items to see if the key is already there. Instead:</li>
+      <li><strong>What is a Hash Code?</strong> A <strong>hash code</strong> is a numeric value of a fixed size that is generated from an object. It's not unique, but a good hashing algorithm will produce a wide distribution of values, minimizing <strong>collisions</strong> (when two different objects produce the same hash code). The primary purpose of a hash code is to enable <strong>high-performance lookups</strong> in hash-based collections like <code>Dictionary&lt;TKey, TValue&gt;</code> and <code>HashSet&lt;T&gt;</code>.</li>
+      <li><strong>How do Hash-Based Collections Work?</strong> When you add an item to a <code>Dictionary</code>, the dictionary doesn't loop through all its existing items to see if the key is already there. Instead:</li>
     </ul>
     <ol>
-      <li>It calls the key's GetHashCode() method to get an integer.</li>
-      <li>It uses this integer to calculate an index, which points to a specific &quot;bucket&quot; or &quot;slot&quot; in its internal array.</li>
-      <li>It places the key-value pair in that bucket. When you look up a key, it repeats the process: it calculates the hash code, goes directly to the correct bucket, and then uses the Equals() method to check only the very few items within that bucket. This is what makes dictionary lookups incredibly fast (averaging O(1) time complexity).</li>
+      <li>It calls the key's <strong><code>GetHashCode()</code></strong> method to get an integer.</li>
+      <li>It uses this integer to calculate an index, which points to a specific <strong>&quot;bucket&quot; or &quot;slot&quot;</strong> in its internal array.</li>
+      <li>It places the key-value pair in that bucket. When you look up a key, it repeats the process: it calculates the hash code, goes directly to the correct bucket, and then uses the <strong><code>Equals()</code></strong> method to check only the very few items within that bucket. This is what makes dictionary lookups incredibly fast (averaging <strong>O(1) time complexity</strong>).</li>
     </ol>
     <ul>
-      <li><strong>The Golden Rule of Overriding:</strong> If you override Equals(), you MUST also override GetHashCode().</li>
-      <li>Why? If two objects are considered equal by your Equals() method but they produce different hash codes, the hash-based collection will break. It might place them in different buckets. When you try to look up one of them, the dictionary would go to the wrong bucket, fail to find the object (even though an &quot;equal&quot; one exists elsewhere), and incorrectly report that the item is not in the collection. The contract is: if a.Equals(b) is true, then a.GetHashCode() must equal b.GetHashCode().</li>
-      <li><strong>Example:</strong> C#</li>
+      <li><strong>The Golden Rule of Overriding:</strong> If you override <code>Equals()</code>, you <strong>MUST also override <code>GetHashCode()</code></strong>.</li>
+      <li><strong>Why?</strong> If two objects are considered equal by your <code>Equals()</code> method but they produce different hash codes, the hash-based collection will break. It might place them in different buckets. When you try to look up one of them, the dictionary would go to the wrong bucket, fail to find the object (even though an &quot;equal&quot; one exists elsewhere), and incorrectly report that the item is not in the collection. The contract is: <strong>if <code>a.Equals(b)</code> is true, then <code>a.GetHashCode()</code> must equal <code>b.GetHashCode()</code></strong>.</li>
     </ul>
+    <p><strong>Example:</strong></p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -581,12 +599,12 @@ Console.WriteLine(p1.Equals(p3)); // Output: False</code></pre>
 }</code></pre>
     </div>
   
-    <ol>
-      <li>GetType()</li>
+    <ol start="4">
+      <li><strong><code>GetType()</code></strong></li>
     </ol>
     <ul>
-      <li><strong>Behavior:</strong> This method is not virtual and cannot be overridden. It always returns a Type object containing detailed metadata about the object's exact runtime type.</li>
-      <li><strong>When to Use It:</strong> When you need to inspect an object's type at runtime, often for reflection (a more advanced topic).</li>
+      <li><strong>Behavior:</strong> This method is <strong>not <code>virtual</code></strong> and <strong>cannot be overridden</strong>. It always returns a <code>Type</code> object containing detailed metadata about the object's exact <strong>runtime type</strong>.</li>
+      <li><strong>When to Use It:</strong> When you need to inspect an object's type at runtime, often for <strong>reflection</strong> (a more advanced topic).</li>
     </ul>
     <h3 id="sec-15-lec-2-understanding-and-overriding-methods-of-objec-example-2">Example</h3>
 
@@ -594,7 +612,7 @@ Console.WriteLine(p1.Equals(p3)); // Output: False</code></pre>
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -606,15 +624,21 @@ Console.WriteLine($&quot;The object is of type: {carType.FullName}&quot;);</code
 
     <h2 id="sec-15-lec-3-boxing">Lecture 3: Boxing</h2>
     <h3 id="sec-15-lec-3-boxing-introduction">Introduction</h3>
-<p>Boxing is the process of converting a value type instance (like an int, double, or a custom struct) into a reference type (object or an interface it implements). This allows value types, which normally live on the fast stack, to be treated like objects and stored on the heap, enabling them to be used in collections or methods that expect an object.</p>
-    <h3 id="sec-15-lec-3-boxing-how-it-works">How It Works</h3>
-<p>The Internal Mechanics When a value type is boxed, the .NET runtime performs these steps behind the scenes:</p>
+<p><strong>Boxing</strong> is the process of converting a <strong>value type instance</strong> (like an <code>int</code>, <code>double</code>, or a custom <code>struct</code>) into a <strong>reference type</strong> (<code>object</code> or an interface it implements). This allows value types, which normally live on the fast <strong>stack</strong>, to be treated like objects and stored on the <strong>heap</strong>, enabling them to be used in collections or methods that expect an <code>object</code>.</p>
+    <h3 id="sec-15-lec-3-boxing-how-it-works">How It Works: The Internal Mechanics</h3>
+<p>When a value type is <strong>boxed</strong>, the .NET runtime performs these steps behind the scenes:</p>
     <ol>
-      <li><strong>Memory Allocation:</strong> A small amount of memory is allocated on the heap. This memory block will act as the &quot;box.&quot;</li>
-      <li><strong>Value Copy:</strong> The value of the value type variable (which is on the stack) is copied into the newly allocated box on the heap.</li>
-      <li><strong>Reference Return:</strong> The resulting variable is now a reference (a memory address) that points to this new box object on the heap. When It Happens Boxing happens implicitly whenever you assign a value type to a variable of type object or an interface type. Performance Implications Boxing is a computationally expensive operation and should be avoided in performance-critical code. The cost comes from two places:</li>
-      <li>The memory allocation on the heap is significantly slower than stack allocation.</li>
-      <li>The newly created box object on the heap puts pressure on the Garbage Collector (GC), which will eventually have to clean it up.</li>
+      <li><strong>Memory Allocation:</strong> A small amount of memory is allocated on the <strong>heap</strong>. This memory block will act as the &quot;box.&quot;</li>
+      <li><strong>Value Copy:</strong> The value of the value type variable (which is on the stack) is <strong>copied into the newly allocated box</strong> on the heap.</li>
+      <li><strong>Reference Return:</strong> The resulting variable is now a <strong>reference (a memory address)</strong> that points to this new box object on the heap.</li>
+    </ol>
+    <h4>When It Happens</h4>
+<p>Boxing happens <strong>implicitly</strong> whenever you assign a value type to a variable of type <code>object</code> or an interface type.</p>
+    <h4>Performance Implications</h4>
+<p>Boxing is a <strong>computationally expensive operation</strong> and should be avoided in performance-critical code. The cost comes from two places:</p>
+    <ol>
+      <li>The <strong>memory allocation on the heap</strong> is significantly slower than stack allocation.</li>
+      <li>The newly created box object on the heap puts pressure on the <strong>Garbage Collector (GC)</strong>, which will eventually have to clean it up.</li>
     </ol>
     <h3 id="sec-15-lec-3-boxing-example">Example</h3>
 
@@ -622,7 +646,7 @@ Console.WriteLine($&quot;The object is of type: {carType.FullName}&quot;);</code
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -635,29 +659,31 @@ object o = i;
 // - A new object box was allocated on the heap.
 // - The value 123 was copied from the stack into the heap box.
 // - The variable 'o' now holds the memory address of that box.
-// The most common historical example was with non-generic collections. System.Collections.ArrayList list = new System.Collections.ArrayList();</code></pre>
+// The most common historical example was with non-generic collections.
+System.Collections.ArrayList list = new System.Collections.ArrayList();
+list.Add(456); // Boxing occurs here! 456 is put in a box on the heap.</code></pre>
     </div>
-  
-<p>list.Add(456); // Boxing occurs here! 456 is put in a box on the heap.</p>
 
     <h2 id="sec-15-lec-4-unboxing">Lecture 4: Unboxing</h2>
     <h3 id="sec-15-lec-4-unboxing-introduction">Introduction</h3>
-<p>Unboxing is the reverse process of boxing. It is the explicit conversion of an object reference (that points to a boxed value type) back into its original value type.</p>
-    <h3 id="sec-15-lec-4-unboxing-how-it-works">How It Works</h3>
-<p>The Internal Mechanics Unboxing is also a multi-step, potentially costly operation:</p>
+<p><strong>Unboxing</strong> is the reverse process of boxing. It is the <strong>explicit conversion</strong> of an <code>object</code> reference (that points to a boxed value type) back into its <strong>original value type</strong>.</p>
+    <h3 id="sec-15-lec-4-unboxing-how-it-works">How It Works: The Internal Mechanics</h3>
+<p>Unboxing is also a multi-step, potentially costly operation:</p>
     <ol>
-      <li><strong>Type Check:</strong> The runtime first checks if the object being unboxed is actually a boxed instance of the exact target value type. If the object is null or is a boxed value of a different type, an InvalidCastException is thrown.</li>
-      <li><strong>Value Copy:</strong> If the type check passes, the value is copied from the box on the heap back into a new value type variable, which is allocated on the stack.</li>
+      <li><strong>Type Check:</strong> The runtime first checks if the object being unboxed is actually a <strong>boxed instance of the exact target value type</strong>. If the object is <code>null</code> or is a boxed value of a different type, an <strong><code>InvalidCastException</code></strong> is thrown.</li>
+      <li><strong>Value Copy:</strong> If the type check passes, the value is <strong>copied from the box on the heap</strong> back into a new value type variable, which is allocated on the <strong>stack</strong>.</li>
     </ol>
     <h3 id="sec-15-lec-4-unboxing-syntax">Syntax</h3>
-<p>Unboxing is an explicit conversion and requires a cast. Performance Implications Unboxing also has a performance cost due to the type checking and the memory copy operation, though it is generally slightly cheaper than boxing as it doesn't involve heap allocation.</p>
+<p>Unboxing is an <strong>explicit conversion</strong> and requires a <strong>cast</strong>.</p>
+    <h4>Performance Implications</h4>
+<p>Unboxing also has a <strong>performance cost</strong> due to the <strong>type checking</strong> and the <strong>memory copy</strong> operation, though it is generally slightly cheaper than boxing as it doesn't involve heap allocation.</p>
     <h3 id="sec-15-lec-4-unboxing-example">Example</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -669,20 +695,10 @@ int j = (int)o;
 // 1. The runtime checked if 'o' actually points to a boxed 'int'. It does.
 // 2. The value 123 was copied from the heap box to the stack variable 'j'.
 Console.WriteLine($&quot;Unboxed value: {j}&quot;);
-// --- Example of a FAILED unboxing ---</code></pre>
-    </div>
-  
-<p>object anotherObject = 456; // Boxed int</p>
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">try
+// --- Example of a FAILED unboxing ---
+object anotherObject = 456; // Boxed int
+try
 {
     // This will FAIL. You cannot unbox to a different type, even if
     // the conversion would normally be safe (like int to long).
@@ -693,10 +709,11 @@ catch (InvalidCastException ex)
 {
     Console.WriteLine(&quot;\nError: &quot; + ex.Message);
 }
-// The correct way to do the above conversion:</code></pre>
+
+// The correct way to do the above conversion:
+// 1. Unbox to int, 2. Implicitly cast int to long.
+long correctLong = (int)anotherObject;</code></pre>
     </div>
-  
-<p>long correctLong = (int)anotherObject; // 1. Unbox to int, 2. Implicitly cast int to long.</p>
 
     <h2 id="sec-15-lec-5-imp-points-to-remember">Lecture 5: IMP Points to Remember</h2>
 
@@ -708,11 +725,11 @@ catch (InvalidCastException ex)
       </div>
       <div class="callout-content">
         <ul>
-      <li><strong>Object is the Universal Ancestor:</strong> Every type in .NET derives from System.Object. This creates a unified type system where any variable can be treated as an object, enabling a powerful form of polymorphism.</li>
-      <li>Override ToString() for Meaningful Debugging: It is a fundamental best practice to override the ToString() method in all your custom classes. A good ToString() implementation significantly simplifies logging and debugging by providing a clear, human-readable representation of an object's state.</li>
-      <li>The Equals() and GetHashCode() Contract: This is a critical interview topic. If you override Equals() to provide value-based equality, you MUST also override GetHashCode(). The rule is simple: two objects that are considered equal must return the same hash code. Failing to do this will break the functionality of hash-based collections like Dictionary&lt;TKey, TValue&gt; and HashSet&lt;T&gt;.</li>
-      <li>Boxing and Unboxing are Performance Traps: Be acutely aware that these operations are computationally expensive operations due to heap allocation, garbage collector pressure, and type checking. The introduction of Generics (e.g., List&lt;int&gt; instead of ArrayList) was a major language feature designed specifically to eliminate these hidden performance costs by creating type-safe collections that don't require boxing for value types.</li>
-      <li>Understanding GetType() vs. is: myObject.GetType() == typeof(MyClass) checks if an object is of an exact type. The is operator (myObject is MyBaseClass) is more flexible; it checks for compatibility within an inheritance hierarchy (it returns true if the object is of that type OR any of its derived types). Knowing this distinction shows a deeper understanding of runtime type checking.</li>
+      <li><strong><code>Object</code> is the Universal Ancestor:</strong> Every type in .NET derives from <strong><code>System.Object</code></strong>. This creates a <strong>unified type system</strong> where any variable can be treated as an object, enabling a powerful form of polymorphism.</li>
+      <li><strong>Override <code>ToString()</code> for Meaningful Debugging:</strong> It is a fundamental best practice to override the <code>ToString()</code> method in all your custom classes. A good <code>ToString()</code> implementation significantly simplifies <strong>logging and debugging</strong> by providing a clear, human-readable representation of an object's state.</li>
+      <li><strong>The <code>Equals()</code> and <code>GetHashCode()</code> Contract:</strong> This is a critical interview topic. If you override <code>Equals()</code> to provide value-based equality, you <strong>MUST also override <code>GetHashCode()</code></strong>. The rule is simple: two objects that are considered equal must return the <strong>same hash code</strong>. Failing to do this will break the functionality of hash-based collections like <code>Dictionary&lt;TKey, TValue&gt;</code> and <code>HashSet&lt;T&gt;</code>.</li>
+      <li><strong>Boxing and Unboxing are Performance Traps:</strong> Be acutely aware that these operations are computationally expensive due to <strong>heap allocation</strong>, <strong>garbage collector pressure</strong>, and <strong>type checking</strong>. The introduction of <strong>Generics</strong> (e.g., <code>List&lt;int&gt;</code> instead of <code>ArrayList</code>) was a major language feature designed specifically to eliminate these hidden performance costs by creating type-safe collections that don't require boxing for value types.</li>
+      <li><strong>Understanding <code>GetType()</code> vs. <code>is</code>:</strong> <code>myObject.GetType() == typeof(MyClass)</code> checks if an object is of an <strong>exact type</strong>. The <code>is</code> operator (<code>myObject is MyBaseClass</code>) is more flexible; it checks for <strong>compatibility within an inheritance hierarchy</strong> (it returns <code>true</code> if the object is of that type OR any of its derived types). Knowing this distinction shows a deeper understanding of runtime type checking.</li>
     </ul>
 
       </div>
@@ -733,7 +750,7 @@ catch (InvalidCastException ex)
       </div>
 
       <!-- Bottom Navigation Prev / Next -->
-      <nav class="bottom-nav">
+      <nav class="bottom-nav" aria-label="Section navigation">
         
     <a href="section-14.html" class="nav-card prev">
       <span class="nav-direction">&larr; Previous Section</span>
@@ -756,7 +773,7 @@ catch (InvalidCastException ex)
     </main>
 
     <!-- Right Table of Contents (TOC) -->
-    <aside class="docs-toc">
+    <aside class="docs-toc" aria-label="On This Page">
       <div class="toc-title">On This Page</div>
       <ul class="toc-list">
         

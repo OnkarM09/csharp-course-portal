@@ -19,7 +19,7 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
       </button>
       <button class="sidebar-toggle-btn" id="sidebarToggleBtn" title="Toggle Sidebar (Collapse/Expand)" aria-label="Toggle Sidebar" aria-expanded="true">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
         <span class="sidebar-toggle-text">&laquo; Collapse</span>
       </button>
       <a href="../index.html" class="brand-link">
@@ -42,7 +42,7 @@
       </button>
 
       <button class="theme-toggle-btn" aria-label="Toggle dark/light theme">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg>
       </button>
     </div>
   </header>
@@ -57,7 +57,7 @@
       <div class="sidebar-top-bar">
         <span class="sidebar-top-title">Course Outline</span>
         <button class="sidebar-close-btn mobile-only-btn" id="sidebarCloseBtn" title="Close Sidebar" aria-label="Close navigation sidebar">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
           <span>Close</span>
         </button>
       </div>
@@ -417,7 +417,7 @@
 
       <!-- Floating Expand Button when Sidebar is Collapsed -->
       <button class="expand-sidebar-pill" id="expandSidebarPill" title="Expand Sidebar">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
         <span>&raquo; Expand Sidebar</span>
       </button>
 
@@ -450,165 +450,165 @@
 
       <!-- Body Content -->
       <article class="docs-content">
-        
-    <h2 id="sec-1-lec-1-introduction-to-net">Introduction to .NET</h2>
-<p>When you decide to write a C# program, you are not just using the C# language by itself. NET. NET is the most important asset you have.</p>
-<p>NET as a contract between you and the computer. NET platform provides a staggering amount of power and safety, handling the most complex tasks for you. This power comes in two main forms:</p>
+<h2 id="sec-1-lec-1-introduction-to-net">Introduction to .NET</h2>
+<p>When you decide to write a C# program, you are not just using the C# language by itself. You are using it within a powerful <strong>ecosystem called .NET</strong>. For a developer, <strong>.NET is the most important asset</strong> you have.</p>
+<p>Think of <strong>.NET as a contract</strong> between you and the computer. You agree to write code according to the rules of C#, and in return, the <strong>.NET platform</strong> provides a staggering amount of <strong>power and safety</strong>, handling the most complex tasks for you. This power comes in two main forms:</p>
     <ol>
-      <li><strong>The Base Class Library (BCL):</strong> Your Giant Toolbox of Pre-built Code Imagine being asked to build an application that needs to display the current date. This seemingly simple task involves asking the computer's operating system for its internal clock, getting the raw data, and then formatting it correctly. This is complex. Instead of you having to write this difficult code, the .NET BCL provides a pre-built &quot;tool&quot; for it. You simply write one line of C# to ask the BCL's DateTime tool for the current time, and it does all the hard work for you. The BCL is a gigantic library containing thousands of such tools, all organized neatly into namespaces. It contains tested, reliable code for:</li>
-    </ol>
-    <ul>
-      <li><strong>Mathematics:</strong> You don't need to write logic for finding a square root. You just use the tools in the System.Math namespace.</li>
-      <li><strong>Text Manipulation:</strong> Joining, splitting, or searching through text is made simple by the string and System.Text tools.</li>
-      <li><strong>Data Structures:</strong> The System.Collections.Generic namespace gives you powerful tools like List for managing collections of items that can grow and shrink automatically.</li>
-      <li><strong>File and Network Operations:</strong> The BCL provides robust tools to read files or download content from a website, handling the complexity behind the scenes.</li>
-    </ul>
-    <ol>
-      <li>This lets you focus on solving your unique problem, rather than re-solving common problems that Microsoft's engineers have already perfected.</li>
-      <li><strong>The Runtime:</strong> Your Code's Guardian and Manager The other half of .NET is the runtime environment that executes your code, called the Common Language Runtime (CLR). It acts as the engine of your application.</li>
+      <li><strong>The Base Class Library (BCL): Your Giant Toolbox of Pre-built Code.</strong> Imagine being asked to build an application that needs to display the current date. This seemingly simple task involves asking the computer's operating system for its internal clock, getting the raw data, and then formatting it correctly. This is complex. Instead of you having to write this difficult code, the <strong>.NET BCL</strong> provides a pre-built &quot;tool&quot; for it. You simply write one line of C# to ask the BCL's <code>DateTime</code> tool for the current time, and it does all the hard work for you. The BCL is a gigantic library containing thousands of such tools, all organized neatly into <strong>namespaces</strong>. It contains tested, reliable code for:
+        <ul>
+          <li><strong>Mathematics:</strong> You don't need to write logic for finding a square root. You just use the tools in the <code>System.Math</code> namespace.</li>
+          <li><strong>Text Manipulation:</strong> Joining, splitting, or searching through text is made simple by the <code>string</code> and <code>System.Text</code> tools.</li>
+          <li><strong>Data Structures:</strong> The <code>System.Collections.Generic</code> namespace gives you powerful tools like <code>List</code> for managing <strong>collections of items</strong> that can grow and shrink automatically.</li>
+          <li><strong>File and Network Operations:</strong> The BCL provides robust tools to read files or download content from a website, handling the <strong>low-level complexity</strong> behind the scenes.</li>
+        </ul>
+        <p>This lets you focus on solving your unique problem, rather than re-solving common problems that Microsoft's engineers have already perfected.</p>
+      </li>
+      <li><strong>The Runtime: Your Code's Guardian and Manager.</strong> The other half of .NET is the <strong>runtime environment</strong> that executes your code, called the <strong>Common Language Runtime (CLR)</strong>. It acts as the <strong>execution engine</strong> of your application.</li>
     </ol>
 
     <h2 id="sec-1-lec-2-clr-common-language-runtime">CLR (Common Language Runtime)</h2>
-<p>NET platform. It’s a sophisticated program that manages your C# application while it's running. It acts as a protective bubble, a translator, and a manager.</p>
-<p>A computer's processor only understands its own native machine code; it does not understand C#. The CLR's primary job is to bridge this gap.</p>
+<p>The <strong>CLR</strong> is the heart of the <strong>.NET platform</strong>. It’s a sophisticated program that manages your C# application while it's running. It acts as a <strong>protective bubble</strong>, a <strong>translator</strong>, and a <strong>manager</strong>.</p>
+<p>A computer's processor only understands its own <strong>native machine code</strong>; it does not understand C#. The CLR's primary job is to <strong>bridge this gap</strong>.</p>
 
     <h2 id="sec-1-lec-3-the-translation-process-jit-compilation">The Translation Process (JIT Compilation)</h2>
     <ol>
-      <li><strong>The Intermediate Step (CIL):</strong> Your C# source code is first compiled into Common Intermediate Language (CIL). CIL is not tied to any specific operating system or processor. It’s a universal, platform-agnostic language. Your compiled program file (a .dll or .exe) is a container for this CIL code.</li>
-      <li>The &quot;Just-In-Time&quot; (JIT) Compilation: When you run your program and a method is called for the very first time, the CLR's JIT Compiler translates the CIL for that specific method into the native machine code for the processor it's currently running on.</li>
-      <li><strong>Efficiency and Caching:</strong> This &quot;Just-In-Time&quot; approach is highly efficient because it only translates code that is actually needed. After translating a method once, the CLR caches the resulting native code. The next time the method is called, the CLR skips the translation and executes the super-fast native code directly.</li>
+      <li><strong>The Intermediate Step (CIL):</strong> Your C# source code is first compiled into <strong>Common Intermediate Language (CIL)</strong>. CIL is not tied to any specific operating system or processor; it is a <strong>universal, platform-agnostic language</strong>. Your compiled program file (a <code>.dll</code> or <code>.exe</code>) is a container for this CIL code.</li>
+      <li><strong>The &quot;Just-In-Time&quot; (JIT) Compilation:</strong> When you run your program and a method is called for the very first time, the CLR's <strong>JIT Compiler</strong> translates the CIL for that specific method into the <strong>native machine code</strong> for the processor it's currently running on.</li>
+      <li><strong>Efficiency and Caching:</strong> This &quot;Just-In-Time&quot; approach is highly efficient because it only translates code that is actually needed. After translating a method once, the CLR <strong>caches the resulting native code</strong>. The next time the method is called, the CLR skips the translation and executes the <strong>super-fast native code</strong> directly.</li>
     </ol>
 
     <h2 id="sec-1-lec-4-the-other-jobs-of-the-clr-your-free-safety-ne">The Other Jobs of the CLR: Your Free Safety Net</h2>
-<p>Besides translation, the CLR provides critical services that make C# development safer and more productive:</p>
+<p>Besides translation, the CLR provides <strong>critical runtime services</strong> that make C# development <strong>safer and more productive</strong>:</p>
     <ul>
-      <li><strong>Memory Management:</strong> The CLR automatically handles allocating memory for your objects and, crucially, cleaning it up when you're done (a process called Garbage Collection). This prevents a major source of bugs common in older languages.</li>
-      <li><strong>Security Enforcement:</strong> The CLR acts like a security guard, preventing your code from doing inherently dangerous things, like accessing another program's memory.</li>
-      <li><strong>Exception Handling:</strong> It provides a structured way to handle errors that occur while your program is running, preventing your application from simply crashing.</li>
+      <li><strong>Memory Management:</strong> The CLR automatically handles allocating memory for your objects and, crucially, cleaning it up when you're done (a process called <strong>Garbage Collection</strong>). This prevents a major source of <strong>memory leaks and pointer bugs</strong> common in older languages.</li>
+      <li><strong>Security Enforcement:</strong> The CLR acts like a security guard, preventing your code from doing inherently dangerous things, like accessing another program's memory (<strong>type safety and memory isolation</strong>).</li>
+      <li><strong>Exception Handling:</strong> It provides a <strong>structured error-handling mechanism</strong> for errors that occur while your program is running, preventing your application from simply crashing unexpectedly.</li>
     </ul>
 
     <h2 id="sec-1-lec-5-net-framework-architecture">.NET Framework Architecture</h2>
-<p>To understand modern .NET, it helps to know the structure of its predecessor, the classic .NET Framework. Think of its architecture as a layered cake, where each layer builds upon the one below it.</p>
+<p>To understand modern .NET, it helps to know the structure of its predecessor, the classic <strong>.NET Framework</strong>. Think of its architecture as a <strong>layered cake</strong>, where each layer builds upon the one below it.</p>
     <ul>
-      <li><strong>Layer 1:</strong> The Foundation - Common Language Runtime (CLR) At the very bottom is the CLR, sitting directly on top of the Windows Operating System and acting as the fundamental execution engine.</li>
-      <li><strong>Layer 2:</strong> The Core Structure - Base Class Library (BCL) The next layer is the BCL, providing the fundamental &quot;building materials&quot; like file I/O and data collections that all applications use.</li>
-      <li><strong>Layer 3:</strong> The Specialized Frameworks On top of the BCL, the .NET Framework provided several powerful, specialized frameworks for building specific kinds of applications on Windows:</li>
-      <li>ASP.NET: For building web applications and websites.</li>
-      <li>Windows Presentation Foundation (WPF) &amp; Windows Forms: For building desktop applications with graphical user interfaces.</li>
-      <li>ADO.NET: For connecting to and working with databases. The key takeaway is that the .NET Framework was a monolithic, tightly integrated system designed specifically for Windows. Modern .NET has evolved from this architecture to be more modular and cross-platform.</li>
+      <li><strong>Layer 1: The Foundation - Common Language Runtime (CLR):</strong> At the very bottom is the CLR, sitting directly on top of the <strong>Windows Operating System</strong> and acting as the <strong>fundamental execution engine</strong>.</li>
+      <li><strong>Layer 2: The Core Structure - Base Class Library (BCL):</strong> The next layer is the BCL, providing the fundamental &quot;building materials&quot; like <strong>file I/O</strong> and <strong>data collections</strong> that all applications use.</li>
+      <li><strong>Layer 3: The Specialized Frameworks:</strong> On top of the BCL, the .NET Framework provided several powerful, specialized frameworks for building specific kinds of applications on Windows:
+        <ul>
+          <li><strong>ASP.NET:</strong> For building <strong>web applications</strong> and websites.</li>
+          <li><strong>Windows Presentation Foundation (WPF) &amp; Windows Forms:</strong> For building <strong>desktop applications</strong> with graphical user interfaces.</li>
+          <li><strong>ADO.NET:</strong> For <strong>connecting to and working with databases</strong>.</li>
+        </ul>
+      </li>
     </ul>
+<p>The key takeaway is that the .NET Framework was a <strong>monolithic, tightly integrated system</strong> designed specifically for Windows. Modern .NET has evolved from this architecture to be <strong>modular and cross-platform</strong>.</p>
 
     <h2 id="sec-1-lec-6-versions-of-net-framework-and-net-core">Versions of .NET Framework and .NET Core</h2>
-<p>The history of .NET is a tale of two platforms: the original, Windows-only framework and the modern, cross-platform successor.</p>
+<p>The history of .NET is a tale of two platforms: the original, <strong>Windows-only framework</strong> and the modern, <strong>cross-platform successor</strong>.</p>
     <ul>
-      <li>.NET Framework (The Legacy Platform)</li>
-      <li><strong>Versions:</strong> Ranged from 1.0 (2002) to the final version, 4.8 (2019).</li>
-      <li><strong>Platform:</strong> Windows only.</li>
-      <li><strong>Status:</strong> It is now in maintenance mode. It receives security updates, but no new features are being added. You will still find it in many established enterprise applications.</li>
-      <li>.NET Core and modern .NET (The Successor)</li>
-      <li><strong>The Rewrite:</strong> Microsoft created .NET Core from the ground up to be open-source, high-performance, and cross-platform (working on Windows, macOS, and Linux). Its versions ran from 1.0 to 3.1.</li>
-      <li><strong>The Unification:</strong> Starting with .NET 5 (released in 2020), Microsoft dropped the &quot;Core&quot; and &quot;Framework&quot; branding to create a single, unified platform going forward. All new development happens on this platform.</li>
-      <li><strong>Current Versions:</strong> Releases are now annual: .NET 6, .NET 7, .NET 8, and so on. Even-numbered versions (like .NET 8) are designated LTS (Long-Term Support), meaning they are guaranteed support for three years, making them the best choice for new projects.</li>
+      <li><strong>.NET Framework (The Legacy Platform):</strong>
+        <ul>
+          <li><strong>Versions:</strong> Ranged from <strong>1.0 (2002)</strong> to the final version, <strong>4.8 (2019)</strong>.</li>
+          <li><strong>Platform:</strong> <strong>Windows only</strong>.</li>
+          <li><strong>Status:</strong> It is now in <strong>maintenance mode</strong>. It receives security updates, but no new features are being added. You will still find it in many established enterprise applications.</li>
+        </ul>
+      </li>
+      <li><strong>.NET Core and Modern .NET (The Successor):</strong>
+        <ul>
+          <li><strong>The Rewrite:</strong> Microsoft created <strong>.NET Core</strong> from the ground up to be <strong>open-source</strong>, <strong>high-performance</strong>, and <strong>cross-platform</strong> (working on Windows, macOS, and Linux). Its versions ran from 1.0 to 3.1.</li>
+          <li><strong>The Unification:</strong> Starting with <strong>.NET 5 (released in 2020)</strong>, Microsoft dropped the &quot;Core&quot; and &quot;Framework&quot; branding to create a <strong>single, unified platform</strong> going forward. All new development happens on this platform.</li>
+          <li><strong>Current Versions:</strong> Releases are now annual: .NET 6, .NET 7, .NET 8, and so on. Even-numbered versions (like .NET 8) are designated <strong>LTS (Long-Term Support)</strong>, meaning they are guaranteed support for <strong>three years</strong>, making them the best choice for new projects.</li>
+        </ul>
+      </li>
     </ul>
 
     <h2 id="sec-1-lec-7-introduction-to-visual-studio">Introduction to Visual Studio</h2>
-<p>Visual Studio is a world-class Integrated Development Environment (IDE). It is your command center for writing, managing, and debugging C# code. Getting comfortable in this environment is key to your productivity.</p>
+<p><strong>Visual Studio</strong> is a world-class <strong>Integrated Development Environment (IDE)</strong>. It is your command center for writing, managing, and debugging C# code. Getting comfortable in this environment is key to your productivity.</p>
     <ul>
-      <li><strong>The Code Editor:</strong> This is the &quot;smart&quot; text editor where you'll write your code. Its most powerful feature is IntelliSense, which actively helps you as you type by providing auto-completion, parameter info, and lists of available actions (methods) on your objects. It's a discovery tool as much as a writing tool.</li>
-      <li><strong>Solution Explorer:</strong> This window (typically on the right) is your project's table of contents. It shows you every file and folder that makes up your application. This is how you navigate your project.</li>
-      <li><strong>Error List:</strong> This window (typically at the bottom) is your personal quality inspector. If you make a mistake, a detailed error message will appear in this list instantly, often telling you the exact file and line number where the problem exists.</li>
-      <li><strong>The Debugger:</strong> Your Most Powerful Tool The Debugger allows you to pause your program at any point and inspect what's happening.</li>
-      <li><strong>Breakpoints:</strong> You can click in the margin next to a line of code to set a breakpoint. When you run your program, it will pause execution completely when it hits that line.</li>
-      <li><strong>Inspection:</strong> While paused, you can hover your mouse over any variable to see the value it contains at that exact moment. This is how you find logical errors. You can then step through your code line-by- line to see exactly how values change and pinpoint where things went wrong. Mastering the debugger is the fastest way to solve problems in your code.</li>
+      <li><strong>The Code Editor:</strong> This is the &quot;smart&quot; text editor where you'll write your code. Its most powerful feature is <strong>IntelliSense</strong>, which actively helps you as you type by providing <strong>auto-completion</strong>, <strong>parameter info</strong>, and lists of available actions (methods) on your objects. It's a discovery tool as much as a writing tool.</li>
+      <li><strong>Solution Explorer:</strong> This window (typically on the right) is your project's <strong>table of contents</strong>. It shows you every file and folder that makes up your application. This is how you navigate your project.</li>
+      <li><strong>Error List:</strong> This window (typically at the bottom) is your personal <strong>quality inspector</strong>. If you make a mistake, a detailed error message will appear in this list instantly, often telling you the exact <strong>file and line number</strong> where the problem exists.</li>
+      <li><strong>The Debugger: Your Most Powerful Tool:</strong> The Debugger allows you to <strong>pause your program</strong> at any point and inspect what's happening:
+        <ul>
+          <li><strong>Breakpoints:</strong> You can click in the margin next to a line of code to set a <strong>breakpoint</strong>. When you run your program, it will pause execution completely when it hits that line.</li>
+          <li><strong>Inspection:</strong> While paused, you can hover your mouse over any variable to see the value it contains at that exact moment. This is how you find <strong>logical errors</strong>. You can then <strong>step through your code line-by-line</strong> to see exactly how values change and pinpoint where things went wrong. Mastering the debugger is the fastest way to solve problems in your code.</li>
+        </ul>
+      </li>
     </ul>
 
     <h2 id="sec-1-lec-8-introduction-to-c">Introduction to C#</h2>
-<p>C# (pronounced &quot;C Sharp&quot;) is the modern, powerful, and versatile programming language you will be learning. Its single most important characteristic is that it is statically-typed. This means that when you create a variable (a named storage location), you must declare the type of data it will hold.</p>
-<p>If you create a variable to hold a number, you can only ever put numbers in it. If you try to put text in it, the C# compiler will immediately show you an error before you even run the program. This compile- time checking is like having a vigilant assistant who proofreads your work,</p>
-
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">catching a massive category of bugs for you automatically.</code></pre>
-    </div>
-  
+<p><strong>C#</strong> (pronounced &quot;C Sharp&quot;) is the modern, powerful, and versatile programming language you will be learning. Its single most important characteristic is that it is <strong>statically-typed</strong>. This means that when you create a <strong>variable</strong> (a named storage location), you must declare the <strong>type of data</strong> it will hold.</p>
+<p>If you create a variable to hold a number, you can only ever put numbers in it. If you try to put text in it, the <strong>C# compiler</strong> will immediately show you an error before you even run the program. This <strong>compile-time checking</strong> is like having a vigilant assistant who proofreads your work, <strong>catching a massive category of bugs automatically</strong>.</p>
 
     <h2 id="sec-1-lec-9-the-building-blocks-class-object-fields-and-m">The Building Blocks: Class, Object, Fields, and Methods</h2>
-<p>Object-Oriented Programming (OOP) is the paradigm C# is built on. It's a way of structuring your code around the concepts of &quot;blueprints&quot; and &quot;objects.&quot;</p>
+<p><strong>Object-Oriented Programming (OOP)</strong> is the paradigm C# is built on. It's a way of structuring your code around the concepts of <strong>&quot;blueprints&quot; and &quot;objects.&quot;</strong></p>
     <ol>
-      <li>Creating the Blueprint (The Class) You, the programmer, write a class. A class is a text file that acts as the blueprint. Inside the class, you define its components:</li>
-    </ol>
-    <ul>
-      <li><strong>Fields:</strong> These are variables that hold the state or data of each individual object created from the class (e.g., color, model, currentSpeed).</li>
-      <li><strong>Methods:</strong> These are blocks of code that define the actions an object can perform (e.g., Accelerate(), Brake()).</li>
-    </ul>
-    <ol>
-      <li>Building Real Things from the Blueprint (Objects) In your main program, you use the new keyword to create an object, which is a real instance of the class constructed in the computer's memory. You can create as many objects as you want from a single class blueprint.</li>
-      <li>Interacting with Objects Each object you create is independent. If you create car1 and car2 from the Car class, setting the color field of car1 to &quot;Red&quot; has no effect on car2. Calling the Accelerate() method on car2 only changes the currentSpeed field of car2. This allows you to model complex, real-world systems in a clean and organized way.</li>
+      <li><strong>Creating the Blueprint (The Class):</strong> You, the programmer, write a <strong>class</strong>. A class is a text file that acts as the blueprint. Inside the class, you define its components:
+        <ul>
+          <li><strong>Fields:</strong> These are variables that hold the <strong>state or data</strong> of each individual object created from the class (e.g., <code>color</code>, <code>model</code>, <code>currentSpeed</code>).</li>
+          <li><strong>Methods:</strong> These are blocks of code that define the <strong>actions or behavior</strong> an object can perform (e.g., <code>Accelerate()</code>, <code>Brake()</code>).</li>
+        </ul>
+      </li>
+      <li><strong>Building Real Things from the Blueprint (Objects):</strong> In your main program, you use the <code>new</code> keyword to create an <strong>object</strong>, which is a <strong>real instance of the class</strong> constructed in the computer's memory. You can create as many objects as you want from a single class blueprint.</li>
+      <li><strong>Interacting with Objects:</strong> Each object you create is <strong>independent</strong>. If you create <code>car1</code> and <code>car2</code> from the <code>Car</code> class, setting the <code>color</code> field of <code>car1</code> to <code>&quot;Red&quot;</code> has no effect on <code>car2</code>. Calling the <code>Accelerate()</code> method on <code>car2</code> only changes the <code>currentSpeed</code> field of <code>car2</code>. This allows you to model complex, real-world systems in a clean and organized way.</li>
     </ol>
 
     <h2 id="sec-1-lec-10-introduction-to-namespaces">Introduction to Namespaces</h2>
-<p>A namespace is a way to organize code and prevent naming conflicts. In a large application, you might have hundreds of classes, and some could have the same name. Namespaces group related classes together, like putting files into folders.</p>
-<p>Imagine you have two classes named Logger, one for writing to a file and one for writing to a database. You could place them in different namespaces:</p>
+<p>A <strong>namespace</strong> is a way to organize code and <strong>prevent naming conflicts</strong>. In a large application, you might have hundreds of classes, and some could have the same name. Namespaces group related classes together, like putting files into folders.</p>
+<p>Imagine you have two classes named <code>Logger</code>, one for writing to a file and one for writing to a database. You could place them in different namespaces:</p>
     <ul>
-      <li>MyProject.FileLogging.Logger</li>
-      <li>MyProject.DatabaseLogging.Logger Their full names are now unique. At the top of a code file, you can add a using directive (e.g., using MyProject.FileLogging;) to tell the compiler which &quot;folder&quot; of classes you intend to use.</li>
+      <li><code>MyProject.FileLogging.Logger</code></li>
+      <li><code>MyProject.DatabaseLogging.Logger</code></li>
     </ul>
+<p>Their <strong>full names are now unique</strong>. At the top of a code file, you can add a <code>using</code> directive (e.g., <code>using MyProject.FileLogging;</code>) to tell the compiler which &quot;folder&quot; of classes you intend to use.</p>
 
     <h2 id="sec-1-lec-11-the-grammar-of-code-c-language-tokens">The Grammar of Code: C# Language Tokens</h2>
-<p>Every C# instruction is composed of smaller pieces called tokens. Let's analyze a single line of code:</p>
+<p>Every C# instruction is composed of smaller pieces called <strong>tokens</strong>. Let's analyze a single line of code:</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
       <pre><code class="language-csharp">int userAge = 30;</code></pre>
     </div>
-  
-<p>This line contains five distinct tokens:</p>
+<p>This line contains <strong>five distinct tokens</strong>:</p>
     <ol>
-      <li><strong>int:</strong> A Keyword that specifies a data type for an integer number.</li>
-      <li><strong>userAge:</strong> An Identifier, the name you chose for your variable.</li>
-      <li>=: An Operator used to assign a value.</li>
-      <li><strong>30:</strong> A Literal, a fixed value written directly in the code.</li>
-      <li>;: A Punctuator used to mark the end of the statement. Recognizing these helps you read code and decipher compiler errors.</li>
+      <li><code>int</code>: A <strong>Keyword</strong> that specifies a data type for an integer number.</li>
+      <li><code>userAge</code>: An <strong>Identifier</strong>, the name you chose for your variable.</li>
+      <li><code>=</code>: An <strong>Operator</strong> used to assign a value.</li>
+      <li><code>30</code>: A <strong>Literal</strong>, a fixed value written directly in the code.</li>
+      <li><code>;</code>: A <strong>Punctuator</strong> used to mark the end of the statement.</li>
     </ol>
+<p>Recognizing these <strong>token categories</strong> helps you read code fluently and <strong>decipher compiler errors</strong> quickly.</p>
 
     <h2 id="sec-1-lec-12-the-evolution-of-a-language-versions-of-c">The Evolution of a Language: Versions of C#</h2>
-<p>The C# language is constantly evolving. Each new version gives developers better tools to write more expressive, concise, and safer code.</p>
+<p>The <strong>C# language</strong> is constantly evolving. Each new version gives developers better tools to write <strong>more expressive, concise, and safer code</strong>.</p>
     <ul>
-      <li>C# 1.0: The basic, object-oriented language.</li>
-      <li>C# 2.0: Introduced Generics, a cornerstone feature for creating type-safe, reusable collections.</li>
-      <li>C# 3.0: A landmark release that brought us LINQ, a feature that dramatically simplified querying data.</li>
-      <li>C# 5.0: Another landmark that introduced async and await, which made writing responsive, non-blocking applications far easier.</li>
-      <li>C# 6.0 and beyond: More recent versions have focused on developer productivity, adding dozens of features to let you achieve the same results with less code. As a new developer, you get the benefit of two decades of language refinement from day one.</li>
+      <li><strong>C# 1.0:</strong> The basic, <strong>object-oriented language</strong>.</li>
+      <li><strong>C# 2.0:</strong> Introduced <strong>Generics</strong>, a cornerstone feature for creating <strong>type-safe, reusable collections</strong>.</li>
+      <li><strong>C# 3.0:</strong> A landmark release that brought us <strong>LINQ</strong>, a feature that dramatically simplified <strong>querying data</strong>.</li>
+      <li><strong>C# 5.0:</strong> Another landmark that introduced <code>async</code> and <code>await</code>, which made writing <strong>responsive, non-blocking applications</strong> far easier.</li>
+      <li><strong>C# 6.0 and beyond:</strong> More recent versions have focused on <strong>developer productivity</strong>, adding dozens of features to let you achieve the same results with less code. As a new developer, you get the benefit of two decades of language refinement from day one.</li>
     </ul>
 
     <h2 id="sec-1-lec-13-professional-habits-c-naming-conventions">Professional Habits: C# Naming Conventions</h2>
-<p>Following a consistent naming style is not required by the compiler, but it is essential for writing professional, readable code.</p>
+<p>Following a consistent <strong>naming style</strong> is not required by the compiler, but it is essential for writing <strong>professional, readable code</strong>.</p>
     <ol>
-      <li><strong>PascalCase:</strong> Capitalize the first letter of every word. Use for &quot;big&quot; or &quot;public&quot; things.</li>
+      <li><strong>PascalCase:</strong> Capitalize the first letter of every word. Use for <strong>&quot;big&quot; or &quot;public&quot;</strong> things.
+        <ul>
+          <li><strong>Class names:</strong> <code>ClientManager</code>, <code>UserPermissions</code></li>
+          <li><strong>Method names:</strong> <code>GetData</code>, <code>CalculateFinalScore</code></li>
+        </ul>
+      </li>
+      <li><strong>camelCase:</strong> The first letter is lowercase; the first letter of every following word is capitalized. Use for <strong>&quot;local&quot; or &quot;private&quot;</strong> things.
+        <ul>
+          <li><strong>Local variables (inside a method):</strong> <code>int itemCounter = 0;</code></li>
+          <li><strong>Method parameters (inputs to a method):</strong> <code>public void SetAge(int newAge)</code></li>
+        </ul>
+      </li>
     </ol>
-    <ul>
-      <li><strong>Class names:</strong> ClientManager, UserPermissions</li>
-      <li><strong>Method names:</strong> GetData, CalculateFinalScore</li>
-    </ul>
-    <ol>
-      <li><strong>camelCase:</strong> The first letter is lowercase; the first letter of every following word is capitalized. Use for &quot;local&quot; or &quot;private&quot; things.</li>
-    </ol>
-    <ul>
-      <li><strong>Local variables (inside a method):</strong> int itemCounter = 0;</li>
-      <li><strong>Method parameters (inputs to a method):</strong> public void SetAge(int newAge) Adopting these conventions from the very beginning is one of the best habits you can form.</li>
-    </ul>
+<p>Adopting these <strong>naming conventions</strong> from the very beginning is one of the best habits you can form.</p>
 
     <div class="diagram-container">
       <div class="diagram-title">
@@ -636,7 +636,6 @@
 | Execution with GC &amp; Safety  |
 +-----------------------------+</pre>
     </div>
-  
       </article>
 
       <!-- Section Completion Tracker -->
@@ -652,7 +651,7 @@
       </div>
 
       <!-- Bottom Navigation Prev / Next -->
-      <nav class="bottom-nav">
+      <nav class="bottom-nav" aria-label="Section navigation">
         <div></div>
         
     <a href="section-02.html" class="nav-card next">
@@ -670,62 +669,60 @@
     </main>
 
     <!-- Right Table of Contents (TOC) -->
-    <aside class="docs-toc">
+    <aside class="docs-toc" aria-label="On This Page">
       <div class="toc-title">On This Page</div>
       <ul class="toc-list">
-        
       <li class="toc-item ">
         <a href="#sec-1-lec-1-introduction-to-net" class="toc-link">Introduction to .NET</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-1-lec-2-clr-common-language-runtime" class="toc-link">CLR (Common Language Runtime)</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-1-lec-3-the-translation-process-jit-compilation" class="toc-link">The Translation Process (JIT Compilation)</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-1-lec-4-the-other-jobs-of-the-clr-your-free-safety-ne" class="toc-link">The Other Jobs of the CLR: Your Free Safety Net</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-1-lec-5-net-framework-architecture" class="toc-link">.NET Framework Architecture</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-1-lec-6-versions-of-net-framework-and-net-core" class="toc-link">Versions of .NET Framework and .NET Core</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-1-lec-7-introduction-to-visual-studio" class="toc-link">Introduction to Visual Studio</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-1-lec-8-introduction-to-c" class="toc-link">Introduction to C#</a>
       </li>
-    
+
       <li class="toc-item ">
-        <a href="#sec-1-lec-9-the-building-blocks-class-object-fields-and-m" class="toc-link">The Building Blocks: Class, Object, Fields, and </a>
+        <a href="#sec-1-lec-9-the-building-blocks-class-object-fields-and-m" class="toc-link">The Building Blocks: Class, Object, Fields, and Methods</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-1-lec-10-introduction-to-namespaces" class="toc-link">Introduction to Namespaces</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-1-lec-11-the-grammar-of-code-c-language-tokens" class="toc-link">The Grammar of Code: C# Language Tokens</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-1-lec-12-the-evolution-of-a-language-versions-of-c" class="toc-link">The Evolution of a Language: Versions of C#</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-1-lec-13-professional-habits-c-naming-conventions" class="toc-link">Professional Habits: C# Naming Conventions</a>
       </li>
-    
       </ul>
     </aside>
 

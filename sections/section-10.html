@@ -19,7 +19,7 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
       </button>
       <button class="sidebar-toggle-btn" id="sidebarToggleBtn" title="Toggle Sidebar (Collapse/Expand)" aria-label="Toggle Sidebar" aria-expanded="true">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
         <span class="sidebar-toggle-text">&laquo; Collapse</span>
       </button>
       <a href="../index.html" class="brand-link">
@@ -42,7 +42,7 @@
       </button>
 
       <button class="theme-toggle-btn" aria-label="Toggle dark/light theme">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg>
       </button>
     </div>
   </header>
@@ -57,7 +57,7 @@
       <div class="sidebar-top-bar">
         <span class="sidebar-top-title">Course Outline</span>
         <button class="sidebar-close-btn mobile-only-btn" id="sidebarCloseBtn" title="Close Sidebar" aria-label="Close navigation sidebar">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
           <span>Close</span>
         </button>
       </div>
@@ -417,7 +417,7 @@
 
       <!-- Floating Expand Button when Sidebar is Collapsed -->
       <button class="expand-sidebar-pill" id="expandSidebarPill" title="Expand Sidebar">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
         <span>&raquo; Expand Sidebar</span>
       </button>
 
@@ -450,53 +450,41 @@
 
       <!-- Body Content -->
       <article class="docs-content">
-        
-    <h2 id="sec-10-lec-1-intro-to-inheritance">Lecture 1: Intro to Inheritance</h2>
+<h2 id="sec-10-lec-1-intro-to-inheritance">Lecture 1: Intro to Inheritance</h2>
     <h3 id="sec-10-lec-1-intro-to-inheritance-introduction">Introduction</h3>
-<p>Inheritance is a fundamental pillar of Object-Oriented Programming (OOP) that allows us to create a new class (known as the derived or child class) that acquires the properties and behaviors of an existing class (known as the base or parent class). This mechanism models a hierarchical &quot;is-a&quot; relationship.</p>
-<p>For example, a Manager &quot;is an&quot; Employee, a Car &quot;is a&quot; Vehicle, and a Dog &quot;is an&quot; Animal. The primary purpose and benefit of inheritance is code reuse. Instead of duplicating common logic and data fields across multiple similar classes, we can place all the shared functionality into a single base class.</p>
-<p>The derived classes then automatically inherit this functionality and can add their own unique features or modify the inherited behaviors. This leads to a more organized, maintainable, and logical code structure.</p>
+<p><strong>Inheritance</strong> is a fundamental pillar of Object-Oriented Programming (OOP) that allows us to create a new class (known as the <strong>derived or child class</strong>) that acquires the properties and behaviors of an existing class (known as the <strong>base or parent class</strong>). This mechanism models a hierarchical <strong>&quot;is-a&quot; relationship</strong>—for example, a <code>Manager</code> &quot;is an&quot; <code>Employee</code>, a <code>Car</code> &quot;is a&quot; <code>Vehicle</code>, and a <code>Dog</code> &quot;is an&quot; <code>Animal</code>.</p>
+<p>The primary purpose and benefit of inheritance is <strong>code reuse</strong>. Instead of duplicating common logic and data fields across multiple similar classes, we place shared functionality into a single <strong>base class</strong>. Derived classes automatically inherit this functionality and can add unique features or customize inherited behaviors, leading to organized, maintainable code.</p>
     <h3 id="sec-10-lec-1-intro-to-inheritance-how-it-works">How It Works: Syntax and Member Access</h3>
-<p>You establish an inheritance relationship in C# using a colon (:) in the class declaration.</p>
+<p>You establish an inheritance relationship in C# using a <strong>colon (<code>:</code>)</strong> in the class declaration.</p>
     <h3 id="sec-10-lec-1-intro-to-inheritance-syntax">Syntax</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
       <pre><code class="language-csharp">public class BaseClass
 {
     // ... members ...
-}</code></pre>
-    </div>
-  
+}
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
+public class DerivedClass : BaseClass
+{
     // ... additional members ...
 }</code></pre>
     </div>
-  
-<p>of BaseClass's public and protected members. It's crucial to remember that private members of the base class are not inherited; they remain completely hidden and inaccessible to the derived class, preserving the base class's encapsulation.</p>
-    <h3 id="sec-10-lec-1-intro-to-inheritance-example">Example</h3>
-<p>Let's model a simple hierarchy. All employees in a company have a name and an ID. A manager is a specific type of employee who also has a team size. C#</p>
+<p>When <code>DerivedClass</code> inherits from <code>BaseClass</code>, it automatically gains access to all of <code>BaseClass</code>'s <strong><code>public</code> and <code>protected</code> members</strong>. Crucially, <strong><code>private</code> members of the base class are not inherited</strong>—they remain completely hidden and inaccessible to the derived class, preserving the base class's <strong>encapsulation</strong>.</p>
+    <h3 id="sec-10-lec-1-intro-to-inheritance-example">Example: Employee and Manager Hierarchy</h3>
+<p>All employees in a company have a name and an ID; a manager is a specific type of employee who also has a team size:</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -505,88 +493,73 @@ public class Employee
 {
     public string Name { get; set; }
     public int EmployeeId { get; set; }
+
     public void Work()
     {
         Console.WriteLine($&quot;{Name} is working.&quot;);
     }
 }
-// The derived class inherits from Employee.
-// A Manager &quot;is-an&quot; Employee.</code></pre>
-    </div>
-  
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
+// The derived class inherits from Employee.
+// A Manager &quot;is-an&quot; Employee.
+public class Manager : Employee
+{
     // A property specific only to the Manager class.
     public int TeamSize { get; set; }
 }
+
 // --- In your Main method ---
 Manager manager = new Manager();
+
 // Accessing members inherited from the Employee class.
 manager.Name = &quot;Jane Doe&quot;;
-manager.EmployeeId = 101;</code></pre>
-    </div>
-  
-<p>manager.Work(); // This method was defined in the Employee class.</p>
+manager.EmployeeId = 101;
+manager.Work(); // This method was defined in the Employee class.
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">// Accessing members specific to the Manager class.
+// Accessing members specific to the Manager class.
 manager.TeamSize = 12;
-Console.WriteLine($&quot;{manager.Name} manages a team of{manager.TeamSize}.&quot;);</code></pre>
+Console.WriteLine($&quot;{manager.Name} manages a team of {manager.TeamSize}.&quot;);</code></pre>
     </div>
-  
 
     <h2 id="sec-10-lec-2-types-of-inheritance">Lecture 2: Types of Inheritance</h2>
     <h3 id="sec-10-lec-2-types-of-inheritance-introduction">Introduction</h3>
-<p>While inheritance is a broad concept, C# has specific rules about how it can be implemented. Understanding these supported (and unsupported) types is crucial for designing correct class hierarchies. Supported Types of Inheritance in C#</p>
+<p>C# has specific rules about which <strong>inheritance structures</strong> are supported and which are disallowed. Understanding these rules is essential for designing clean class hierarchies.</p>
+<p><strong>Supported Types of Inheritance in C#:</strong></p>
     <ul>
-      <li>Single Inheritance</li>
-      <li><strong>What it is:</strong> A class can only inherit directly from one other class. This is a strict rule in C#.</li>
-      <li><strong>Why:</strong> This rule exists to prevent the &quot;Diamond Problem&quot;—a situation that can occur in languages that allow multiple inheritance. If a ClassD inherits from both ClassB and ClassC, and both B and C inherit from a common ClassA that has a method DoWork(), which version of DoWork() should ClassD inherit? C#'s single inheritance model completely avoids this ambiguity.</li>
-      <li>Multi-level Inheritance</li>
-      <li><strong>What it is:</strong> A class can be derived from another class, which is itself derived from another class. This creates a chain of inheritance.</li>
-      <li><strong>Example:</strong> C#</li>
-    </ul>
+      <li><strong>Single Inheritance:</strong>
+        <ul>
+          <li><strong>What it is:</strong> A class can only inherit directly from <strong>one other class</strong>. This is a strict rule in C#.</li>
+          <li><strong>Why:</strong> Prevents the <strong>&quot;Diamond Problem&quot;</strong>—ambiguity where <code>ClassD</code> inherits from both <code>ClassB</code> and <code>ClassC</code> that both inherit and override a method from <code>ClassA</code>.</li>
+        </ul>
+      </li>
+      <li><strong>Multi-level Inheritance:</strong>
+        <ul>
+          <li><strong>What it is:</strong> A class derived from another class, which is itself derived from another class, creating an <strong>inheritance chain</strong>.</li>
+        </ul>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
       <pre><code class="language-csharp">public class Animal { }
-public class Mammal : Animal { }</code></pre>
+public class Mammal : Animal { }
+public class Dog : Mammal { } // Dog inherits from Mammal and Animal.</code></pre>
     </div>
-  
-<p>Animal.</p>
-    <ul>
-      <li></li>
-      <li>Hierarchical Inheritance</li>
-      <li><strong>What it is:</strong> Multiple classes inherit from a single base class. This is a very common structure.</li>
-      <li><strong>Example:</strong> C#</li>
-    </ul>
+      </li>
+      <li><strong>Hierarchical Inheritance:</strong>
+        <ul>
+          <li><strong>What it is:</strong> Multiple classes inherit from a <strong>single base class</strong>.</li>
+        </ul>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -595,92 +568,97 @@ public class Car : Vehicle { }
 public class Motorcycle : Vehicle { }
 public class Bus : Vehicle { }</code></pre>
     </div>
-  
-<p>Unsupported Types of Inheritance in C#</p>
-    <ul>
-      <li>Multiple Inheritance (for classes)</li>
-      <li><strong>What it is:</strong> The ability for a single class to inherit from more than one base class directly.</li>
-      <li>C# Status: As mentioned, C# does not support this for classes.</li>
-      <li><strong>The Alternative:</strong> This functionality is achieved in C# through the use of Interfaces. A class can inherit from only one base class, but it can implement multiple interfaces. Interview Perspective</li>
-      <li><strong>Question:</strong> &quot;Does C# support multiple inheritance?&quot;</li>
-      <li><strong>Ideal Answer:</strong> &quot;No, C# does not support multiple inheritance for classes, primarily to avoid issues like the Diamond Problem. It enforces a single inheritance model. However, similar functionality can be achieved by a class implementing multiple interfaces.&quot;</li>
+      </li>
     </ul>
+<p><strong>Unsupported Types of Inheritance in C#:</strong></p>
+    <ul>
+      <li><strong>Multiple Inheritance (for classes):</strong> C# <strong>does not allow</strong> a class to inherit directly from more than one base class. Instead, C# achieves multiple inheritance of capabilities through <strong>Interfaces</strong> (a class can inherit from one base class and implement multiple interfaces).</li>
+    </ul>
+
+    <div class="callout callout-tip">
+      <div class="callout-header">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5"></path></svg>
+        <span>Best Practice &amp; Architecture Tip</span>
+      </div>
+      <div class="callout-content">
+        <ul>
+    <li><strong>Question:</strong> &quot;Does C# support multiple inheritance?&quot;</li>
+    <li><strong>Ideal Answer:</strong> &quot;No, C# does not support multiple inheritance for classes, primarily to avoid issues like the <strong>Diamond Problem</strong>. It enforces a <strong>single inheritance model</strong>. However, similar functionality is achieved by having a class <strong>implement multiple interfaces</strong>.&quot;</li>
+  </ul>
+      </div>
+    </div>
 
     <h2 id="sec-10-lec-3-base-keyword">Lecture 3: base Keyword</h2>
     <h3 id="sec-10-lec-3-base-keyword-introduction">Introduction</h3>
-<p>The base keyword is a special reference, available only within a derived class, that allows you to access members of its direct base (parent) class. It's your way of reaching &quot;up&quot; the inheritance chain to use functionality from the parent that might have been hidden or needs to be augmented in the child class. Why and When to Use It</p>
+<p>The <strong><code>base</code> keyword</strong> is a special reference, available only within a derived class, that allows you to access members of its <strong>direct base (parent) class</strong>—reaching &quot;up&quot; the inheritance chain to reuse or augment parent behavior.</p>
+<p><strong>Why and When to Use It:</strong></p>
     <ol>
-      <li>To call a method in the base class that has been hidden or overridden in the derived class.</li>
-      <li>To call a specific constructor of the base class from a derived class's constructor (covered in the next lecture).</li>
+      <li>To call a <strong>method in the base class</strong> that has been hidden or overridden in the derived class.</li>
+      <li>To call a <strong>specific constructor of the base class</strong> from a derived class's constructor.</li>
     </ol>
-    <h3 id="sec-10-lec-3-base-keyword-example">Example</h3>
-<p>Calling a Base Class Method Let's imagine a Report base class and a more specific FinancialReport class. Both will have a Print() method. The financial report needs to print the standard header first, then its own specific content. C#</p>
+    <h3 id="sec-10-lec-3-base-keyword-example">Example: Calling a Base Class Method</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
       <pre><code class="language-csharp">public class Report
 {
     public string Title { get; set; }
+
     public virtual void Print() // Marked as virtual for potential overriding
     {
-        Console.WriteLine(&quot;--- Report Header ---&quot;);Console.WriteLine($&quot;Title: {Title}&quot;);Console.WriteLine(&quot;---------------------&quot;);
+        Console.WriteLine(&quot;--- Report Header ---&quot;);
+        Console.WriteLine($&quot;Title: {Title}&quot;);
+        Console.WriteLine(&quot;---------------------&quot;);
     }
-}</code></pre>
-    </div>
-  
+}
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
+public class FinancialReport : Report
+{
     public decimal Revenue { get; set; }
+
     public override void Print() // Overriding the base method
     {
         // 1. Use 'base' to call the Print() method from the Report class first.
         base.Print();
+
         // 2. Then, add the specific functionality of the derived class.
-        Console.WriteLine($&quot;Revenue: {Revenue:C}&quot;);Console.WriteLine(&quot;--- End of Financials ---&quot;);
+        Console.WriteLine($&quot;Revenue: {Revenue:C}&quot;);
+        Console.WriteLine(&quot;--- End of Financials ---&quot;);
     }
 }
+
 // --- In your Main method ---
 FinancialReport report = new FinancialReport();
 report.Title = &quot;Q2 Financials&quot;;
 report.Revenue = 500000;
 report.Print();</code></pre>
     </div>
-  
     <h3 id="sec-10-lec-3-base-keyword-output">Output</h3>
-<p>--- Report Header --- Title: Q2 Financials --------------------- Revenue: $500,000.00 --- End of Financials ---</p>
+<p><code>--- Report Header ---</code><br><code>Title: Q2 Financials</code><br><code>---------------------</code><br><code>Revenue: $500,000.00</code><br><code>--- End of Financials ---</code></p>
 
-    <h2 id="sec-10-lec-4-parent-class-s-constructor-introduction">Lecture 4: Parent Class's Constructor Introduction</h2>
-<p>When you create an object of a derived class, the .NET runtime ensures that the state of the entire object, including the part inherited from the base class, is properly initialized. This means a constructor from the base class is always called before the constructor of the derived class runs.</p>
-    <h3 id="sec-10-lec-4-parent-class-s-constructor-introduction-how-it-works">How It Works</h3>
-<p>The Constructor Chain</p>
+    <h2 id="sec-10-lec-4-parent-class-s-constructor-introduction">Lecture 4: Parent Class's Constructor</h2>
+<p>When you create an object of a derived class, the .NET runtime ensures the entire object—including the part inherited from the base class—is properly initialized. Therefore, a <strong>base class constructor is always called before the derived class constructor runs</strong>.</p>
+    <h3 id="sec-10-lec-4-parent-class-s-constructor-introduction-how-it-works">How It Works: The Constructor Chain</h3>
     <ol>
-      <li>When you write new DerivedClass(), the runtime looks at the DerivedClass constructor.</li>
-      <li>Before executing the body of the DerivedClass constructor, it first calls a constructor from the BaseClass.</li>
-      <li>By default, it will try to call the public, parameterless constructor of the base class.</li>
-      <li>After the base class constructor completes, the body of the derived class constructor is executed. The : base(...) Syntax What if the base class does not have a parameterless constructor? Or what if you need to call a specific parameterized constructor on the base class to pass up required data? In this case, you must use the : base(...) syntax in the derived class's constructor definition. This explicitly tells the compiler which base class constructor to call and what arguments to pass to it.</li>
+      <li>When you write <code>new DerivedClass()</code>, the runtime inspects the <code>DerivedClass</code> constructor.</li>
+      <li>Before executing the body of the <code>DerivedClass</code> constructor, it <strong>first calls a constructor from <code>BaseClass</code></strong>.</li>
+      <li>By default, it calls the <code>public</code>, parameterless constructor of the base class.</li>
+      <li>After the base class constructor completes, the body of the derived class constructor executes.</li>
     </ol>
-    <h3 id="sec-10-lec-4-parent-class-s-constructor-introduction-example">Example</h3>
-<p>Let's make our Employee class require a name and ID upon creation. C#</p>
+<p><strong>The <code>: base(...)</code> Syntax:</strong> If the base class lacks a parameterless constructor—or you need to pass required arguments up to a specific base constructor—you must use <strong><code>: base(...)</code></strong> in the derived constructor signature.</p>
+    <h3 id="sec-10-lec-4-parent-class-s-constructor-introduction-example">Example: Chaining to Base Constructor</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -688,6 +666,7 @@ report.Print();</code></pre>
 {
     public string Name { get; private set; }
     public int EmployeeId { get; private set; }
+
     // The base class ONLY has a parameterized constructor.
     public Employee(string name, int employeeId)
     {
@@ -695,70 +674,53 @@ report.Print();</code></pre>
         this.Name = name;
         this.EmployeeId = employeeId;
     }
-}</code></pre>
-    </div>
-  
+}
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
+public class Manager : Employee
+{
     public int TeamSize { get; set; }
-    // The Manager constructor must now call the Employee constructor.
-    // We use the ': base(...)' syntax to pass the values up the chain.
-    public Manager(string name, int employeeId, int teamSize) : base(name,
-    employeeId)
+
+    // The Manager constructor must call the Employee constructor via ': base(...)'.
+    public Manager(string name, int employeeId, int teamSize)
+        : base(name, employeeId)
     {
         Console.WriteLine(&quot;Derived Manager constructor called.&quot;);
-        // The base constructor has already set the name and ID.
-        // We only need to set the field specific to this class.
+        // The base constructor has already set Name and EmployeeId.
         this.TeamSize = teamSize;
     }
 }
+
 // --- In your Main method ---
 Manager manager = new Manager(&quot;Jane Doe&quot;, 101, 12);</code></pre>
     </div>
-  
     <h3 id="sec-10-lec-4-parent-class-s-constructor-introduction-output">Output</h3>
-<p>Base Employee constructor called. Derived Manager constructor called. Notice the order of execution. The base constructor runs first.</p>
+<p><code>Base Employee constructor called.</code><br><code>Derived Manager constructor called.</code><br>Notice the order of execution: the <strong>base constructor always runs first</strong>.</p>
 
     <div class="callout callout-tip">
       <div class="callout-header">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5"></path></svg>
         <span>Best Practice &amp; Architecture Tip</span>
-        
       </div>
       <div class="callout-content">
         <ul>
-  <li>Question: &quot;What happens if a base class only has a private constructor?&quot;</li>
-  <li>Ideal Answer: &quot;If a class only has private constructors, it cannot be</li>
-</ul>
-  <p>inherited from. A derived class would not be able to call the base</p>
-  <p>constructor, which is a requirement, so it would result in a compile-time</p>
-  <p>error.&quot;</p>
-
+    <li><strong>Question:</strong> &quot;What happens if a base class only has a <code>private</code> constructor?&quot;</li>
+    <li><strong>Ideal Answer:</strong> &quot;If a class only has <code>private</code> constructors, it <strong>cannot be inherited from</strong>. A derived class would be unable to call the base constructor, which is a strict requirement, resulting in a <strong>compile-time error</strong>.&quot;</li>
+  </ul>
       </div>
     </div>
-  
 
     <h2 id="sec-10-lec-5-method-hiding">Lecture 5: Method Hiding</h2>
     <h3 id="sec-10-lec-5-method-hiding-introduction">Introduction</h3>
-<p>Method hiding, also known as shadowing, occurs when a derived class defines a method with the exact same name and signature as a method in its base class, but without using the override keyword. By doing this, the derived class's method hides the base class's method. This is not a way to change the base class's behavior; it's a way to provide a completely new, separate method that happens to share the same name.</p>
-    <h3 id="sec-10-lec-5-method-hiding-how-it-works">How It Works</h3>
-<p>The new Keyword and Compile-Time Resolution While not strictly required, you should always use the new keyword on the derived class's method to explicitly tell the compiler that you intend to hide the base method. This suppresses a compiler warning and makes your intent clear. The most critical concept to understand about method hiding is that the version of the method that gets called is determined at compile-time, based on the type of the reference variable you are using, not the actual type of the object stored in that variable.</p>
-    <h3 id="sec-10-lec-5-method-hiding-example">Example</h3>
-<p>Let's see how the reference type dictates the outcome. C#</p>
+<p><strong>Method hiding</strong> (also known as <strong>shadowing</strong>) occurs when a derived class defines a method with the exact same name and signature as a method in its base class, <strong>without using <code>override</code></strong>. This does not replace the base method polymorphically; instead, it creates a <strong>separate method</strong> in the derived class that hides the base one.</p>
+    <h3 id="sec-10-lec-5-method-hiding-how-it-works">How It Works: The new Keyword and Compile-Time Resolution</h3>
+<p>You should always use the <strong><code>new</code> keyword</strong> on the hiding method to express intent clearly and suppress compiler warning CS0108. Crucially, with method hiding, which method gets called is <strong>resolved at compile-time based on the type of the reference variable</strong>, not the run-time type of the object on the heap.</p>
+    <h3 id="sec-10-lec-5-method-hiding-example">Example: Compile-Time Binding with new</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -768,88 +730,61 @@ Manager manager = new Manager(&quot;Jane Doe&quot;, 101, 12);</code></pre>
     {
         Console.WriteLine(&quot;This is an Animal.&quot;);
     }
-}</code></pre>
-    </div>
-  
+}
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
+public class Dog : Animal
+{
     // 'new' explicitly hides the base class PrintInfo() method.
     public new void PrintInfo()
     {
         Console.WriteLine(&quot;This is a Dog.&quot;);
     }
 }
+
 // --- In your Main method ---
 // 1. Create a Dog object and hold it in a Dog reference.
 Dog dogReference = new Dog();
-// The compiler sees the reference type is 'Dog', so it binds the call to
-Dog.PrintInfo().</code></pre>
-    </div>
-  
-<p>dogReference.PrintInfo(); // Output: This is a Dog.</p>
+// The compiler sees reference type 'Dog', so it binds to Dog.PrintInfo().
+dogReference.PrintInfo(); // Output: This is a Dog.
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">Console.WriteLine(&quot;--------------------&quot;);
-// 2. Create a Dog object but hold it in an Animal reference.
+Console.WriteLine(&quot;--------------------&quot;);
+
+// 2. Create a Dog object, but hold it in an Animal reference.
 Animal animalReference = new Dog();
-// The compiler sees the reference type is 'Animal'. Even though the object
-// is a Dog, the compiler binds the call to Animal.PrintInfo().</code></pre>
+// The compiler sees reference type 'Animal', so it binds to Animal.PrintInfo()!
+animalReference.PrintInfo(); // Output: This is an Animal.</code></pre>
     </div>
-  
-<p>animalReference.PrintInfo(); // Output: This is an Animal.</p>
 
     <div class="callout callout-tip">
       <div class="callout-header">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5"></path></svg>
         <span>Best Practice &amp; Architecture Tip</span>
-        
       </div>
       <div class="callout-content">
         <ul>
-  <li>Question: &quot;What is method hiding in C#?&quot;</li>
-  <li>Ideal Answer: &quot;Method hiding is when a derived class defines a method</li>
-</ul>
-  <p>with the same signature as a base class method, using the new keyword.</p>
-  <p>This creates a new method that is separate from the base method. The key</p>
-  <p>characteristic is that the method call is resolved at compile-time based on</p>
-  <p>the type of the reference variable, not the run-time type of the object.&quot;</p>
-
+    <li><strong>Question:</strong> &quot;What is method hiding in C#?&quot;</li>
+    <li><strong>Ideal Answer:</strong> &quot;Method hiding is when a derived class defines a method with the same signature as a base class method using the <strong><code>new</code> keyword</strong>. This creates a separate method rather than replacing the base one. Its key characteristic is that the call is <strong>resolved at compile-time based on the reference variable's type</strong>, not the run-time type of the object.&quot;</li>
+  </ul>
       </div>
     </div>
-  
 
     <h2 id="sec-10-lec-6-method-overriding">Lecture 6: Method Overriding</h2>
     <h3 id="sec-10-lec-6-method-overriding-introduction">Introduction</h3>
-<p>Method overriding is a fundamental technique for achieving run-time polymorphism. It allows a derived class to provide a new, specific implementation for a method that is already defined in its base class. Unlike hiding, which creates a new method, overriding provides a replacement implementation for the existing base method within the inheritance hierarchy.</p>
-    <h3 id="sec-10-lec-6-method-overriding-how-it-works">How It Works</h3>
-<p>The virtual and override Contract Method overriding requires a contract between the base and derived classes using two essential keywords:</p>
+<p><strong>Method overriding</strong> is the fundamental technique for achieving <strong>run-time polymorphism</strong>. It allows a derived class to provide a new, specialized replacement implementation for a method already defined in its base class.</p>
+    <h3 id="sec-10-lec-6-method-overriding-how-it-works">How It Works: The virtual and override Contract</h3>
+<p>Method overriding requires an explicit contract between base and derived classes using two keywords:</p>
     <ol>
-      <li><strong>virtual (in the base class):</strong> The method in the base class must be marked with the virtual keyword (or abstract or override itself). This signals, &quot;I am aware that a derived class might want to provide its own version of this method.&quot;</li>
-      <li><strong>override (in the derived class):</strong> The method in the derived class must be marked with the override keyword and must have the exact same signature as the virtual method in the base class. This signals, &quot;I am intentionally replacing the implementation of the base class's virtual method.&quot; Run-Time Polymorphism This is the critical difference from method hiding. With overriding, the version of the method that gets called is determined at run-time, based on the actual type of the object stored on the heap, regardless of the type of the reference variable pointing to it.</li>
+      <li><strong><code>virtual</code> (in the base class):</strong> Signals that a derived class is allowed to provide its own replacement version of the method (<code>abstract</code> and <code>override</code> methods are also overridable).</li>
+      <li><strong><code>override</code> (in the derived class):</strong> Signals that the derived class is intentionally replacing the base class's <code>virtual</code> method with a matching signature.</li>
     </ol>
-    <h3 id="sec-10-lec-6-method-overriding-example">Example</h3>
-<p>A Classic Polymorphism Scenario C#</p>
+<p><strong>Run-Time Polymorphism:</strong> Unlike method hiding, with overriding the version called is determined at <strong>run-time based on the actual object type on the heap</strong>, regardless of the reference variable's type.</p>
+    <h3 id="sec-10-lec-6-method-overriding-example">Example: A Classic Polymorphism Scenario</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -860,74 +795,53 @@ Animal animalReference = new Dog();
     {
         Console.WriteLine(&quot;The animal makes a generic sound.&quot;);
     }
-}</code></pre>
-    </div>
-  
+}
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
+public class Dog : Animal
+{
     // Use 'override' to provide a specific implementation for Dog.
     public override void MakeSound()
     {
         Console.WriteLine(&quot;Woof!&quot;);
     }
-}</code></pre>
-    </div>
-  
+}
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
+public class Cat : Animal
+{
     // Use 'override' to provide a specific implementation for Cat.
     public override void MakeSound()
     {
         Console.WriteLine(&quot;Meow!&quot;);
     }
 }
+
 // --- In your Main method ---
-// We create a list that holds 'Animal' references.
 List&lt;Animal&gt; pets = new List&lt;Animal&gt;();
-// We can add Dog and Cat objects because they &quot;are&quot; Animals.
 pets.Add(new Dog());
 pets.Add(new Cat());
 pets.Add(new Animal());
-// Now, we loop through the list and call the same method on each object.
+
 foreach (Animal pet in pets)
 {
-    // At run-time, the CLR checks the actual type of the object 'pet' points
-    to
-    // and calls the appropriate overridden method. This is polymorphism.
+    // At run-time, the CLR checks the actual object type 'pet' points to
+    // and calls the appropriate overridden method (Polymorphism).
     pet.MakeSound();
 }</code></pre>
     </div>
-  
     <h3 id="sec-10-lec-6-method-overriding-output">Output</h3>
-<p>Woof! Meow! The animal makes a generic sound.</p>
+<p><code>Woof!</code><br><code>Meow!</code><br><code>The animal makes a generic sound.</code></p>
 
     <h2 id="sec-10-lec-7-sealed-classes">Lecture 7: Sealed Classes</h2>
     <h3 id="sec-10-lec-7-sealed-classes-introduction">Introduction</h3>
-<p>The sealed keyword is a modifier that, when applied to a class, prevents any other class from inheriting from it. It effectively stops the inheritance chain at that point, marking the class as final and not designed for further extension.</p>
+<p>The <strong><code>sealed</code> keyword</strong> prevents any other class from inheriting from a class—stopping the inheritance chain and marking the class as final.</p>
     <h3 id="sec-10-lec-7-sealed-classes-how-it-works">How It Works</h3>
-<p>This is a simple compile-time restriction. If you attempt to derive from a class that has been marked as sealed, the C# compiler will generate an error. C#</p>
+<p>Attempting to derive from a <code>sealed</code> class causes a <strong>compile-time error</strong>:</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -936,66 +850,42 @@ public sealed class FinalConfiguration
 {
     // ... members ...
 }
-// The following line will cause a compiler error:
-// 'MyConfig': cannot derive from sealed type 'FinalConfiguration'</code></pre>
-    </div>
-  
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
-    // ...
-}</code></pre>
+// The following will cause a compiler error:
+// 'MyConfig': cannot derive from sealed type 'FinalConfiguration'
+// public class MyConfig : FinalConfiguration { }</code></pre>
     </div>
-  
+<p><strong>Why and When to Use It:</strong></p>
     <ol>
-      <li><strong>Design Intent:</strong> To clearly communicate that a class is &quot;complete&quot; and not designed for extension. It prevents misuse of a class that wasn't built to be a parent. The most famous example in the .NET framework is the System.String class, which is sealed.</li>
-      <li><strong>Security:</strong> To protect classes with security-sensitive logic. By sealing the class, you prevent other developers from deriving from it and overriding its behavior in a way that could bypass security checks.</li>
-      <li><strong>Performance:</strong> There can be minor performance benefits. When the Just-In- Time (JIT) compiler encounters a method call on a sealed class instance, it knows that the method can never be an overridden version. This allows it to perform optimizations like devirtualization, where it can make a more direct and faster method call.</li>
+      <li><strong>Design Intent:</strong> Clearly communicates that a class is &quot;complete&quot; and not designed for extension (e.g., <strong><code>System.String</code></strong> is <code>sealed</code>).</li>
+      <li><strong>Security:</strong> Prevents derived classes from overriding security-sensitive logic.</li>
+      <li><strong>Performance:</strong> Allows the JIT compiler to perform optimizations like <strong>devirtualization</strong>, making method calls faster because it knows no subclass can override them.</li>
     </ol>
 
     <h2 id="sec-10-lec-8-imp-points-to-remember">Lecture 8: IMP Points to Remember</h2>
     <h3 id="sec-10-lec-8-imp-points-to-remember-introduction">Introduction</h3>
-<p>This lecture summarizes the most critical, practical, and interview-worthy points about inheritance in C#.</p>
+<p>This lecture summarizes the most critical, practical, and interview-worthy points about <strong>inheritance in C#</strong>.</p>
     <ol>
-      <li>Inheritance Models an &quot;is-a&quot; Relationship This is the core conceptual model. Use inheritance when one class truly is a more specific version of another. Don't force an inheritance relationship where it doesn't naturally fit.</li>
-      <li>C# Supports Single Inheritance for Classes A class can only have one direct base class. This is a fundamental rule to avoid ambiguity. Multiple inheritance of behavior is achieved by implementing multiple interfaces.</li>
-      <li>Base Class Constructors Always Run First When you instantiate a derived class, a base class constructor is always executed</li>
-    </ol>
-<p>before the derived class constructor. Use the : base(...) syntax to explicitly control which base constructor is called and to pass necessary data up the inheritance chain.</p>
-    <ol>
-      <li>Method Hiding vs. Method Overriding: The Core Interview Question This is one of the most important topics in C# OOP interviews. You must be able to clearly articulate the differences.</li>
-    </ol>
+      <li><strong>Inheritance Models an &quot;is-a&quot; Relationship:</strong> Use inheritance only when one class truly is a more specific version of another.</li>
+      <li><strong>C# Supports Single Inheritance for Classes:</strong> A class can have only one direct base class; multiple capabilities are achieved via <strong>interfaces</strong>.</li>
+      <li><strong>Base Class Constructors Always Run First:</strong> A base class constructor always executes before the derived class constructor; use <code>: base(...)</code> to select the base constructor and pass arguments up.</li>
+      <li><strong>Method Hiding vs. Method Overriding (The Core Interview Question):</strong>
 
     <div class="callout callout-tip">
       <div class="callout-header">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5"></path></svg>
         <span>Best Practice &amp; Architecture Tip</span>
-        
       </div>
       <div class="callout-content">
         <ul>
-      <li>Keywords:</li>
-      <li><strong>Hiding:</strong> Uses the new keyword on the derived method (optional, but a best practice). The base method does not need any special keyword.</li>
-      <li><strong>Overriding:</strong> Requires the virtual (or abstract) keyword on the base method and the override keyword on the derived method.</li>
-      <li>Method Resolution (The Key Difference):</li>
-      <li><strong>Hiding:</strong> The method to be called is determined at compile-time based on the type of the reference variable.</li>
-      <li><strong>Overriding:</strong> The method to be called is determined at run-time based on the actual type of the object stored on the heap. This is run-time polymorphism.</li>
-      <li>Purpose:</li>
-      <li><strong>Hiding:</strong> You are introducing a new, separate method in the derived class that happens to have the same name. It does not replace the base method; it just hides it.</li>
-      <li><strong>Overriding:</strong> You are providing a replacement implementation for an existing base method, honoring the polymorphic contract set by the virtual keyword.</li>
-    </ul>
-
+    <li><strong>Keywords:</strong> Hiding uses <strong><code>new</code></strong> on the derived method (base needs no keyword). Overriding requires <strong><code>virtual</code></strong> (or <code>abstract</code>) on the base method and <strong><code>override</code></strong> on the derived method.</li>
+    <li><strong>Method Resolution:</strong> Hiding resolves at <strong>compile-time</strong> based on the <strong>reference variable's type</strong>. Overriding resolves at <strong>run-time</strong> based on the <strong>actual object type on the heap</strong> (polymorphism).</li>
+    <li><strong>Purpose:</strong> Hiding introduces a separate method with the same name; overriding replaces the base method's polymorphic implementation.</li>
+  </ul>
       </div>
     </div>
-      <ol>
-      <li>sealed Provides Finality Use the sealed keyword to explicitly prevent a class from being inherited. This communicates design intent, can improve security, and may offer minor performance optimizations.</li>
+      </li>
+      <li><strong><code>sealed</code> Provides Finality:</strong> Prevents inheritance, communicates design intent, protects security-sensitive types, and enables JIT <strong>devirtualization</strong>.</li>
     </ol>
 
     <div class="diagram-container">
@@ -1009,18 +899,15 @@ public sealed class FinalConfiguration
 +-------------------------+          | [1] GetInterestRate()   | (Overridden Method)
                                      +-------------------------+</pre>
     </div>
-  
+
       <h2 id="sec-10-comparison-table">Method Overriding (virtual / override) vs. Method Hiding (new) Comparison</h2>
-      <p>Detailed technical comparison between polymorphic dynamic dispatch and compile-time static hiding:</p>
-      
+      <p>Detailed technical comparison between <strong>polymorphic dynamic dispatch</strong> and <strong>compile-time static hiding</strong>:</p>
     <div class="table-responsive">
       <table>
         <thead><tr><th>Aspect</th><th>Method Overriding (virtual / override)</th><th>Method Hiding (new)</th></tr></thead>
         <tbody><tr><td>Polymorphic Dispatch</td><td>Dynamic dispatch via VTable. Invokes most derived implementation even through base reference.</td><td>Static binding based on variable declaration type at compile-time.</td></tr><tr><td>Base Keyword Contract</td><td>Requires <code>virtual</code>, <code>abstract</code>, or <code>override</code> in base class declaration.</td><td>Does not require base method to be virtual. Works on any accessible base member.</td></tr><tr><td>Base Reference Call</td><td><code>BaseClass b = new Derived(); b.Method();</code> calls <code>Derived.Method()</code>.</td><td><code>BaseClass b = new Derived(); b.Method();</code> calls <code>BaseClass.Method()</code>.</td></tr><tr><td>VTable Slot</td><td>Replaces base class method pointer in the object's Virtual Method Table (VTable).</td><td>Creates a distinct, new slot in the VTable without replacing the base method slot.</td></tr><tr><td>Design Intent</td><td>Explicit runtime polymorphism for substitutable object behavior (Liskov Substitution).</td><td>Hiding legacy base implementation or suppressing compiler warning CS0108.</td></tr></tbody>
       </table>
     </div>
-  
-    
       </article>
 
       <!-- Section Completion Tracker -->
@@ -1036,7 +923,7 @@ public sealed class FinalConfiguration
       </div>
 
       <!-- Bottom Navigation Prev / Next -->
-      <nav class="bottom-nav">
+      <nav class="bottom-nav" aria-label="Section navigation">
         
     <a href="section-09.html" class="nav-card prev">
       <span class="nav-direction">&larr; Previous Section</span>
@@ -1059,130 +946,128 @@ public sealed class FinalConfiguration
     </main>
 
     <!-- Right Table of Contents (TOC) -->
-    <aside class="docs-toc">
+    <aside class="docs-toc" aria-label="On This Page">
       <div class="toc-title">On This Page</div>
       <ul class="toc-list">
-        
       <li class="toc-item ">
         <a href="#sec-10-lec-1-intro-to-inheritance" class="toc-link">Lecture 1: Intro to Inheritance</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-10-lec-1-intro-to-inheritance-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-10-lec-1-intro-to-inheritance-how-it-works" class="toc-link">How It Works: Syntax and Member Acc</a>
+        <a href="#sec-10-lec-1-intro-to-inheritance-how-it-works" class="toc-link">How It Works: Syntax and Member Access</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-10-lec-1-intro-to-inheritance-syntax" class="toc-link">Syntax</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-10-lec-1-intro-to-inheritance-example" class="toc-link">Example</a>
+        <a href="#sec-10-lec-1-intro-to-inheritance-example" class="toc-link">Example: Employee and Manager Hierarchy</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-10-lec-2-types-of-inheritance" class="toc-link">Lecture 2: Types of Inheritance</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-10-lec-2-types-of-inheritance-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-10-lec-3-base-keyword" class="toc-link">Lecture 3: base Keyword</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-10-lec-3-base-keyword-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-10-lec-3-base-keyword-example" class="toc-link">Example</a>
+        <a href="#sec-10-lec-3-base-keyword-example" class="toc-link">Example: Calling a Base Class Method</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-10-lec-3-base-keyword-output" class="toc-link">Output</a>
       </li>
-    
+
       <li class="toc-item ">
-        <a href="#sec-10-lec-4-parent-class-s-constructor-introduction" class="toc-link">Lecture 4: Parent Class's Constructor Introducti</a>
+        <a href="#sec-10-lec-4-parent-class-s-constructor-introduction" class="toc-link">Lecture 4: Parent Class's Constructor</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-10-lec-4-parent-class-s-constructor-introduction-how-it-works" class="toc-link">How It Works</a>
+        <a href="#sec-10-lec-4-parent-class-s-constructor-introduction-how-it-works" class="toc-link">How It Works: The Constructor Chain</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-10-lec-4-parent-class-s-constructor-introduction-example" class="toc-link">Example</a>
+        <a href="#sec-10-lec-4-parent-class-s-constructor-introduction-example" class="toc-link">Example: Chaining to Base Constructor</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-10-lec-4-parent-class-s-constructor-introduction-output" class="toc-link">Output</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-10-lec-5-method-hiding" class="toc-link">Lecture 5: Method Hiding</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-10-lec-5-method-hiding-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-10-lec-5-method-hiding-how-it-works" class="toc-link">How It Works</a>
+        <a href="#sec-10-lec-5-method-hiding-how-it-works" class="toc-link">How It Works: The new Keyword and Compile-Time Resolution</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-10-lec-5-method-hiding-example" class="toc-link">Example</a>
+        <a href="#sec-10-lec-5-method-hiding-example" class="toc-link">Example: Compile-Time Binding with new</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-10-lec-6-method-overriding" class="toc-link">Lecture 6: Method Overriding</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-10-lec-6-method-overriding-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-10-lec-6-method-overriding-how-it-works" class="toc-link">How It Works</a>
+        <a href="#sec-10-lec-6-method-overriding-how-it-works" class="toc-link">How It Works: The virtual and override Contract</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-10-lec-6-method-overriding-example" class="toc-link">Example</a>
+        <a href="#sec-10-lec-6-method-overriding-example" class="toc-link">Example: A Classic Polymorphism Scenario</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-10-lec-6-method-overriding-output" class="toc-link">Output</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-10-lec-7-sealed-classes" class="toc-link">Lecture 7: Sealed Classes</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-10-lec-7-sealed-classes-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-10-lec-7-sealed-classes-how-it-works" class="toc-link">How It Works</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-10-lec-8-imp-points-to-remember" class="toc-link">Lecture 8: IMP Points to Remember</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-10-lec-8-imp-points-to-remember-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item ">
-        <a href="#sec-10-comparison-table" class="toc-link">Overriding vs. Hiding Comparison</a>
+        <a href="#sec-10-comparison-table" class="toc-link">Method Overriding (virtual / override) vs. Method Hiding (new) Comparison</a>
       </li>
-    
       </ul>
     </aside>
 

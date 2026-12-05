@@ -19,7 +19,7 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
       </button>
       <button class="sidebar-toggle-btn" id="sidebarToggleBtn" title="Toggle Sidebar (Collapse/Expand)" aria-label="Toggle Sidebar" aria-expanded="true">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
         <span class="sidebar-toggle-text">&laquo; Collapse</span>
       </button>
       <a href="../index.html" class="brand-link">
@@ -42,7 +42,7 @@
       </button>
 
       <button class="theme-toggle-btn" aria-label="Toggle dark/light theme">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg>
       </button>
     </div>
   </header>
@@ -57,7 +57,7 @@
       <div class="sidebar-top-bar">
         <span class="sidebar-top-title">Course Outline</span>
         <button class="sidebar-close-btn mobile-only-btn" id="sidebarCloseBtn" title="Close Sidebar" aria-label="Close navigation sidebar">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
           <span>Close</span>
         </button>
       </div>
@@ -417,7 +417,7 @@
 
       <!-- Floating Expand Button when Sidebar is Collapsed -->
       <button class="expand-sidebar-pill" id="expandSidebarPill" title="Expand Sidebar">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
         <span>&raquo; Expand Sidebar</span>
       </button>
 
@@ -450,304 +450,206 @@
 
       <!-- Body Content -->
       <article class="docs-content">
-        
-    <h2 id="sec-7-lec-1-overview-of-type-conversion">Lecture 1: Overview of Type Conversion</h2>
+<h2 id="sec-7-lec-1-overview-of-type-conversion">Lecture 1: Overview of Type Conversion</h2>
     <h3 id="sec-7-lec-1-overview-of-type-conversion-introduction">Introduction</h3>
-<p>Type conversion, also known as type casting, is the process of converting a variable from one data type to another. This is a fundamental and frequent requirement in programming. You often receive data in one format but need it in another to perform operations.</p>
-<p>For instance, you might get a user's age as string text from a console input, but you need to convert it to an int to perform mathematical calculations with it. C# is a statically-typed language, meaning the compiler must know the type of every variable. Type conversion is the mechanism that allows us to work within this system flexibly. &quot;</p>
+<p><strong>Type conversion</strong>, also known as <strong>type casting</strong>, is the process of converting a variable from one data type to another. You often receive data in one format (such as a <code>string</code> from console input) and need it in another (such as an <code>int</code>) to perform calculations. Because C# is a <strong>statically-typed language</strong>, type conversion provides the controlled mechanism to move between types safely.</p>
+<p><strong>Categories of Conversion:</strong> There are two fundamental categories of conversion in C#, defined by whether the conversion is <strong>&quot;safe&quot; or &quot;unsafe&quot;</strong>:</p>
     <ol>
-      <li>Implicit Conversions (Safe Conversions): These are conversions that are guaranteed to succeed without any loss of data. The C# compiler knows they are safe and performs them automatically for you without requiring any special syntax. This happens when you convert from a &quot;smaller,&quot; less precise type to a &quot;larger,&quot; more precise type.</li>
-      <li>Explicit Conversions (Unsafe Conversions): These are conversions where there is a potential risk of losing information or throwing an exception. Because the conversion is not guaranteed to succeed, the C# compiler requires you to explicitly state your intent to perform the conversion. This is you telling the compiler, &quot;I understand the risk, but I want to do this anyway.&quot; This is achieved through three primary methods:</li>
+      <li><strong>Implicit Conversions (Safe Conversions):</strong> Conversions guaranteed to succeed <strong>without any loss of data</strong>. The C# compiler performs them automatically when converting from a &quot;smaller,&quot; less precise type to a &quot;larger,&quot; more precise type.</li>
+      <li><strong>Explicit Conversions (Unsafe Conversions):</strong> Conversions where there is a potential risk of <strong>losing information or throwing an exception</strong>. The C# compiler requires you to explicitly state your intent via:
+        <ul>
+          <li><strong>Casting:</strong> Using the <code>(type)</code> operator.</li>
+          <li><strong>Parsing:</strong> Using helper methods like <code>int.Parse()</code> to convert strings.</li>
+          <li><strong>Helper Classes:</strong> Using the <code>System.Convert</code> class for more controlled conversions.</li>
+        </ul>
+      </li>
     </ol>
-    <ul>
-      <li><strong>Casting:</strong> Using the (type) operator.</li>
-      <li><strong>Parsing:</strong> Using helper methods like int.Parse() to convert strings.</li>
-      <li><strong>Helper Classes:</strong> Using the System.Convert class for more controlled conversions. We will explore each of these in detail in the following lectures.</li>
-    </ul>
 
     <h2 id="sec-7-lec-2-implicit-casting">Lecture 2: Implicit Casting</h2>
     <h3 id="sec-7-lec-2-implicit-casting-introduction">Introduction</h3>
-<p>Implicit casting is the simplest form of type conversion. It is performed automatically by the C# compiler when it can verify that the conversion is guaranteed to be safe and that no data will be lost. It's often called a widening conversion because you are moving a value into a data type that has a wider range or greater precision.</p>
+<p><strong>Implicit casting</strong> is the simplest form of type conversion. It is performed <strong>automatically by the C# compiler</strong> when it can verify that the conversion is guaranteed to be safe and that <strong>no data will be lost</strong>. It's often called a <strong>widening conversion</strong> because you are moving a value into a data type with a wider range or greater precision.</p>
     <h3 id="sec-7-lec-2-implicit-casting-how-it-works">How It Works</h3>
-<p>The compiler allows this to happen automatically because the destination type can fully represent every possible value of the source type. For example, the long data type has a much larger range than the int data type. Therefore, any possible int value can fit comfortably inside a long without any risk of overflow. The compiler recognizes this and performs the conversion without requiring any special syntax from you.</p>
+<p>The compiler allows this automatically because the <strong>destination type can fully represent every possible value of the source type</strong>. For example, <code>long</code> has a much larger range than <code>int</code>, so any <code>int</code> fits inside a <code>long</code> without any risk of overflow.</p>
     <h3 id="sec-7-lec-2-implicit-casting-when-to-use-it">When to Use It</h3>
-<p>You don't &quot;choose&quot; to use it; it simply happens whenever you assign a variable of a smaller compatible type to a variable of a larger type. Common Examples</p>
+<p>You don't &quot;choose&quot; to use it; it simply happens whenever you assign a variable of a smaller compatible type to a variable of a larger type.</p>
+<p><strong>Common Examples:</strong></p>
     <ul>
-      <li><strong>int to long:</strong> C#</li>
+      <li><strong><code>int</code> to <code>long</code>:</strong></li>
     </ul>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
-      <pre><code class="language-csharp">int numberOfUsers = 50000;</code></pre>
+      <pre><code class="language-csharp">int numberOfUsers = 50000;
+long bigNumberOfUsers = numberOfUsers; // Implicitly cast. No data loss possible.
+Console.WriteLine(bigNumberOfUsers);</code></pre>
     </div>
-  
-<p>long bigNumberOfUsers = numberOfUsers; // Implicitly cast. No data loss possible.</p>
-
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">Console.WriteLine(bigNumberOfUsers);</code></pre>
-    </div>
-  
     <ul>
-      <li><strong>int to double:</strong> An int is a whole number, while a double can hold decimals. This is safe because every whole number can be represented as a number with a .0 decimal part. s int itemCount = 12; double itemCountAsDouble = itemCount; // Implicitly cast. The value becomes 12.0.</li>
+      <li><strong><code>int</code> to <code>double</code>:</strong> Every whole number can be safely represented with a <code>.0</code> decimal part.</li>
     </ul>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
-      <pre><code class="language-csharp">Console.WriteLine(itemCountAsDouble);</code></pre>
+      <pre><code class="language-csharp">int itemCount = 12;
+double itemCountAsDouble = itemCount; // Implicitly cast. The value becomes 12.0.
+Console.WriteLine(itemCountAsDouble);</code></pre>
     </div>
-  
-<p>```</p>
     <ul>
-      <li><strong>float to double:</strong> A double has greater precision (more decimal places) than a float, so this is also a safe, widening conversion. C#</li>
+      <li><strong><code>float</code> to <code>double</code>:</strong> A <code>double</code> has greater precision (more decimal places) than a <code>float</code>, making this a safe widening conversion.</li>
     </ul>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
-      <pre><code class="language-csharp">float price = 49.95F;</code></pre>
+      <pre><code class="language-csharp">float price = 49.95F;
+double morePrecisePrice = price; // Implicitly cast.
+Console.WriteLine(morePrecisePrice);</code></pre>
     </div>
-  
-<p>double morePrecisePrice = price; // Implicitly cast.</p>
-
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">Console.WriteLine(morePrecisePrice);</code></pre>
-    </div>
-  
 
     <div class="callout callout-tip">
       <div class="callout-header">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5"></path></svg>
         <span>Best Practice &amp; Architecture Tip</span>
-        
       </div>
       <div class="callout-content">
         <ul>
-  <li>Question: &quot;Why can you assign an int to a double variable directly, but not</li>
-</ul>
-  <p>the other way around?&quot;</p>
-<ul>
-  <li>Ideal Answer: &quot;You can assign an int to a double because it's an implicit,</li>
-</ul>
-  <p>widening conversion. Every possible integer value can be safely represented</p>
-  <p>as a double without any loss of data, so the compiler performs it</p>
-  <p>automatically for convenience and safety. The other way around requires an</p>
-  <p>explicit cast because you could lose the fractional part of the double, which</p>
-  <p>is a form of data loss that the programmer must explicitly acknowledge.&quot;</p>
-
+    <li><strong>Question:</strong> &quot;Why can you assign an <code>int</code> to a <code>double</code> variable directly, but not the other way around?&quot;</li>
+    <li><strong>Ideal Answer:</strong> &quot;You can assign an <code>int</code> to a <code>double</code> because it's an <strong>implicit, widening conversion</strong>—every possible integer value can be safely represented as a <code>double</code> without data loss. The other way around requires an <strong>explicit cast</strong> because you could lose the fractional part of the <code>double</code>, which is a form of <strong>data loss</strong> that the programmer must explicitly acknowledge.&quot;</li>
+  </ul>
       </div>
     </div>
-  
 
     <h2 id="sec-7-lec-3-explicit-casting">Lecture 3: Explicit Casting</h2>
     <h3 id="sec-7-lec-3-explicit-casting-introduction">Introduction</h3>
-<p>Explicit casting is a conversion that you must manually request from the compiler. You do this when you are converting from a &quot;larger&quot; type to a &quot;smaller&quot; type, a process known as a narrowing conversion. This action is potentially unsafe because it can result in data loss or, in more complex scenarios, throw an exception at run-time.</p>
-    <h3 id="sec-7-lec-3-explicit-casting-how-it-works">How It Works</h3>
-<p>The Cast Operator (type) You perform an explicit cast by placing the destination data type in parentheses</p>
-<p>before the variable you want to convert. By doing this, you are effectively telling the compiler: &quot;I am aware that this conversion might lose data, but I accept the risk and I am taking responsibility for the result.&quot; Common Scenarios and Data Loss</p>
+<p><strong>Explicit casting</strong> is a conversion you must manually request from the compiler when converting from a &quot;larger&quot; type to a &quot;smaller&quot; type—a process known as a <strong>narrowing conversion</strong>. It is potentially unsafe because it can result in <strong>data loss</strong> or throw an exception at run-time.</p>
+    <h3 id="sec-7-lec-3-explicit-casting-how-it-works">How It Works: The Cast Operator (type)</h3>
+<p>You perform an explicit cast by placing the <strong>destination data type in parentheses</strong> before the variable you want to convert, telling the compiler: &quot;I am aware that this conversion might lose data, and I accept responsibility for the result.&quot;</p>
+<p><strong>Common Scenarios and Data Loss:</strong></p>
     <ol>
-      <li>Floating-Point to Integer (Truncation): When you cast a double or float to an integer type like int, the entire fractional part is truncated (chopped off). It is not rounded. C#</li>
+      <li><strong>Floating-Point to Integer (Truncation):</strong> When you cast a <code>double</code> or <code>float</code> to <code>int</code>, the entire fractional part is <strong>truncated (chopped off)</strong>—it is <strong>not rounded</strong>.</li>
     </ol>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
-      <pre><code class="language-csharp">double myDouble = 9.99;</code></pre>
+      <pre><code class="language-csharp">double myDouble = 9.99;
+int myInt = (int)myDouble; // You MUST use the (int) cast operator.
+Console.WriteLine(myInt);  // Output: 9. The .99 is completely lost.</code></pre>
     </div>
-  
-<p>int myInt = (int)myDouble; // You MUST use the (int) cast operator.</p>
-
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">Console.WriteLine(myInt); 	// Output: 9. The .99 is completely lost.</code></pre>
-    </div>
-  
-    <ol>
-      <li>Larger Integer to Smaller Integer (Overflow Risk): When you cast a larger integer type (like long) to a smaller one (like int), if the value is within the smaller type's range, it works fine. However, if the value is too large, an overflow will occur, resulting in a completely different and seemingly random number as the bits are reinterpreted. C#</li>
+    <ol start="2">
+      <li><strong>Larger Integer to Smaller Integer (Overflow Risk):</strong> Casting a larger integer (like <code>long</code>) to a smaller one (like <code>int</code>) works if the value fits in range, but if it is too large, <strong>integer overflow</strong> occurs and produces an unexpected number as bits are truncated.</li>
     </ol>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
-      <pre><code class="language-csharp">long myLong = 100;</code></pre>
-    </div>
-  
-<p>int myIntFromLong = (int)myLong; // This is safe.</p>
+      <pre><code class="language-csharp">long myLong = 100;
+int myIntFromLong = (int)myLong; // This is safe.
+Console.WriteLine(myIntFromLong); // Output: 100
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">Console.WriteLine(myIntFromLong); // Output: 100</code></pre>
-    </div>
-  
-<p>long veryLargeLong = 3000000000L; // This is larger than int.MaxValue</p>
-
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">// The following line would result in an overflow and an incorrect value.
+long veryLargeLong = 3000000000L; // This is larger than int.MaxValue
+// The following line would result in an overflow and an incorrect value:
 // int overflowedInt = (int)veryLargeLong;</code></pre>
     </div>
-  
-<p>In the context of object-oriented programming, if you try to cast an object to a type that it is not compatible with, the program will compile, but it will throw an InvalidCastException at run-time.</p>
+<p><strong><code>InvalidCastException</code>:</strong> In OOP, if you try to cast an object reference to an incompatible type, the program will compile, but will throw an <strong><code>InvalidCastException</code> at run-time</strong>.</p>
 
     <div class="callout callout-tip">
       <div class="callout-header">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5"></path></svg>
         <span>Best Practice &amp; Architecture Tip</span>
-        
       </div>
       <div class="callout-content">
         <ul>
-  <li>Question: &quot;What will be the result of the following code: double d = 9.99;</li>
-</ul>
-  <p>int i = (int)d;?&quot;</p>
-<ul>
-  <li>Ideal Answer: &quot;The value of i will be 9. Explicitly casting a double to an int</li>
-</ul>
-  <p>performs truncation, not rounding. The decimal part is completely</p>
-  <p>discarded.&quot; This is a very common question to check if you understand the</p>
-  <p>data loss mechanism.</p>
-
+    <li><strong>Question:</strong> &quot;What will be the result of the following code: <code>double d = 9.99; int i = (int)d;</code>?&quot;</li>
+    <li><strong>Ideal Answer:</strong> &quot;The value of <code>i</code> will be <strong><code>9</code></strong>. Explicitly casting a <code>double</code> to an <code>int</code> performs <strong>truncation, not rounding</strong>—the decimal part is completely discarded.&quot;</li>
+  </ul>
       </div>
     </div>
-  
 
     <h2 id="sec-7-lec-4-parse">Lecture 4: Parse</h2>
     <h3 id="sec-7-lec-4-parse-introduction">Introduction</h3>
-<p>Parsing is the specific process of converting the string representation of a value into its actual data type. This is extremely common because data from external sources—user input, text files, web responses—almost always arrives as a string. Every primitive type in C# (int, double, bool, etc.) provides a static Parse method to handle this.</p>
+<p><strong>Parsing</strong> is the process of converting the <strong>string representation</strong> of a value into its actual data type. Every primitive type in C# (<code>int</code>, <code>double</code>, <code>bool</code>, etc.) provides a static <strong><code>Parse()</code></strong> method.</p>
     <h3 id="sec-7-lec-4-parse-how-it-works">How It Works</h3>
-<p>The Parse method takes a string as input and attempts to interpret it as a value of its type. Parse() expects a string containing only digits (and possibly a leading minus sign). &quot; It assumes the string will be in a valid format.</p>
-<p>If it is not, the method will fail by throwing a FormatException. If this exception is not handled (with a try-catch block, a more advanced topic), your entire application will crash.</p>
+<p>The <code>Parse()</code> method takes a <code>string</code> and attempts to interpret it as a value of its type. For example, <code>int.Parse()</code> expects a string containing only digits (and possibly a leading minus sign).</p>
+<p><strong>The Risk: <code>FormatException</code>:</strong> <code>Parse()</code> is &quot;optimistic&quot;—it assumes the string is in a valid format. If it is not, the method throws a <strong><code>FormatException</code></strong>, crashing the application if unhandled.</p>
     <h3 id="sec-7-lec-4-parse-when-to-use-it">When to Use It</h3>
-<p>You should only use Parse when you are absolutely certain that the string source is reliable and will always contain a valid value. For example, reading from a configuration file that you control, or after you have already validated the string through other means. You should never use Parse on direct user input. Common Examples C#</p>
+<p>Only use <code>Parse()</code> when you are <strong>absolutely certain</strong> the string source is reliable (e.g., a configuration file you control). <strong>Never use <code>Parse()</code> on direct user input.</strong></p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
-      <pre><code class="language-csharp">string numberString = &quot;123&quot;;</code></pre>
-    </div>
-  
-<p>int parsedInt = int.Parse(numberString); // Works perfectly. parsedInt is 123.</p>
+      <pre><code class="language-csharp">string numberString = &quot;123&quot;;
+int parsedInt = int.Parse(numberString); // Works perfectly. parsedInt is 123.
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">string boolString = &quot;true&quot;;</code></pre>
-    </div>
-  
-<p>bool parsedBool = bool.Parse(boolString); // Works perfectly. parsedBool is true.</p>
+string boolString = &quot;true&quot;;
+bool parsedBool = bool.Parse(boolString); // Works perfectly. parsedBool is true.
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">string invalidNumberString = &quot;123a&quot;;
-// The following line will THROW a FormatException and crash the program
-if not handled.
+string invalidNumberString = &quot;123a&quot;;
+// The following line will THROW a FormatException and crash the program if not handled:
 // int errorInt = int.Parse(invalidNumberString);</code></pre>
     </div>
-  
 
     <h2 id="sec-7-lec-5-tryparse">Lecture 5: TryParse</h2>
     <h3 id="sec-7-lec-5-tryparse-introduction">Introduction</h3>
-<p>The TryParse method is the safe, robust, and preferred alternative to Parse for converting strings, especially when dealing with unreliable data like user input. Instead of throwing an exception upon failure, it gracefully returns a bool indicating whether the conversion succeeded or not.</p>
-    <h3 id="sec-7-lec-5-tryparse-how-it-works">How It Works</h3>
-<p>The out Parameter The TryParse method has a very distinct signature, typically bool TryParse(string s, out T result), where T is the type.</p>
+<p>The <strong><code>TryParse()</code> method</strong> is the <strong>safe, robust, and preferred alternative</strong> to <code>Parse()</code> for converting strings, especially when dealing with unreliable data like user input. Instead of throwing an exception upon failure, it gracefully returns a <strong><code>bool</code></strong> indicating success or failure.</p>
+    <h3 id="sec-7-lec-5-tryparse-how-it-works">How It Works: The out Parameter</h3>
+<p>The <code>TryParse()</code> method has the signature <code>bool TryParse(string s, out T result)</code>:</p>
     <ol>
-      <li>It attempts to parse the input string s.</li>
-      <li>If the conversion is successful, it returns true and places the converted value into the result variable (which is passed using the out keyword).</li>
-      <li>If the conversion fails, it returns false and places the default value for the type (e.g., 0 for an int) into the result variable.</li>
-      <li>Crucially, no exception is ever thrown, allowing you to handle failures elegantly with a simple if statement.</li>
+      <li>It attempts to parse the input string <code>s</code>.</li>
+      <li>If successful, it returns <strong><code>true</code></strong> and places the converted value into the <strong><code>out</code> parameter</strong>.</li>
+      <li>If it fails, it returns <strong><code>false</code></strong> and places the <strong>default value</strong> for the type (e.g., <code>0</code> for <code>int</code>) into <code>result</code>.</li>
+      <li>Crucially, <strong>no exception is ever thrown</strong>, allowing clean handling with an <code>if</code> statement.</li>
     </ol>
     <h3 id="sec-7-lec-5-tryparse-when-to-use-it">When to Use It</h3>
-<p>Almost always. This should be your default choice for converting strings from any external source (user input, files, network data). It allows you to build robust applications that don't crash due to invalid input. Common Example: Handling User Input C#</p>
+<p><strong>Almost always.</strong> This should be your default choice for converting strings from any external source (user input, files, network data).</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
       <pre><code class="language-csharp">Console.Write(&quot;Please enter your age: &quot;);
 string userInput = Console.ReadLine();
+
 // We use the modern 'out variable' declaration here.
 if (int.TryParse(userInput, out int age))
 {
     // This block only executes if the conversion was successful.
-    Console.WriteLine($&quot;Success! You will be {age + 1} on your nextbirthday.&quot;);
+    Console.WriteLine($&quot;Success! You will be {age + 1} on your next birthday.&quot;);
 }
 else
 {
@@ -755,52 +657,58 @@ else
     Console.WriteLine(&quot;That is not a valid age. Please enter numbers only.&quot;);
 }</code></pre>
     </div>
-  
 
     <h2 id="sec-7-lec-6-conversion-methods-the-convert-class">Lecture 6: Conversion Methods (The Convert Class)</h2>
     <h3 id="sec-7-lec-6-conversion-methods-the-convert-class-introduction">Introduction</h3>
-<p>C# provides a dedicated static helper class, System.Convert, which contains a rich set of methods for converting between the base data types. It offers more flexibility and different behaviors compared to casting or parsing.</p>
+<p>C# provides a dedicated static helper class, <strong><code>System.Convert</code></strong>, containing methods for converting between base data types with more flexibility than casting or parsing.</p>
     <h3 id="sec-7-lec-6-conversion-methods-the-convert-class-how-it-works">How It Works</h3>
-<p>The Convert class provides a consistent set of methods, such as Convert.ToInt32(), Convert.ToDouble(), Convert.ToString(), and Convert.ToBoolean(). ToInt32 is the method for converting to a standard int. Key Differences and Behaviors</p>
+<p>The <code>Convert</code> class provides consistent methods like <code>Convert.ToInt32()</code>, <code>Convert.ToDouble()</code>, <code>Convert.ToString()</code>, and <code>Convert.ToBoolean()</code> (<code>ToInt32</code> converts to a standard <code>int</code>).</p>
+<p><strong>Key Differences and Behaviors:</strong></p>
     <ol>
-      <li>Rounding vs. Truncation (Critical Difference):</li>
-    </ol>
-    <ul>
-      <li>Explicit casting (int) truncates (chops off) the decimal. (int)9.7 is 9.</li>
-      <li>The Convert class performs rounding to the nearest even integer (also known as &quot;Banker's Rounding&quot;). Convert.ToInt32(9.7) is 10. Convert.ToInt32(8.5) is 8, while Convert.ToInt32(9.5) is 10.</li>
-    </ul>
-    <ol>
-      <li>C#</li>
-    </ol>
+      <li><strong>Rounding vs. Truncation (Critical Difference):</strong>
+        <ul>
+          <li>Explicit casting <code>(int)</code> <strong>truncates</strong> (chops off) the decimal: <code>(int)9.7</code> is <code>9</code>.</li>
+          <li>The <code>Convert</code> class performs <strong>rounding to the nearest even integer (&quot;Banker's Rounding&quot;)</strong>: <code>Convert.ToInt32(9.7)</code> is <code>10</code>; <code>Convert.ToInt32(8.5)</code> is <code>8</code>, while <code>Convert.ToInt32(9.5)</code> is <code>10</code>.</li>
+        </ul>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
-      <pre><code class="language-csharp">double d = 9.7;</code></pre>
+      <pre><code class="language-csharp">double d = 9.7;
+int castedInt = (int)d;               // Result: 9
+int convertedInt = Convert.ToInt32(d); // Result: 10</code></pre>
     </div>
-  
-<p>int castedInt = (int)d; // Result: 9 int convertedInt = Convert.ToInt32(d); // Result: 10</p>
-    <ol>
-      <li>Null Handling:</li>
+      </li>
+      <li><strong>Null Handling:</strong>
+        <ul>
+          <li><code>int.Parse(null)</code> will <strong>throw an exception</strong> (<code>ArgumentNullException</code>).</li>
+          <li><code>Convert.ToInt32(null)</code> will <strong>gracefully return <code>0</code></strong>.</li>
+        </ul>
+      </li>
     </ol>
-    <ul>
-      <li>int.Parse(null) will throw an exception.</li>
-      <li>Convert.ToInt32(null) will gracefully return 0.</li>
-    </ul>
     <h3 id="sec-7-lec-6-conversion-methods-the-convert-class-when-to-use-it">When to Use It</h3>
     <ul>
-      <li>When you are converting between different non-string types (like double to int) and you prefer rounding behavior over truncation.</li>
-      <li>When you are converting from an object type and need to handle null values gracefully without a try-catch block. Interview Perspective</li>
-      <li><strong>Question:</strong> &quot;What are the main differences between casting a double to an</li>
+      <li>When converting between non-string types (like <code>double</code> to <code>int</code>) and you prefer <strong>rounding over truncation</strong>.</li>
+      <li>When converting from an <code>object</code> type and you need to handle <strong><code>null</code> values gracefully</strong> without a <code>try-catch</code> block.</li>
     </ul>
-    <ul>
-      <li><strong>Ideal Answer:</strong> &quot;There are two key differences. First is the conversion behavior: (int) truncates the decimal portion, while Convert.ToInt32() performs rounding to the nearest even integer. Second is null handling: Convert.ToInt32(null) returns 0, whereas an explicit cast from a null object would throw an exception. Convert is generally more robust for handling varied data types.&quot;</li>
-    </ul>
+
+    <div class="callout callout-tip">
+      <div class="callout-header">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5"></path></svg>
+        <span>Best Practice &amp; Architecture Tip</span>
+      </div>
+      <div class="callout-content">
+        <ul>
+    <li><strong>Question:</strong> &quot;What are the main differences between casting a <code>double</code> to an <code>int</code> using <code>(int)</code> versus using <code>Convert.ToInt32()</code>?&quot;</li>
+    <li><strong>Ideal Answer:</strong> &quot;There are two key differences. First is conversion behavior: <code>(int)</code> <strong>truncates</strong> the decimal portion, while <code>Convert.ToInt32()</code> performs <strong>rounding to the nearest even integer</strong>. Second is null handling: <code>Convert.ToInt32(null)</code> <strong>returns 0</strong>, whereas an explicit cast from a null object throws an exception.&quot;</li>
+  </ul>
+      </div>
+    </div>
 
     <h2 id="sec-7-lec-7-imp-points-to-remember">Lecture 7: IMP Points to remember</h2>
 
@@ -808,26 +716,29 @@ else
       <div class="callout-header">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5"></path></svg>
         <span>Best Practice &amp; Architecture Tip</span>
-        
       </div>
       <div class="callout-content">
         <ul>
-      <li><strong>Safety First:</strong> Always Prefer TryParse: When converting strings, especially from external sources like user input, TryParse should be your default choice. It prevents your application from crashing due to FormatException and leads to cleaner code than using try-catch blocks for validation.</li>
-      <li>Data Loss is The Developer's Responsibility: When you use an explicit cast (type), you are telling the compiler you are aware of and accept the risk of data loss. You must understand how that data is lost (e.g., truncation vs. overflow).</li>
-      <li><strong>Know The Difference:</strong> Cast, Parse, Convert:</li>
-      <li><strong>Cast (int):</strong> Fastest. Truncates decimals. Throws InvalidCastException. Use for converting between compatible numeric types when performance is critical and you want truncation.</li>
-      <li><strong>Parse():</strong> Converts a valid string to a type. Throws FormatException on failure. Use only when the input string is guaranteed to be valid.</li>
-      <li><strong>Convert class:</strong> Most flexible. Rounds decimals. Handles null. Slightly slower. Use when you need rounding or need to handle a wider variety of source types gracefully.</li>
-      <li><strong>Know Your Exceptions:</strong> Understanding which action causes which exception is crucial for debugging and interviews.</li>
-      <li><strong>InvalidCastException:</strong> Trying to cast between incompatible reference types or a null object.</li>
-      <li><strong>FormatException:</strong> Using Parse() on a string with an invalid format.</li>
-      <li><strong>OverflowException:</strong> Casting a value that is too large to fit into the destination type's range.</li>
-      <li><strong>ArgumentNullException:</strong> Passing null to a method that doesn't accept it, like int.Parse(null).</li>
-    </ul>
-
+    <li><strong>Safety First: Always Prefer <code>TryParse</code>:</strong> When converting strings from external sources like user input, <code>TryParse</code> should be your default choice—it prevents crashes from <code>FormatException</code> and avoids verbose <code>try-catch</code> validation.</li>
+    <li><strong>Data Loss is the Developer's Responsibility:</strong> When you use an explicit cast <code>(type)</code>, you accept the risk of <strong>data loss</strong> (truncation or overflow).</li>
+    <li><strong>Know The Difference (Cast vs. Parse vs. Convert):</strong>
+      <ul>
+        <li><strong>Cast <code>(int)</code>:</strong> Fastest. <strong>Truncates</strong> decimals. Throws <code>InvalidCastException</code>.</li>
+        <li><strong><code>Parse()</code>:</strong> Converts a valid string. Throws <strong><code>FormatException</code></strong> on failure. Use only when input is guaranteed valid.</li>
+        <li><strong><code>Convert</code> class:</strong> Most flexible. <strong>Rounds</strong> decimals. Handles <code>null</code> gracefully.</li>
+      </ul>
+    </li>
+    <li><strong>Know Your Exceptions:</strong>
+      <ul>
+        <li><code>InvalidCastException</code>: Casting between incompatible reference types or a null object.</li>
+        <li><code>FormatException</code>: Using <code>Parse()</code> on an invalid string format.</li>
+        <li><code>OverflowException</code>: Casting/converting a value outside the destination type's range.</li>
+        <li><code>ArgumentNullException</code>: Passing <code>null</code> to a method like <code>int.Parse(null)</code>.</li>
+      </ul>
+    </li>
+  </ul>
       </div>
     </div>
-  
       </article>
 
       <!-- Section Completion Tracker -->
@@ -843,7 +754,7 @@ else
       </div>
 
       <!-- Bottom Navigation Prev / Next -->
-      <nav class="bottom-nav">
+      <nav class="bottom-nav" aria-label="Section navigation">
         
     <a href="section-06.html" class="nav-card prev">
       <span class="nav-direction">&larr; Previous Section</span>
@@ -866,98 +777,96 @@ else
     </main>
 
     <!-- Right Table of Contents (TOC) -->
-    <aside class="docs-toc">
+    <aside class="docs-toc" aria-label="On This Page">
       <div class="toc-title">On This Page</div>
       <ul class="toc-list">
-        
       <li class="toc-item ">
         <a href="#sec-7-lec-1-overview-of-type-conversion" class="toc-link">Lecture 1: Overview of Type Conversion</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-7-lec-1-overview-of-type-conversion-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-7-lec-2-implicit-casting" class="toc-link">Lecture 2: Implicit Casting</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-7-lec-2-implicit-casting-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-7-lec-2-implicit-casting-how-it-works" class="toc-link">How It Works</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-7-lec-2-implicit-casting-when-to-use-it" class="toc-link">When to Use It</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-7-lec-3-explicit-casting" class="toc-link">Lecture 3: Explicit Casting</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-7-lec-3-explicit-casting-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-7-lec-3-explicit-casting-how-it-works" class="toc-link">How It Works</a>
+        <a href="#sec-7-lec-3-explicit-casting-how-it-works" class="toc-link">How It Works: The Cast Operator (type)</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-7-lec-4-parse" class="toc-link">Lecture 4: Parse</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-7-lec-4-parse-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-7-lec-4-parse-how-it-works" class="toc-link">How It Works</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-7-lec-4-parse-when-to-use-it" class="toc-link">When to Use It</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-7-lec-5-tryparse" class="toc-link">Lecture 5: TryParse</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-7-lec-5-tryparse-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-7-lec-5-tryparse-how-it-works" class="toc-link">How It Works</a>
+        <a href="#sec-7-lec-5-tryparse-how-it-works" class="toc-link">How It Works: The out Parameter</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-7-lec-5-tryparse-when-to-use-it" class="toc-link">When to Use It</a>
       </li>
-    
+
       <li class="toc-item ">
-        <a href="#sec-7-lec-6-conversion-methods-the-convert-class" class="toc-link">Lecture 6: Conversion Methods (The Convert Class</a>
+        <a href="#sec-7-lec-6-conversion-methods-the-convert-class" class="toc-link">Lecture 6: Conversion Methods (The Convert Class)</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-7-lec-6-conversion-methods-the-convert-class-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-7-lec-6-conversion-methods-the-convert-class-how-it-works" class="toc-link">How It Works</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-7-lec-6-conversion-methods-the-convert-class-when-to-use-it" class="toc-link">When to Use It</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-7-lec-7-imp-points-to-remember" class="toc-link">Lecture 7: IMP Points to remember</a>
       </li>
-    
       </ul>
     </aside>
 

@@ -3787,22 +3787,6 @@ window.SEARCH_INDEX = [
   },
   {
     "sectionId": 26,
-    "title": "Math",
-    "sectionTitle": "Section 26: String Manipulation, DateTime & Math",
-    "url": "sections/section-26.html",
-    "anchor": "sec-26-lec-1-math",
-    "module": "Module 6: Base Class Library & Resilience",
-    "keywords": [
-      "StringBuilder",
-      "String Interpolation",
-      "DateTime",
-      "TimeSpan",
-      "System.Math"
-    ],
-    "snippet": "Section 26: Math"
-  },
-  {
-    "sectionId": 26,
     "title": "Lecture 1: Intro to Strings",
     "sectionTitle": "Section 26: String Manipulation, DateTime & Math",
     "url": "sections/section-26.html",
@@ -4187,23 +4171,6 @@ window.SEARCH_INDEX = [
   },
   {
     "sectionId": 27,
-    "title": "Encoding",
-    "sectionTitle": "Section 27: File I/O, Streams, Serialization & Encoding",
-    "url": "sections/section-27.html",
-    "anchor": "sec-27-lec-1-encoding",
-    "module": "Module 6: Base Class Library & Resilience",
-    "keywords": [
-      "File",
-      "Directory",
-      "FileStream",
-      "StreamReader/Writer",
-      "JSON Serialization",
-      "UTF8"
-    ],
-    "snippet": "Section 27: Encoding"
-  },
-  {
-    "sectionId": 27,
     "title": "Lecture 1: Intro to Number Systems",
     "sectionTitle": "Section 27: File I/O, Streams, Serialization & Encoding",
     "url": "sections/section-27.html",
@@ -4561,21 +4528,6 @@ window.SEARCH_INDEX = [
   },
   {
     "sectionId": 28,
-    "title": "Handling",
-    "sectionTitle": "Section 28: Exception Handling & Defensive Programming",
-    "url": "sections/section-28.html",
-    "anchor": "sec-28-lec-1-handling",
-    "module": "Module 6: Base Class Library & Resilience",
-    "keywords": [
-      "try-catch-finally",
-      "Custom Exceptions",
-      "Exception Filters",
-      "throw vs throw ex"
-    ],
-    "snippet": "Section 28: Handling"
-  },
-  {
-    "sectionId": 28,
     "title": "Lecture 1: Intro to Exception Handling",
     "sectionTitle": "Section 28: Exception Handling & Defensive Programming",
     "url": "sections/section-28.html",
@@ -4863,21 +4815,6 @@ window.SEARCH_INDEX = [
   },
   {
     "sectionId": 29,
-    "title": "Handling",
-    "sectionTitle": "Section 29: Advanced Exception Patterns & Diagnostics",
-    "url": "sections/section-29.html",
-    "anchor": "sec-29-lec-1-handling",
-    "module": "Module 6: Base Class Library & Resilience",
-    "keywords": [
-      "AggregateException",
-      "StackTrace",
-      "InnerException",
-      "AppDomain.UnhandledException"
-    ],
-    "snippet": "Section 29: Handling"
-  },
-  {
-    "sectionId": 29,
     "title": "Lecture 1: Intro to Exception Handling",
     "sectionTitle": "Section 29: Advanced Exception Patterns & Diagnostics",
     "url": "sections/section-29.html",
@@ -5162,22 +5099,6 @@ window.SEARCH_INDEX = [
       "AppDomain.UnhandledException"
     ],
     "snippet": "Summary of stack trace preservation vs stack truncation when propagating exceptions in C#:"
-  },
-  {
-    "sectionId": 30,
-    "title": "New Features",
-    "sectionTitle": "Section 30: C# 9 & C# 10 Features (.NET 5 & 6)",
-    "url": "sections/section-30.html",
-    "anchor": "sec-30-lec-1-new-features",
-    "module": "Module 8: Modern C# Evolution",
-    "keywords": [
-      "Records",
-      "init Accessors",
-      "Top-Level Statements",
-      "Target-Typed new",
-      "Global Usings"
-    ],
-    "snippet": "Section 30: New Features"
   },
   {
     "sectionId": 30,

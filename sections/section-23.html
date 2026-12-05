@@ -19,7 +19,7 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
       </button>
       <button class="sidebar-toggle-btn" id="sidebarToggleBtn" title="Toggle Sidebar (Collapse/Expand)" aria-label="Toggle Sidebar" aria-expanded="true">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
         <span class="sidebar-toggle-text">&laquo; Collapse</span>
       </button>
       <a href="../index.html" class="brand-link">
@@ -42,7 +42,7 @@
       </button>
 
       <button class="theme-toggle-btn" aria-label="Toggle dark/light theme">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg>
       </button>
     </div>
   </header>
@@ -57,7 +57,7 @@
       <div class="sidebar-top-bar">
         <span class="sidebar-top-title">Course Outline</span>
         <button class="sidebar-close-btn mobile-only-btn" id="sidebarCloseBtn" title="Close Sidebar" aria-label="Close navigation sidebar">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
           <span>Close</span>
         </button>
       </div>
@@ -417,7 +417,7 @@
 
       <!-- Floating Expand Button when Sidebar is Collapsed -->
       <button class="expand-sidebar-pill" id="expandSidebarPill" title="Expand Sidebar">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
         <span>&raquo; Expand Sidebar</span>
       </button>
 
@@ -453,15 +453,15 @@
         
     <h2 id="sec-23-lec-1-anonymous-types">Lecture 1: Anonymous Types</h2>
     <h3 id="sec-23-lec-1-anonymous-types-introduction">Introduction</h3>
-<p>An anonymous type is a feature in C# that allows you to create a simple object to hold a set of read-only properties without having to explicitly define a full class first. It's a convenient, on-the-fly way to create a temporary data structure. The compiler generates a class for you behind the scenes, but this class is &quot;anonymous&quot; because it has no name that you can use in your code.</p>
+<p>An <strong>anonymous type</strong> is a feature in C# that allows you to create a simple object to hold a set of <strong>read-only properties</strong> without having to explicitly define a full class first. It's a convenient, on-the-fly way to create a temporary data structure. The compiler generates a class for you behind the scenes, but this class is <strong>&quot;anonymous&quot;</strong> because it has no name that you can use in your code.</p>
     <h3 id="sec-23-lec-1-anonymous-types-how-it-works">How It Works: Compiler Generation</h3>
-<p>The var keyword is essential when working with anonymous types. Because you don't know the name of the class the compiler is about to create, you need var to hold a reference to the object. When you write this:</p>
+<p>The <strong><code>var</code> keyword</strong> is essential when working with anonymous types. Because you don't know the name of the class the compiler is about to create, you need <code>var</code> to hold a reference to the object. When you write this:</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -470,18 +470,16 @@
   
 <p>The C# compiler does this behind the scenes:</p>
     <ol>
-      <li>It invents a unique, &quot;unspeakable&quot; internal name for a new class, something like &lt;&gt;f__AnonymousType0. It generates the actual class definition with read-only properties matching what you provided:</li>
-    </ol>
-
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">internal class &lt;&gt;f__AnonymousType0
+      <li>It invents a unique, <strong>&quot;unspeakable&quot; internal name</strong> for a new class, something like <code>&lt;&gt;f__AnonymousType0</code>, and generates the actual class definition with <strong>read-only properties</strong> matching what you provided:
+        <div class="code-block-container">
+          <div class="code-header">
+            <span class="code-lang-label">C#</span>
+            <button class="copy-btn" aria-label="Copy code">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              Copy
+            </button>
+          </div>
+          <pre><code class="language-csharp">internal class &lt;&gt;f__AnonymousType0
 {
     public string Name { get; }
     public int Age { get; }
@@ -492,26 +490,38 @@
     }
     // It also auto-generates Equals, GetHashCode, and ToString!
 }</code></pre>
-    </div>
-  
-    <ol>
-      <li>It then replaces your original line with:</li>
+        </div>
+      </li>
+      <li>It then replaces your original line with:
+        <div class="code-block-container">
+          <div class="code-header">
+            <span class="code-lang-label">C#</span>
+            <button class="copy-btn" aria-label="Copy code">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              Copy
+            </button>
+          </div>
+          <pre><code class="language-csharp">&lt;&gt;f__AnonymousType0 user = new &lt;&gt;f__AnonymousType0(&quot;Alice&quot;, 30);</code></pre>
+        </div>
+      </li>
     </ol>
-<p>30); Because you can't type that mangled name, var is the only practical way to declare the variable.</p>
+<p>Because you can't type that mangled name, <strong><code>var</code> is the only practical way</strong> to declare the variable.</p>
     <h3 id="sec-23-lec-1-anonymous-types-key-characteristics">Key Characteristics</h3>
     <ul>
-      <li>Read-Only: All properties of an anonymous type are read-only. Once created, the object is immutable.</li>
+      <li><strong>Read-Only:</strong> All properties of an anonymous type are <strong>read-only</strong>. Once created, the object is <strong>immutable</strong>.</li>
       <li><strong>Type Inference:</strong> The compiler infers the property names and types from the initialization syntax.</li>
-      <li><strong>Reference Type:</strong> The generated type is a class (a reference type) that inherits directly from System.Object.</li>
-      <li><strong>Compiler Optimization:</strong> If you create two anonymous types in the same assembly that have the same properties with the same types in the same order, the compiler is smart enough to reuse the same generated class definition. Why and When to Use It The primary use case is for holding temporary, intermediate data, especially in LINQ queries. When you use a .Select() clause to project data from a larger object into a smaller, temporary shape, an anonymous type is perfect.</li>
+      <li><strong>Reference Type:</strong> The generated type is a <strong><code>class</code> (a reference type)</strong> that inherits directly from <code>System.Object</code>.</li>
+      <li><strong>Compiler Optimization:</strong> If you create two anonymous types in the same assembly that have the same properties with the same types in the same order, the compiler is smart enough to <strong>reuse the same generated class definition</strong>.</li>
     </ul>
+    <h4>Why and When to Use It</h4>
+<p>The primary use case is for holding <strong>temporary, intermediate data</strong>, especially in <strong>LINQ queries</strong>. When you use a <code>.Select()</code> clause to project data from a larger object into a smaller, temporary shape, an anonymous type is perfect.</p>
     <h3 id="sec-23-lec-1-anonymous-types-example">Example</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -521,26 +531,26 @@
     Price = 1200.50M,
     IsAvailable = true
 };
-Console.WriteLine($&quot;Product Name: {product.Name}&quot;);Console.WriteLine($&quot;Price: {product.Price:C}&quot;);
-// The following line would cause a compiler error because the properties
-are read-only.
+Console.WriteLine($&quot;Product Name: {product.Name}&quot;);
+Console.WriteLine($&quot;Price: {product.Price:C}&quot;);
+// The following line would cause a compiler error because the properties are read-only.
 // product.Name = &quot;Desktop&quot;; // ERROR!</code></pre>
     </div>
   
 
     <h2 id="sec-23-lec-2-nested-anonymous-types">Lecture 2: Nested Anonymous Types</h2>
     <h3 id="sec-23-lec-2-nested-anonymous-types-introduction">Introduction</h3>
-<p>An anonymous type is not limited to holding only primitive types. One of its properties can be another anonymous type, allowing you to create simple, nested, hierarchical data structures on the fly.</p>
+<p>An anonymous type is not limited to holding only primitive types. One of its properties can be <strong>another anonymous type</strong>, allowing you to create simple, <strong>nested, hierarchical data structures</strong> on the fly.</p>
     <h3 id="sec-23-lec-2-nested-anonymous-types-how-it-works">How It Works</h3>
-<p>This works naturally because the compiler infers a property's type from the value it is assigned. If you assign a new anonymous type object as a property value, the compiler will generate the necessary nested class structure for you.</p>
+<p>This works naturally because the compiler infers a property's type from the value it is assigned. If you assign a new anonymous type object as a property value, the compiler will generate the necessary <strong>nested class structure</strong> for you.</p>
     <h3 id="sec-23-lec-2-nested-anonymous-types-example">Example</h3>
-<p>Let's create an anonymous type for a user that includes a nested Address object.</p>
+<p>Let's create an anonymous type for a user that includes a <strong>nested object</strong> for contact details.</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -556,7 +566,8 @@ are read-only.
     IsActive = true
 };
 // You can access the nested properties using standard dot notation.
-Console.WriteLine($&quot;Username: {userProfile.Username}&quot;);Console.WriteLine($&quot;Email: {userProfile.ContactInfo.Email}&quot;);
+Console.WriteLine($&quot;Username: {userProfile.Username}&quot;);
+Console.WriteLine($&quot;Email: {userProfile.ContactInfo.Email}&quot;);
 // The nested object itself can be accessed.
 var contact = userProfile.ContactInfo;
 Console.WriteLine($&quot;Phone: {contact.PhoneNumber}&quot;);</code></pre>
@@ -565,20 +576,19 @@ Console.WriteLine($&quot;Phone: {contact.PhoneNumber}&quot;);</code></pre>
 
     <h2 id="sec-23-lec-3-anonymous-arrays">Lecture 3: Anonymous Arrays</h2>
     <h3 id="sec-23-lec-3-anonymous-arrays-introduction">Introduction</h3>
-<p>An anonymous array is an array whose element type is implicitly inferred by the compiler from the elements you place inside the array initializer. It's a convenient shorthand that saves you from having to specify the type explicitly.</p>
+<p>An <strong>anonymous array</strong> (implicitly typed array) is an array whose element type is <strong>implicitly inferred by the compiler</strong> from the elements you place inside the array initializer. It's a convenient shorthand that saves you from having to specify the type explicitly.</p>
     <h3 id="sec-23-lec-3-anonymous-arrays-how-it-works">How It Works</h3>
-<p>You create an anonymous array using the new[] { ... } syntax, without putting a type name before the square brackets. The compiler will look at all the elements in the initializer and determine the best common type for them.</p>
+<p>You create an anonymous array using the <strong><code>new[] { ... }</code> syntax</strong>, without putting a type name before the square brackets. The compiler will look at all the elements in the initializer and determine the <strong>best common type</strong> for them.</p>
     <h3 id="sec-23-lec-3-anonymous-arrays-rules">Rules</h3>
     <ol>
-      <li>All elements in an anonymous array initializer must be of the same type, or be implicitly convertible to a single common type.</li>
-    </ol>
-    <ul>
-      <li>new[] { 1, 5, 10 } creates an int[].</li>
-      <li>new[] { 1, 2.5, 3 } creates a double[] because int can be safely converted to double.</li>
-      <li>new[] { 1, &quot;hello&quot; } will cause a compiler error because there is no common type between int and string.</li>
-    </ul>
-    <ol>
-      <li>You can create an array of anonymous types. The compiler will check that all anonymous objects in the initializer have the same property names and types.</li>
+      <li>All elements in an anonymous array initializer must be of the same type, or be <strong>implicitly convertible to a single common type</strong>:
+        <ul>
+          <li><code>new[] { 1, 5, 10 }</code> creates an <code>int[]</code>.</li>
+          <li><code>new[] { 1, 2.5, 3 }</code> creates a <code>double[]</code> because <code>int</code> can be safely converted to <code>double</code>.</li>
+          <li><code>new[] { 1, &quot;hello&quot; }</code> will cause a <strong>compiler error</strong> because there is no common type between <code>int</code> and <code>string</code>.</li>
+        </ul>
+      </li>
+      <li>You can create an <strong>array of anonymous types</strong>. The compiler will check that all anonymous objects in the initializer have the <strong>same property names and types</strong>.</li>
     </ol>
     <h3 id="sec-23-lec-3-anonymous-arrays-example">Example</h3>
 
@@ -586,7 +596,7 @@ Console.WriteLine($&quot;Phone: {contact.PhoneNumber}&quot;);</code></pre>
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -602,7 +612,7 @@ var products = new[]
 // We can now iterate over this strongly-typed anonymous array.
 foreach (var product in products)
 {
-    Console.WriteLine($&quot;{product.Name} is in the {product.Category}category.&quot;);
+    Console.WriteLine($&quot;{product.Name} is in the {product.Category} category.&quot;);
 }</code></pre>
     </div>
   
@@ -617,36 +627,22 @@ foreach (var product in products)
       </div>
       <div class="callout-content">
         <ul>
-      <li>Temporary, Read-Only Data Containers: This is the core purpose of anonymous types. They are designed for creating simple, immutable data structures for immediate, local use. They are not a replacement for defining proper class or struct types for your application's business model.</li>
-      <li>LINQ's Best Friend: The most important real-world use case for anonymous types is in the Select clause of LINQ queries. They are perfect for projecting the results of a query into a new, flat shape without having to define a new class for every possible query result.</li>
-    </ul>
-
-      </div>
-    </div>
-  
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">// Example with LINQ
-var productNamesAndPrices = productList.Select(p =&gt; new { p.Name,p.Price });</code></pre>
-    </div>
-  
-
-    <div class="callout callout-tip">
-      <div class="callout-header">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5"></path></svg>
-        <span>Best Practice &amp; Architecture Tip</span>
-        
-      </div>
-      <div class="callout-content">
-        <ul>
-      <li><strong>Local Scope:</strong> Because you cannot write down the name of an anonymous type, their use is effectively limited to the local scope of the method where they are created. You cannot, for example, have a method that returns an anonymous type in a strongly-typed way (you would have to return object or dynamic, which loses the benefit of type safety and IntelliSense).</li>
-      <li><strong>var is Essential:</strong> Reinforce that the var keyword is almost always used to hold a reference to an anonymous type object because you don't know the compiler-generated class name to write it down yourself. It is the key that unlocks the feature.</li>
+      <li><strong>Temporary, Read-Only Data Containers:</strong> This is the core purpose of anonymous types. They are designed for creating simple, <strong>immutable data structures</strong> for immediate, local use. They are not a replacement for defining proper <code>class</code> or <code>struct</code> types for your application's business model.</li>
+      <li><strong>LINQ's Best Friend:</strong> The most important real-world use case for anonymous types is in the <strong><code>Select</code> clause of LINQ queries</strong>. They are perfect for projecting the results of a query into a new, flat shape without having to define a new class for every possible query result:
+        <div class="code-block-container">
+          <div class="code-header">
+            <span class="code-lang-label">C#</span>
+            <button class="copy-btn" aria-label="Copy code">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              Copy
+            </button>
+          </div>
+          <pre><code class="language-csharp">// Example with LINQ
+var productNamesAndPrices = productList.Select(p =&gt; new { p.Name, p.Price });</code></pre>
+        </div>
+      </li>
+      <li><strong>Local Scope:</strong> Because you cannot write down the name of an anonymous type, their use is effectively <strong>limited to the local scope</strong> of the method where they are created. You cannot, for example, have a method that returns an anonymous type in a strongly-typed way (you would have to return <code>object</code> or <code>dynamic</code>, which loses the benefit of type safety and IntelliSense).</li>
+      <li><strong><code>var</code> is Essential:</strong> Reinforce that the <strong><code>var</code> keyword</strong> is almost always used to hold a reference to an anonymous type object because you don't know the compiler-generated class name to write it down yourself. It is the key that unlocks the feature.</li>
     </ul>
 
       </div>
@@ -667,7 +663,7 @@ var productNamesAndPrices = productList.Select(p =&gt; new { p.Name,p.Price });<
       </div>
 
       <!-- Bottom Navigation Prev / Next -->
-      <nav class="bottom-nav">
+      <nav class="bottom-nav" aria-label="Section navigation">
         
     <a href="section-22.html" class="nav-card prev">
       <span class="nav-direction">&larr; Previous Section</span>
@@ -690,7 +686,7 @@ var productNamesAndPrices = productList.Select(p =&gt; new { p.Name,p.Price });<
     </main>
 
     <!-- Right Table of Contents (TOC) -->
-    <aside class="docs-toc">
+    <aside class="docs-toc" aria-label="On This Page">
       <div class="toc-title">On This Page</div>
       <ul class="toc-list">
         

@@ -19,7 +19,7 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
       </button>
       <button class="sidebar-toggle-btn" id="sidebarToggleBtn" title="Toggle Sidebar (Collapse/Expand)" aria-label="Toggle Sidebar" aria-expanded="true">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
         <span class="sidebar-toggle-text">&laquo; Collapse</span>
       </button>
       <a href="../index.html" class="brand-link">
@@ -42,7 +42,7 @@
       </button>
 
       <button class="theme-toggle-btn" aria-label="Toggle dark/light theme">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg>
       </button>
     </div>
   </header>
@@ -57,7 +57,7 @@
       <div class="sidebar-top-bar">
         <span class="sidebar-top-title">Course Outline</span>
         <button class="sidebar-close-btn mobile-only-btn" id="sidebarCloseBtn" title="Close Sidebar" aria-label="Close navigation sidebar">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
           <span>Close</span>
         </button>
       </div>
@@ -417,7 +417,7 @@
 
       <!-- Floating Expand Button when Sidebar is Collapsed -->
       <button class="expand-sidebar-pill" id="expandSidebarPill" title="Expand Sidebar">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
         <span>&raquo; Expand Sidebar</span>
       </button>
 
@@ -450,36 +450,33 @@
 
       <!-- Body Content -->
       <article class="docs-content">
-        
-    <h2 id="sec-11-lec-1-interfaces">Interfaces</h2>
+<h2 id="sec-11-lec-1-interfaces">Abstract Classes &amp; Interfaces Overview</h2>
 
     <h2 id="sec-11-lec-2-abstraction">Lecture 1: Abstraction</h2>
     <h3 id="sec-11-lec-2-abstraction-introduction">Introduction</h3>
-<p>Abstraction is one of the four fundamental pillars of Object-Oriented Programming. Its core principle is to hide complex implementation details while exposing only the essential, high-level functionalities. It allows us to manage complexity by creating a simplified model of a system.</p>
-<p>The goal is to separate what an object does from how it does it. A perfect real-world analogy is driving a car. To make the car go faster, you press the accelerator pedal.</p>
-<p>You interact with a simple, abstract interface (the pedal). You don't need to know the complex mechanics happening under the hood—the fuel injection, the spark plugs firing, the pistons moving, the transmission shifting gears. All of that complexity is abstracted away, allowing you to use the car effectively without being an expert mechanic.</p>
-<p>In C#, abstraction is not just a concept; it's a practical tool we use to design flexible and maintainable software. The two primary mechanisms for implementing abstraction are abstract classes and interfaces. They allow us to define &quot;contracts&quot; that other classes must follow, ensuring a level of consistency and predictability without dictating the specific implementation details.</p>
+<p><strong>Abstraction</strong> is one of the four fundamental pillars of Object-Oriented Programming. Its core principle is to <strong>hide complex implementation details</strong> while exposing only the essential, high-level functionalities—separating <strong>what</strong> an object does from <strong>how</strong> it does it.</p>
+<p>A perfect real-world analogy is driving a car: you press the accelerator pedal (a simple interface) without needing to understand fuel injection, spark plugs, pistons, or transmission gears under the hood.</p>
+<p>In C#, the two primary mechanisms for implementing abstraction are <strong>abstract classes</strong> and <strong>interfaces</strong>. They allow us to define <strong>&quot;contracts&quot;</strong> that classes must follow, ensuring consistency and predictability without dictating implementation details.</p>
 
     <h2 id="sec-11-lec-3-abstract-classes">Lecture 2: Abstract Classes</h2>
     <h3 id="sec-11-lec-3-abstract-classes-introduction">Introduction</h3>
-<p>An abstract class is a special type of base class that is incomplete and cannot be instantiated on its own. Its purpose is to serve as a common blueprint for a group of related derived classes. It acts as a hybrid, allowing you to provide some shared, concrete implementation (common methods and fields) while also defining a contract of abstract members that its derived classes are required to implement.</p>
-    <h3 id="sec-11-lec-3-abstract-classes-how-it-works">How It Works: &amp; Rules</h3>
+<p>An <strong>abstract class</strong> is a special type of base class that is <strong>incomplete and cannot be instantiated on its own</strong>. It acts as a hybrid blueprint for closely related derived classes—allowing you to share <strong>concrete implementation</strong> (common fields, constructors, and methods) while also defining <strong>abstract members</strong> that derived classes are required to implement.</p>
+    <h3 id="sec-11-lec-3-abstract-classes-how-it-works">How It Works &amp; Rules</h3>
     <ul>
-      <li><strong>Declaration:</strong> You declare a class as abstract using the abstract keyword:</li>
+      <li><strong>Declaration:</strong> Declared using the <code>abstract</code> keyword: <code>public abstract class Shape { ... }</code>.</li>
+      <li><strong>Instantiation:</strong> You <strong>cannot create an object</strong> of an abstract class—<code>new Shape();</code> causes a compile-time error. It exists strictly to be inherited from.</li>
+      <li><strong>Contents:</strong> Can contain everything a normal class can: fields, properties, constructors, and regular concrete methods.</li>
+      <li><strong>Abstract Members:</strong> Can also contain <code>abstract</code> methods and properties without bodies.</li>
+      <li><strong>Inheritance:</strong> Non-abstract child classes inheriting from an abstract class <strong>must implement all inherited abstract members</strong>.</li>
     </ul>
-    <ul>
-      <li><strong>Instantiation:</strong> You cannot create an object of an abstract class. The line new Shape(); will result in a compiler error. It only exists to be inherited from.</li>
-      <li><strong>Contents:</strong> An abstract class can contain everything a normal class can: fields, properties, constructors, and regular methods with full implementation.</li>
-      <li><strong>Abstract Members:</strong> Its unique feature is that it can also contain abstract methods and properties, which we will cover in the next lecture.</li>
-      <li><strong>Inheritance:</strong> Non-abstract child classes that inherit from an abstract class must provide an implementation for all of the inherited abstract members. Why and When to Use It Use an abstract class when you want to model an &quot;is-a&quot; relationship for a group of closely related classes that share common code. If you have several classes (Circle, Rectangle, Triangle) that are all types of Shape, and they all share a common property like Color or a common method like DisplayInfo(), an abstract class is the perfect choice. It allows you to write the common code once in the base class, avoiding duplication.</li>
-    </ul>
-    <h3 id="sec-11-lec-3-abstract-classes-example">Example</h3>
+<p><strong>Why and When to Use It:</strong> Use an abstract class when modeling an <strong>&quot;is-a&quot; relationship</strong> for closely related classes that share common code (e.g., <code>Circle</code>, <code>Rectangle</code>, and <code>Triangle</code> sharing <code>Color</code> and <code>DisplayColor()</code> from <code>Shape</code>).</p>
+    <h3 id="sec-11-lec-3-abstract-classes-example">Example: Abstract Shape Base Class</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -487,140 +484,114 @@
 public abstract class Shape
 {
     // 1. Can have fields and properties with implementation.
-    // This is common logic shared by all shapes.
     public string Color { get; set; }
+
     // 2. Can have a constructor, which is called by derived classes.
     public Shape(string color)
     {
         this.Color = color;
         Console.WriteLine(&quot;Shape constructor called.&quot;);
     }
+
     // 3. Can have regular, concrete methods.
     public void DisplayColor()
     {
         Console.WriteLine($&quot;The color of this shape is {Color}.&quot;);
     }
+
     // 4. Can have abstract members (the contract).
-    // This method has no body and must be implemented by derived
-    classes.
+    // This method has no body and must be implemented by derived classes.
     public abstract double CalculateArea();
 }</code></pre>
     </div>
-  
 
     <h2 id="sec-11-lec-4-abstract-methods">Lecture 3: Abstract Methods</h2>
     <h3 id="sec-11-lec-4-abstract-methods-introduction">Introduction</h3>
-<p>An abstract method is a method that is declared inside an abstract class but has no implementation body. It consists only of a signature (access modifier, return type, name, and parameters) followed by a semicolon.</p>
-    <h3 id="sec-11-lec-4-abstract-methods-how-it-works">How It Works</h3>
-<p>The Contract An abstract method establishes a mandatory contract. By declaring public abstract double CalculateArea();, the Shape abstract class is stating: &quot;Any concrete class that wants to be considered a Shape must provide its own specific implementation of how to calculate its area. I, the Shape class, cannot provide a generic implementation because the formula is different for every shape.&quot;</p>
+<p>An <strong>abstract method</strong> is declared inside an abstract class with <strong>no implementation body</strong>—consisting only of its signature followed by a semicolon.</p>
+    <h3 id="sec-11-lec-4-abstract-methods-how-it-works">How It Works: The Contract</h3>
+<p>An abstract method establishes a <strong>mandatory contract</strong>. By declaring <code>public abstract double CalculateArea();</code>, <code>Shape</code> states: &quot;Any concrete <code>Shape</code> must provide its own formula for calculating its area.&quot;</p>
     <h3 id="sec-11-lec-4-abstract-methods-rules">Rules</h3>
     <ul>
-      <li>An abstract method can only exist inside an abstract class.</li>
-      <li>It is declared with the abstract keyword and has no curly braces {} or method body.</li>
-      <li>Any non-abstract class that inherits from the abstract class must provide an implementation for all inherited abstract methods using the override keyword.</li>
+      <li>An abstract method can <strong>only exist inside an <code>abstract</code> class</strong>.</li>
+      <li>It is declared with the <code>abstract</code> keyword and has <strong>no curly braces <code>{}</code> or body</strong>.</li>
+      <li>Any non-abstract derived class <strong>must implement</strong> all inherited abstract methods using the <strong><code>override</code> keyword</strong>.</li>
     </ul>
-    <h3 id="sec-11-lec-4-abstract-methods-example">Example</h3>
-<p>Let's create concrete classes that inherit from Shape and fulfill its contract. C#</p>
+    <h3 id="sec-11-lec-4-abstract-methods-example">Example: Concrete Implementations of Shape</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
-      <pre><code class="language-csharp">{
+      <pre><code class="language-csharp">public class Circle : Shape
+{
     public double Radius { get; set; }
+
     // Call the base constructor to initialize the 'Color' property.
     public Circle(string color, double radius) : base(color)
     {
         this.Radius = radius;
     }
-    // We MUST provide an implementation for the abstract method.
-    // We use the 'override' keyword.
+
+    // We MUST provide an implementation for the abstract method using 'override'.
     public override double CalculateArea()
     {
         return Math.PI * Radius * Radius;
     }
-}</code></pre>
-    </div>
-  
+}
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
+public class Rectangle : Shape
+{
     public double Width { get; set; }
     public double Height { get; set; }
+
     public Rectangle(string color, double width, double height) : base(color)
     {
         this.Width = width;
         this.Height = height;
     }
+
     // Provide the specific implementation for a rectangle's area.
     public override double CalculateArea()
     {
         return Width * Height;
     }
 }
+
 // --- In your Main method ---
 Circle myCircle = new Circle(&quot;Red&quot;, 10);
-Rectangle myRectangle = new Rectangle(&quot;Blue&quot;, 5, 10);</code></pre>
-    </div>
-  
-<p>myCircle.DisplayColor(); // Calls the concrete method from the base Shape class.</p>
+Rectangle myRectangle = new Rectangle(&quot;Blue&quot;, 5, 10);
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">Console.WriteLine($&quot;Circle Area: {myCircle.CalculateArea()}&quot;); // Calls the</code></pre>
-    </div>
-  
-<p>overridden method in the Circle class. myRectangle.DisplayColor();</p>
+myCircle.DisplayColor(); // Calls concrete method from base Shape class.
+// Calls overridden Circle method:
+Console.WriteLine($&quot;Circle Area: {myCircle.CalculateArea()}&quot;);
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">Console.WriteLine($&quot;Rectangle Area: {myRectangle.CalculateArea()}&quot;);</code></pre>
+myRectangle.DisplayColor();
+Console.WriteLine($&quot;Rectangle Area: {myRectangle.CalculateArea()}&quot;);</code></pre>
     </div>
-  
 
     <h2 id="sec-11-lec-5-interfaces">Lecture 4: Interfaces</h2>
     <h3 id="sec-11-lec-5-interfaces-introduction">Introduction</h3>
-<p>An interface is a pure contract. It defines a set of related public members (methods, properties, events, or indexers) but provides no implementation for any of them. A class or struct that implements an interface makes a guarantee to the compiler that it will provide a public implementation for all members defined in that interface.</p>
-<p>If an abstract class models an &quot;is-a&quot; relationship (a Circle is a Shape), an interface models a &quot;can-do&quot; capability (a Car, a Person, and a Document can all be ISerializable—they all have the capability of being saved).</p>
-    <h3 id="sec-11-lec-5-interfaces-how-it-works">How It Works: &amp; Rules</h3>
+<p>An <strong>interface</strong> is a <strong>pure contract</strong>. It defines a set of related public members (methods, properties, events, or indexers) without providing traditional implementation. Any class or struct implementing an interface guarantees to the compiler that it provides a public implementation for all members of that interface.</p>
+<p>If an abstract class models an <strong>&quot;is-a&quot;</strong> relationship (<code>Circle</code> is a <code>Shape</code>), an interface models a <strong>&quot;can-do&quot; capability</strong> (<code>Car</code>, <code>Person</code>, and <code>Document</code> can all implement <code>ISaveable</code>).</p>
+    <h3 id="sec-11-lec-5-interfaces-how-it-works">How It Works &amp; Rules</h3>
     <ul>
-      <li><strong>Declaration:</strong> You use the interface keyword. By convention, interface names start with a capital I, for example, ILogger or IDisposable.</li>
-      <li><strong>Contents:</strong> Members inside an interface definition have no body and no access modifiers. They are all implicitly public.</li>
-      <li><strong>Implementation:</strong> A class implements an interface using the colon (:) syntax, just like inheritance. The class must then provide a public implementation for every member defined in the interface.</li>
+      <li><strong>Declaration:</strong> Declared with the <code>interface</code> keyword. By convention, interface names begin with a capital <strong><code>I</code></strong> (e.g., <code>ILogger</code>, <code>IDisposable</code>).</li>
+      <li><strong>Contents:</strong> Interface members have no body (traditionally) and no access modifiers—they are <strong>implicitly <code>public</code></strong>.</li>
+      <li><strong>Implementation:</strong> A class implements an interface using the colon (<code>:</code>) syntax and must provide a <code>public</code> implementation for every member.</li>
     </ul>
     <h3 id="sec-11-lec-5-interfaces-when-to-use-it">When to Use It</h3>
-<p>Use an interface when you want to define a common capability that can be shared across unrelated classes. For example, you might have Car, Bird, and Drone classes. They have no logical &quot;is-a&quot; relationship, so they shouldn't share a common base class. However, they all have the ability to move, so they could all implement an IMovable interface.</p>
-    <h3 id="sec-11-lec-5-interfaces-example">Example</h3>
-<p>Let's define a contract for anything that can be saved. C#</p>
+<p>Use an interface to define a <strong>common capability across unrelated classes</strong> (e.g., <code>Car</code>, <code>Bird</code>, and <code>Drone</code> all implementing <code>IMovable</code> despite sharing no common base class).</p>
+    <h3 id="sec-11-lec-5-interfaces-example">Example: Defining and Implementing ISaveable</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -629,40 +600,24 @@ public interface ISaveable
 {
     void Save(); // No body, no access modifier.
 }
-// First class that implements the contract.</code></pre>
-    </div>
-  
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
+// First class that implements the contract.
+public class Document : ISaveable
+{
     public string Text { get; set; }
+
     // It MUST provide a public implementation of the Save method.
     public void Save()
     {
         Console.WriteLine(&quot;Saving document to a .txt file...&quot;);
     }
 }
-// A completely unrelated class that also implements the contract.</code></pre>
-    </div>
-  
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
+// A completely unrelated class that also implements the contract.
+public class PlayerProgress : ISaveable
+{
     public int Level { get; set; }
+
     // It provides its own specific implementation of Save.
     public void Save()
     {
@@ -670,113 +625,91 @@ public interface ISaveable
     }
 }</code></pre>
     </div>
-  
 
     <h2 id="sec-11-lec-6-dynamic-polymorphism-using-interfaces">Lecture 5: Dynamic Polymorphism using Interfaces</h2>
     <h3 id="sec-11-lec-6-dynamic-polymorphism-using-interfaces-introduction">Introduction</h3>
-<p>One of the most powerful features of interfaces is their ability to enable polymorphism among completely unrelated classes. Polymorphism allows us to write code that can work with objects of different classes in a uniform way, as long as they all share a common interface. This means you can create more flexible, decoupled, and maintainable systems.</p>
+<p>One of the most powerful features of interfaces is enabling <strong>polymorphism among completely unrelated classes</strong>—allowing your code to operate uniformly on different object types as long as they share a common interface, resulting in <strong>flexible, decoupled, and maintainable systems</strong>.</p>
     <h3 id="sec-11-lec-6-dynamic-polymorphism-using-interfaces-how-it-works">How It Works</h3>
-<p>, List&lt;ISaveable&gt;). These can hold a reference to an object of any class that implements that interface. NET runtime performs a dynamic lookup.</p>
-<p>It checks the actual type of the object at that moment and executes the specific implementation of the method provided by that object's class.</p>
+<p>You can create variables, method parameters, or collections of an interface type (e.g., <code>List&lt;ISaveable&gt;</code>). These can hold a reference to an object of <strong>any class that implements that interface</strong>.</p>
+<p>When you call a method through the interface reference (e.g., <code>item.Save()</code>), the <strong>.NET runtime performs a dynamic lookup</strong>—checking the actual type of the object at run-time and executing that class's specific implementation.</p>
     <h3 id="sec-11-lec-6-dynamic-polymorphism-using-interfaces-when-to-use-it">When to Use It</h3>
-<p>Use this pattern whenever you need to perform a common action on a group of different objects. For example, you might want to save the state of various parts of your application (the user's progress, the document they are editing, the application settings) in one go. As long as each of these classes implements ISaveable, you can handle them all with the same code.</p>
-    <h3 id="sec-11-lec-6-dynamic-polymorphism-using-interfaces-example">Example</h3>
-<p>Let's use the ISaveable interface and the Document and PlayerProgress classes from the previous lecture. We'll create a single method that can save any object that implements the contract. C#</p>
+<p>Use this pattern whenever you need to perform a common action across a group of heterogeneous objects (for example, saving user progress, open documents, and application settings in one loop via <code>ISaveable</code>).</p>
+    <h3 id="sec-11-lec-6-dynamic-polymorphism-using-interfaces-example">Example: Polymorphic SaveAll Manager</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
       <pre><code class="language-csharp">public interface ISaveable
 {
     void Save();
-}</code></pre>
-    </div>
-  
+}
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
+public class Document : ISaveable
+{
     public void Save()
     {
         Console.WriteLine(&quot;Saving document to a .txt file...&quot;);
     }
-}</code></pre>
-    </div>
-  
+}
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
+public class PlayerProgress : ISaveable
+{
     public void Save()
     {
         Console.WriteLine(&quot;Saving player progress to the cloud...&quot;);
     }
 }
+
 public class ProgressManager
 {
-    // This method works with ANY object that implements ISaveable.
-    // It is decoupled from the concrete Document and PlayerProgress
-    classes.
+    // Works with ANY object that implements ISaveable.
+    // Decoupled from the concrete Document and PlayerProgress classes.
     public void SaveAll(List&lt;ISaveable&gt; itemsToSave)
     {
         Console.WriteLine(&quot;\n--- Starting Save All Operation ---&quot;);
         foreach (ISaveable item in itemsToSave)
         {
-            // At runtime, C# will call the correct Save() method
-            // based on the actual object type of 'item'.
+            // At runtime, C# calls the correct Save() based on the actual object type.
             item.Save();
         }
         Console.WriteLine(&quot;--- Save All Operation Complete ---&quot;);
     }
 }
+
 // --- In your Main method ---
 Document myDoc = new Document();
 PlayerProgress myProgress = new PlayerProgress();
-// Create a list of the interface type.
+
+// Create a list of the interface type and add different object types.
 List&lt;ISaveable&gt; saveableItems = new List&lt;ISaveable&gt;();
-// We can add different types of objects to the same list.
 saveableItems.Add(myDoc);
 saveableItems.Add(myProgress);
+
 ProgressManager manager = new ProgressManager();
 manager.SaveAll(saveableItems);</code></pre>
     </div>
-  
     <h3 id="sec-11-lec-6-dynamic-polymorphism-using-interfaces-output">Output</h3>
-<p>--- Starting Save All Operation --- Saving document to a .txt file... Saving player progress to the cloud... --- Save All Operation Complete ---</p>
+<p><code>--- Starting Save All Operation ---</code><br><code>Saving document to a .txt file...</code><br><code>Saving player progress to the cloud...</code><br><code>--- Save All Operation Complete ---</code></p>
 
     <h2 id="sec-11-lec-7-multiple-inheritance-using-interfaces">Lecture 6: Multiple Inheritance using Interfaces</h2>
     <h3 id="sec-11-lec-7-multiple-inheritance-using-interfaces-introduction">Introduction</h3>
-<p>As we learned in the Inheritance section, C# enforces single inheritance for classes—a class can only inherit from one other base class. This rule prevents many complex problems. However, there are many situations where an object logically has multiple distinct roles or capabilities. Interfaces are the C# solution for achieving this form of multiple inheritance.</p>
+<p>C# enforces <strong>single inheritance for classes</strong>, preventing the ambiguity of multiple base classes. However, an object often needs multiple distinct roles or capabilities—and <strong>interfaces</strong> are C#'s solution for achieving this form of <strong>multiple inheritance</strong>.</p>
     <h3 id="sec-11-lec-7-multiple-inheritance-using-interfaces-how-it-works">How It Works</h3>
-<p>A class can implement multiple interfaces. You simply list the interfaces after the colon, separated by commas. By doing so, the class promises to provide a public implementation for all members from all the interfaces it implements.</p>
-<p>This allows a class to inherit a primary identity from its single base class (the &quot;is- a&quot; relationship) while also inheriting multiple sets of capabilities from various interfaces (the &quot;can-do&quot; relationships).</p>
+<p>A class can implement <strong>multiple interfaces</strong> by listing them after the colon, separated by commas. This lets a class inherit a primary identity from its single base class (<strong>&quot;is-a&quot;</strong>) while acquiring multiple sets of capabilities from interfaces (<strong>&quot;can-do&quot;</strong>).</p>
     <h3 id="sec-11-lec-7-multiple-inheritance-using-interfaces-when-to-use-it">When to Use It</h3>
-<p>Use this pattern when you have a class that needs to conform to several different, unrelated contracts. A real-world example is an all-in-one printer/scanner/fax machine. It's one device, but it has multiple, distinct functionalities.</p>
-    <h3 id="sec-11-lec-7-multiple-inheritance-using-interfaces-example">Example</h3>
-<p>Let's model a modern smartphone. It &quot;is an&quot; ElectronicDevice (its base identity), but it &quot;can do&quot; the job of a phone, a camera, and a GPS navigator. C#</p>
+<p>Use this pattern when a class must conform to several distinct contracts (like an all-in-one printer/scanner/fax device).</p>
+    <h3 id="sec-11-lec-7-multiple-inheritance-using-interfaces-example">Example: SmartPhone Implementing Multiple Interfaces</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -785,46 +718,39 @@ public interface IPhone
 {
     void MakeCall(string number);
 }
+
 public interface ICamera
 {
     void TakePhoto();
 }
+
 public interface IGps
 {
     string GetCurrentLocation();
 }
+
 // --- The Base Class ---
 public class ElectronicDevice
 {
     public int BatteryLevel { get; protected set; } = 100;
 }
-// --- The Concrete Class Implementing Multiple Interfaces ---
-// It inherits from ONE base class, but implements THREE interfaces.</code></pre>
-    </div>
-  
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
-    // Implementation for IPhone contract
+// --- Concrete Class Implementing Multiple Interfaces ---
+// Inherits from ONE base class, implements THREE interfaces.
+public class SmartPhone : ElectronicDevice, IPhone, ICamera, IGps
+{
     public void MakeCall(string number)
     {
         Console.WriteLine($&quot;Calling {number}...&quot;);
         BatteryLevel -= 5;
     }
-    // Implementation for ICamera contract
+
     public void TakePhoto()
     {
         Console.WriteLine(&quot;Taking a photo...&quot;);
         BatteryLevel -= 2;
     }
-    // Implementation for IGps contract
+
     public string GetCurrentLocation()
     {
         Console.WriteLine(&quot;Finding current location...&quot;);
@@ -833,23 +759,21 @@ public class ElectronicDevice
     }
 }</code></pre>
     </div>
-  
 
     <h2 id="sec-11-lec-8-interface-inheritance">Lecture 7: Interface Inheritance</h2>
     <h3 id="sec-11-lec-8-interface-inheritance-introduction">Introduction</h3>
-<p>Just as classes can inherit from other classes, interfaces can also inherit from other interfaces. This allows you to build more complex contracts from smaller, more reusable ones, creating a logical hierarchy of capabilities.</p>
+<p>Just like classes, <strong>interfaces can inherit from other interfaces</strong>, allowing you to compose larger, specialized contracts out of smaller, reusable ones.</p>
     <h3 id="sec-11-lec-8-interface-inheritance-how-it-works">How It Works</h3>
-<p>When a derived interface inherits from a base interface, it incorporates all the members of that base interface into its own contract. Consequently, any class that implements the derived interface must provide an implementation for all members from both the derived interface and all of its base interfaces.</p>
+<p>When a derived interface inherits from one or more base interfaces, it incorporates all of their members into its own contract. Any concrete class implementing the derived interface must implement <strong>all members from both the derived interface and all its base interfaces</strong>.</p>
     <h3 id="sec-11-lec-8-interface-inheritance-when-to-use-it">When to Use It</h3>
-<p>Use interface inheritance to create layered or tiered API contracts. You can have a very basic interface and then create more specialized interfaces that add more functionality, allowing classes to choose the level of complexity they want to implement.</p>
-    <h3 id="sec-11-lec-8-interface-inheritance-example">Example</h3>
-<p>Let's model a data access contract. Some data sources might be read-only, while others are read-write. C#</p>
+<p>Use interface inheritance to create <strong>layered or tiered API contracts</strong>, letting classes opt into basic or full capabilities as needed.</p>
+    <h3 id="sec-11-lec-8-interface-inheritance-example">Example: Tiered Read/Write Contracts</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -858,81 +782,51 @@ public interface IReadable
 {
     string Read(int id);
 }
+
 // 2. A contract for anything writeable.
 public interface IWriteable
 {
     void Write(string data);
 }
-// 3. A derived interface that inherits from BOTH base interfaces.
-// This creates a more complex contract for full read/write access.</code></pre>
-    </div>
-  
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
-    // It can also add its own new members if needed.
+// 3. Derived interface inheriting from BOTH base interfaces.
+public interface IReadWrite : IReadable, IWriteable
+{
     void Delete(int id);
 }
-// This class only needs to be readable.</code></pre>
-    </div>
-  
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
+// Only needs to be readable.
+public class ConfigurationReader : IReadable
+{
     public string Read(int id) { /* ... logic ... */ return &quot;config_value&quot;; }
 }
-// This class needs the full read/write/delete functionality.
-// By implementing IReadWrite, it MUST implement all three methods.</code></pre>
-    </div>
-  
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
+// Needs full read/write/delete functionality (must implement all 3 methods).
+public class DatabaseConnection : IReadWrite
+{
     public string Read(int id) { /* ... logic ... */ return &quot;db_record&quot;; }
     public void Write(string data) { /* ... logic ... */ }
     public void Delete(int id) { /* ... logic ... */ }
 }</code></pre>
     </div>
-  
 
     <h2 id="sec-11-lec-9-explicit-interface-implementation">Lecture 8: Explicit Interface Implementation</h2>
     <h3 id="sec-11-lec-9-explicit-interface-implementation-introduction">Introduction</h3>
-<p>Explicit interface implementation is a technique where a class member that implements an interface member is not made public on the class itself. The member can only be accessed by first casting the object to the specific interface type.</p>
+<p><strong>Explicit interface implementation</strong> is a technique where an interface member implemented by a class is <strong>not exposed as a public member on the class itself</strong>—it can only be accessed by casting or referencing the object through that specific interface type.</p>
     <h3 id="sec-11-lec-9-explicit-interface-implementation-how-it-works">How It Works: Syntax</h3>
-<p>To explicitly implement an interface member, you prefix the member name with the InterfaceName. and you do not use an access modifier (like public). void IMyInterface.MyMethod() { ... } Why and When to Use It There are two primary reasons to use this technique:</p>
+<p>Prefix the member name with <code>InterfaceName.</code> and <strong>omit any access modifier</strong> (like <code>public</code>): <code>void IMyInterface.MyMethod() { ... }</code>.</p>
+<p><strong>Why and When to Use It:</strong></p>
     <ol>
-      <li><strong>To Resolve Naming Collisions:</strong> This is the most common reason. It's used when a class implements two or more interfaces that happen to declare a member with the exact same name and signature. Explicit implementation allows the class to provide a separate implementation for each interface's member without conflict.</li>
-      <li><strong>To Hide Interface Members:</strong> Sometimes, an interface member is highly specialized or not part of the class's core public API. You can explicitly implement it to hide it from the class's main public surface, keeping the class's own API clean. The member is still accessible, but only to consumers who are specifically working with the interface.</li>
+      <li><strong>To Resolve Naming Collisions (Primary Use):</strong> When a class implements two interfaces that declare a member with the <strong>exact same name and signature</strong>, explicit implementation allows a separate implementation for each.</li>
+      <li><strong>To Hide Specialized Interface Members:</strong> Keeps the class's primary public API clean while still fulfilling specialized contracts.</li>
     </ol>
-    <h3 id="sec-11-lec-9-explicit-interface-implementation-example">Example</h3>
-<p>Resolving a Naming Collision Imagine you have two interfaces for logging, both with a Log method, but they are expected to behave differently. C#</p>
+    <h3 id="sec-11-lec-9-explicit-interface-implementation-example">Example: Resolving a Naming Collision</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -940,91 +834,82 @@ public interface IWriteable
 {
     void Log(string message);
 }
+
 public interface IDatabaseLogger
 {
     void Log(string message);
-}</code></pre>
-    </div>
-  
+}
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
-    // Explicit implementation for IFileLogger.
-    // Note: No 'public' access modifier.
+public class ReportGenerator : IFileLogger, IDatabaseLogger
+{
+    // Explicit implementation for IFileLogger (no 'public' modifier).
     void IFileLogger.Log(string message)
     {
         Console.WriteLine($&quot;Writing to file: {message}&quot;);
     }
+
     // Explicit implementation for IDatabaseLogger.
     void IDatabaseLogger.Log(string message)
     {
         Console.WriteLine($&quot;Writing to database: {message}&quot;);
     }
 }
+
 // --- In your Main method ---
 ReportGenerator report = new ReportGenerator();
-// This would cause a compiler error because Log is not a public member of
-the class.
-// report.Log(&quot;My message&quot;); // ERROR!
-// To call the methods, you must first cast the object to the specific
-interface.
-IFileLogger fileLogger = report;</code></pre>
-    </div>
-  
-<p>fileLogger.Log(&quot;File log entry.&quot;); // Output: Writing to file: File log entry.</p>
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">IDatabaseLogger dbLogger = report;</code></pre>
+// This would cause a compiler error because Log is not a public member of the class:
+// report.Log(&quot;My message&quot;); // ERROR!
+
+// Cast or assign to the specific interface to invoke each implementation:
+IFileLogger fileLogger = report;
+fileLogger.Log(&quot;File log entry.&quot;);         // Output: Writing to file: File log entry.
+
+IDatabaseLogger dbLogger = report;
+dbLogger.Log(&quot;Database log entry.&quot;);       // Output: Writing to database: Database log entry.</code></pre>
     </div>
-  
-<p>dbLogger.Log(&quot;Database log entry.&quot;); // Output: Writing to database: Database log entry.</p>
 
     <h2 id="sec-11-lec-10-imp-points-to-remember">Lecture 9: IMP Points to Remember</h2>
     <h3 id="sec-11-lec-10-imp-points-to-remember-introduction">Introduction</h3>
-<p>This lecture summarizes the most critical, practical, and interview-worthy points about abstract classes and interfaces. The ability to articulate their differences is a hallmark of a proficient C# developer. Abstract Class vs.</p>
-<p>Interface: The Core Interview Question This is one of the most common C# OOP interview questions. You must be able to compare them clearly.</p>
+<p>This lecture summarizes the most critical, practical, and interview-worthy points about <strong>abstract classes and interfaces</strong>. Articulating their differences clearly is a hallmark of a proficient C# developer.</p>
+<p><strong>Abstract Class vs. Interface: The Core Interview Question</strong></p>
 
     <div class="callout callout-tip">
       <div class="callout-header">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5"></path></svg>
         <span>Best Practice &amp; Architecture Tip</span>
-        
       </div>
       <div class="callout-content">
         <ul>
-      <li>Core Purpose:</li>
-      <li><strong>Abstract Class:</strong> To provide a common base for a group of closely related classes. It models an &quot;is-a&quot; relationship (a Dog is an Animal).</li>
-      <li><strong>Interface:</strong> To define a common capability or contract that can be implemented by unrelated classes. It models a &quot;can-do&quot; relationship (a Car and a Document can both be ISaveable).</li>
-      <li>Implementation:</li>
-      <li><strong>Abstract Class:</strong> Can contain implementation details: fields, constructors, and methods with full bodies.</li>
-      <li><strong>Interface:</strong> Is a pure contract and traditionally cannot contain implementation. (Note: Modern C# allows default interface methods, but for interview purposes, stick to the classic definition unless asked about new features).</li>
-      <li>Inheritance:</li>
-      <li><strong>Abstract Class:</strong> A class can inherit from only one abstract class (single inheritance).</li>
-      <li><strong>Interface:</strong> A class can implement multiple interfaces.</li>
-      <li>Members:</li>
-      <li><strong>Abstract Class:</strong> Can have public, protected, private, etc. members. Can have static members and const fields.</li>
-      <li><strong>Interface:</strong> All members are implicitly public. Cannot have instance fields or instance constructors. abstract vs. virtual Methods This is another common point of confusion.</li>
-      <li>An abstract method has no implementation and must be overridden by the first non-abstract derived class.</li>
-      <li>A virtual method has an implementation in the base class, and derived classes can optionally override it if they need to provide a more specific behavior. Interfaces are Contracts for Decoupling The primary power of interfaces is decoupling. When your code depends on an interface (ILogger) instead of a concrete class (FileLogger), you can easily swap out the implementation (e.g., change to a DatabaseLogger) without changing the code that uses it. This makes your applications more flexible, modular, and easier to test.</li>
-    </ul>
-
+    <li><strong>Core Purpose:</strong>
+      <ul>
+        <li><strong>Abstract Class:</strong> Provides a common base for closely related classes; models an <strong>&quot;is-a&quot;</strong> relationship (<code>Dog</code> is an <code>Animal</code>).</li>
+        <li><strong>Interface:</strong> Defines a common capability or contract for unrelated classes; models a <strong>&quot;can-do&quot;</strong> relationship (<code>Car</code> and <code>Document</code> can both be <code>ISaveable</code>).</li>
+      </ul>
+    </li>
+    <li><strong>Implementation:</strong>
+      <ul>
+        <li><strong>Abstract Class:</strong> Can contain fields, constructors, and concrete methods with full bodies.</li>
+        <li><strong>Interface:</strong> Pure contract (traditionally no implementation, though modern C# supports default interface methods).</li>
+      </ul>
+    </li>
+    <li><strong>Inheritance:</strong>
+      <ul>
+        <li><strong>Abstract Class:</strong> A class can inherit from <strong>only one</strong> abstract class (single inheritance).</li>
+        <li><strong>Interface:</strong> A class can implement <strong>multiple</strong> interfaces.</li>
+      </ul>
+    </li>
+    <li><strong>Members:</strong>
+      <ul>
+        <li><strong>Abstract Class:</strong> Supports <code>public</code>, <code>protected</code>, <code>private</code>, static members, and <code>const</code> fields.</li>
+        <li><strong>Interface:</strong> Members are implicitly <code>public</code>; cannot have instance fields or instance constructors.</li>
+      </ul>
+    </li>
+    <li><strong><code>abstract</code> vs. <code>virtual</code> Methods:</strong> An <strong><code>abstract</code> method</strong> has no implementation and <strong>must be overridden</strong> by the first non-abstract derived class; a <strong><code>virtual</code> method</strong> has a base implementation and <strong>may optionally be overridden</strong>.</li>
+    <li><strong>Interfaces Enable Decoupling:</strong> Depending on an interface (<code>ILogger</code>) rather than a concrete class (<code>FileLogger</code>) lets you swap implementations (e.g., to <code>DatabaseLogger</code>) without changing consuming code—making applications <strong>modular and testable</strong>.</li>
+  </ul>
       </div>
     </div>
-  
       </article>
 
       <!-- Section Completion Tracker -->
@@ -1040,7 +925,7 @@ IFileLogger fileLogger = report;</code></pre>
       </div>
 
       <!-- Bottom Navigation Prev / Next -->
-      <nav class="bottom-nav">
+      <nav class="bottom-nav" aria-label="Section navigation">
         
     <a href="section-10.html" class="nav-card prev">
       <span class="nav-direction">&larr; Previous Section</span>
@@ -1063,166 +948,164 @@ IFileLogger fileLogger = report;</code></pre>
     </main>
 
     <!-- Right Table of Contents (TOC) -->
-    <aside class="docs-toc">
+    <aside class="docs-toc" aria-label="On This Page">
       <div class="toc-title">On This Page</div>
       <ul class="toc-list">
-        
       <li class="toc-item ">
-        <a href="#sec-11-lec-1-interfaces" class="toc-link">Interfaces</a>
+        <a href="#sec-11-lec-1-interfaces" class="toc-link">Abstract Classes &amp; Interfaces Overview</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-11-lec-2-abstraction" class="toc-link">Lecture 1: Abstraction</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-11-lec-2-abstraction-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-11-lec-3-abstract-classes" class="toc-link">Lecture 2: Abstract Classes</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-11-lec-3-abstract-classes-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-11-lec-3-abstract-classes-how-it-works" class="toc-link">How It Works: &amp; Rules</a>
+        <a href="#sec-11-lec-3-abstract-classes-how-it-works" class="toc-link">How It Works &amp; Rules</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-11-lec-3-abstract-classes-example" class="toc-link">Example</a>
+        <a href="#sec-11-lec-3-abstract-classes-example" class="toc-link">Example: Abstract Shape Base Class</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-11-lec-4-abstract-methods" class="toc-link">Lecture 3: Abstract Methods</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-11-lec-4-abstract-methods-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-11-lec-4-abstract-methods-how-it-works" class="toc-link">How It Works</a>
+        <a href="#sec-11-lec-4-abstract-methods-how-it-works" class="toc-link">How It Works: The Contract</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-11-lec-4-abstract-methods-rules" class="toc-link">Rules</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-11-lec-4-abstract-methods-example" class="toc-link">Example</a>
+        <a href="#sec-11-lec-4-abstract-methods-example" class="toc-link">Example: Concrete Implementations of Shape</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-11-lec-5-interfaces" class="toc-link">Lecture 4: Interfaces</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-11-lec-5-interfaces-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-11-lec-5-interfaces-how-it-works" class="toc-link">How It Works: &amp; Rules</a>
+        <a href="#sec-11-lec-5-interfaces-how-it-works" class="toc-link">How It Works &amp; Rules</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-11-lec-5-interfaces-when-to-use-it" class="toc-link">When to Use It</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-11-lec-5-interfaces-example" class="toc-link">Example</a>
+        <a href="#sec-11-lec-5-interfaces-example" class="toc-link">Example: Defining and Implementing ISaveable</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-11-lec-6-dynamic-polymorphism-using-interfaces" class="toc-link">Lecture 5: Dynamic Polymorphism using Interfaces</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-11-lec-6-dynamic-polymorphism-using-interfaces-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-11-lec-6-dynamic-polymorphism-using-interfaces-how-it-works" class="toc-link">How It Works</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-11-lec-6-dynamic-polymorphism-using-interfaces-when-to-use-it" class="toc-link">When to Use It</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-11-lec-6-dynamic-polymorphism-using-interfaces-example" class="toc-link">Example</a>
+        <a href="#sec-11-lec-6-dynamic-polymorphism-using-interfaces-example" class="toc-link">Example: Polymorphic SaveAll Manager</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-11-lec-6-dynamic-polymorphism-using-interfaces-output" class="toc-link">Output</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-11-lec-7-multiple-inheritance-using-interfaces" class="toc-link">Lecture 6: Multiple Inheritance using Interfaces</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-11-lec-7-multiple-inheritance-using-interfaces-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-11-lec-7-multiple-inheritance-using-interfaces-how-it-works" class="toc-link">How It Works</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-11-lec-7-multiple-inheritance-using-interfaces-when-to-use-it" class="toc-link">When to Use It</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-11-lec-7-multiple-inheritance-using-interfaces-example" class="toc-link">Example</a>
+        <a href="#sec-11-lec-7-multiple-inheritance-using-interfaces-example" class="toc-link">Example: SmartPhone Implementing Multiple Interfaces</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-11-lec-8-interface-inheritance" class="toc-link">Lecture 7: Interface Inheritance</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-11-lec-8-interface-inheritance-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-11-lec-8-interface-inheritance-how-it-works" class="toc-link">How It Works</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-11-lec-8-interface-inheritance-when-to-use-it" class="toc-link">When to Use It</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-11-lec-8-interface-inheritance-example" class="toc-link">Example</a>
+        <a href="#sec-11-lec-8-interface-inheritance-example" class="toc-link">Example: Tiered Read/Write Contracts</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-11-lec-9-explicit-interface-implementation" class="toc-link">Lecture 8: Explicit Interface Implementation</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-11-lec-9-explicit-interface-implementation-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-11-lec-9-explicit-interface-implementation-how-it-works" class="toc-link">How It Works: Syntax</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-11-lec-9-explicit-interface-implementation-example" class="toc-link">Example</a>
+        <a href="#sec-11-lec-9-explicit-interface-implementation-example" class="toc-link">Example: Resolving a Naming Collision</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-11-lec-10-imp-points-to-remember" class="toc-link">Lecture 9: IMP Points to Remember</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-11-lec-10-imp-points-to-remember-introduction" class="toc-link">Introduction</a>
       </li>
-    
       </ul>
     </aside>
 

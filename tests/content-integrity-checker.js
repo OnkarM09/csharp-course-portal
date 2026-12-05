@@ -44,7 +44,7 @@ function auditHtmlFile(relPath) {
   results.totalPages++;
 
   // 1. Tag Balance Check for crucial structural tags
-  const tagsToBalance = ['pre', 'code', 'main', 'table'];
+  const tagsToBalance = ['pre', 'code', 'main', 'table', 'ul', 'ol', 'div'];
   tagsToBalance.forEach(tag => {
     const openCount = (content.match(new RegExp(`<${tag}[\\s>]`, 'gi')) || []).length;
     const closeCount = (content.match(new RegExp(`</${tag}>`, 'gi')) || []).length;
@@ -111,9 +111,15 @@ function auditHtmlFile(relPath) {
         .replace(/&amp;/g, '&')
         .replace(/&quot;/g, '"');
 
+      // Strip C# comments and C# 11+ raw/regular string literals before checking structural brace parity
+      const codeForBraces = decoded
+        .replace(/\/\/.*$/gm, '')
+        .replace(/\/\*[\s\S]*?\*\//g, '')
+        .replace(/\$*"{3,}[\s\S]*?"{3,}/g, '""');
+
       // Check brace balance
-      const openBraces = countChar(decoded, '{');
-      const closeBraces = countChar(decoded, '}');
+      const openBraces = countChar(codeForBraces, '{');
+      const closeBraces = countChar(codeForBraces, '}');
       if (openBraces !== closeBraces) {
         results.unbalancedBraces.push({
           file: relPath,
@@ -163,6 +169,28 @@ if (fs.existsSync(path.join(repoRoot, 'index.min.html'))) {
 
 for (let s = 1; s <= 37; s++) {
   auditHtmlFile(`sections/section-${String(s).padStart(2, '0')}.html`);
+}
+
+// Also check search-index.js anchor targets
+const searchIdxPath = path.join(repoRoot, 'assets', 'js', 'search-index.js');
+const allSectionIds = {};
+for (let s = 1; s <= 37; s++) {
+  const sf = path.join(sectionsDir, `section-${String(s).padStart(2, '0')}.html`);
+  const sh = fs.readFileSync(sf, 'utf8');
+  allSectionIds[s] = new Set([...sh.matchAll(/\sid=["']([^"']+)["']/g)].map(m => m[1]));
+}
+if (fs.existsSync(searchIdxPath)) {
+  const sIdxRaw = fs.readFileSync(searchIdxPath, 'utf8');
+  const arrM = sIdxRaw.match(/window\.SEARCH_INDEX\s*=\s*(\[[\s\S]*\]);/);
+  if (arrM) {
+    const sEntries = JSON.parse(arrM[1]);
+    for (const entry of sEntries) {
+      results.totalAnchorsChecked++;
+      if (entry.anchor && (!allSectionIds[entry.sectionId] || !allSectionIds[entry.sectionId].has(entry.anchor))) {
+        results.brokenAnchors.push({ file: 'assets/js/search-index.js', anchor: `${entry.url}#${entry.anchor}` });
+      }
+    }
+  }
 }
 
 // Summary
