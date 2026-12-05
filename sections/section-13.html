@@ -19,7 +19,7 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
       </button>
       <button class="sidebar-toggle-btn" id="sidebarToggleBtn" title="Toggle Sidebar (Collapse/Expand)" aria-label="Toggle Sidebar" aria-expanded="true">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
         <span class="sidebar-toggle-text">&laquo; Collapse</span>
       </button>
       <a href="../index.html" class="brand-link">
@@ -42,7 +42,7 @@
       </button>
 
       <button class="theme-toggle-btn" aria-label="Toggle dark/light theme">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg>
       </button>
     </div>
   </header>
@@ -57,7 +57,7 @@
       <div class="sidebar-top-bar">
         <span class="sidebar-top-title">Course Outline</span>
         <button class="sidebar-close-btn mobile-only-btn" id="sidebarCloseBtn" title="Close Sidebar" aria-label="Close navigation sidebar">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
           <span>Close</span>
         </button>
       </div>
@@ -417,7 +417,7 @@
 
       <!-- Floating Expand Button when Sidebar is Collapsed -->
       <button class="expand-sidebar-pill" id="expandSidebarPill" title="Expand Sidebar">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
         <span>&raquo; Expand Sidebar</span>
       </button>
 
@@ -451,34 +451,37 @@
       <!-- Body Content -->
       <article class="docs-content">
         
-    <h2 id="sec-13-lec-1-classes-enumerations">Classes, 	Enumerations</h2>
+    <h2 id="sec-13-lec-1-classes-enumerations">Partial Classes, Static Classes &amp; Enumerations</h2>
 
     <h2 id="sec-13-lec-2-partial-classes">Lecture 1: Partial Classes</h2>
     <h3 id="sec-13-lec-2-partial-classes-introduction">Introduction</h3>
-<p>A partial class is a special feature in C# that allows the definition of a single class to be split across multiple physical .cs files. When you compile your application, the C# compiler finds all the separate parts of the partial class and combines them into a single, complete class. This is purely a compile-time feature; at run-time, there is no difference between a regular class and a partial class.</p>
-    <h3 id="sec-13-lec-2-partial-classes-how-it-works">How It Works</h3>
-<p>The partial Keyword To create a partial class, you use the partial keyword just before the class keyword in each file where a part of the class is defined. All parts must:</p>
+<p>A <strong>partial class</strong> is a special feature in C# that allows the definition of a single class to be split across <strong>multiple physical <code>.cs</code> files</strong>. When you compile your application, the <strong>C# compiler</strong> finds all the separate parts of the partial class and combines them into a <strong>single, complete class</strong>. This is purely a <strong>compile-time feature</strong>; at run-time, there is no difference between a regular class and a partial class.</p>
+    <h3 id="sec-13-lec-2-partial-classes-how-it-works">How It Works: The <code>partial</code> Keyword</h3>
+<p>To create a partial class, you use the <code>partial</code> keyword just before the <code>class</code> keyword in each file where a part of the class is defined. All parts must:</p>
     <ul>
-      <li>Use the partial keyword.</li>
-      <li>Have the exact same class name.</li>
-      <li>Be in the same namespace.</li>
-      <li>Be in the same project (assembly). The compiler will merge all members—fields, properties, methods, etc.—from all partial files into the final class definition. Why and When to Use It</li>
+      <li>Use the <strong><code>partial</code> keyword</strong>.</li>
+      <li>Have the <strong>exact same class name</strong>.</li>
+      <li>Be in the <strong>same namespace</strong>.</li>
+      <li>Be in the <strong>same project (assembly)</strong>.</li>
     </ul>
+<p>The compiler will merge all members&mdash;<strong>fields, properties, methods</strong>, etc.&mdash;from all partial files into the final class definition.</p>
+    <h4>Why and When to Use It</h4>
     <ol>
-      <li>Working with Source Generators (Primary Use Case): This is the most important and common use of partial classes in modern C#. Many .NET frameworks (like ASP.NET Core, WPF, WinForms) use code generation tools. These tools automatically generate code based on your definitions (e.g., from a UI design or a web endpoint). They place this machine-generated code in one part of a partial class (e.g., MyPage.g.cs). This allows you, the developer, to write your own logic in a separate file for the same class (e.g., MyPage.cs). This separation is crucial because it means you can freely modify your code without worrying that the code generator will overwrite your changes when it runs again.</li>
-      <li><strong>Managing Very Large Classes:</strong> In some legacy systems or extremely large classes, the partial keyword can be used to split the class into multiple files for better organization. For example, a massive class could have its fields and properties in one file, its public methods in another, and its private helper methods in a third.</li>
+      <li><strong>Working with Source Generators (Primary Use Case):</strong> This is the most important and common use of partial classes in modern C#. Many <strong>.NET frameworks</strong> (like ASP.NET Core, WPF, WinForms) use <strong>code generation tools</strong>. These tools automatically generate code based on your definitions (e.g., from a UI design or a web endpoint). They place this machine-generated code in one part of a partial class (e.g., <code>MyPage.g.cs</code>). This allows you, the developer, to write your own logic in a separate file for the same class (e.g., <code>MyPage.cs</code>). This separation is crucial because it means you can freely modify your code without worrying that the <strong>code generator will overwrite your changes</strong> when it runs again.</li>
+      <li><strong>Managing Very Large Classes:</strong> In some legacy systems or extremely large classes, the <code>partial</code> keyword can be used to split the class into multiple files for better organization. For example, a massive class could have its fields and properties in one file, its public methods in another, and its private helper methods in a third.</li>
     </ol>
     <ul>
-      <li><strong>Best Practice Note:</strong> While this is possible, a class that is so large it needs to be split often indicates a violation of the Single Responsibility Principle. It's usually a sign that the class is doing too much and should be refactored into several smaller, more focused classes.</li>
+      <li><strong>Best Practice Note:</strong> While this is possible, a class that is so large it needs to be split often indicates a violation of the <strong>Single Responsibility Principle</strong>. It's usually a sign that the class is doing too much and should be refactored into several smaller, more focused classes.</li>
     </ul>
     <h3 id="sec-13-lec-2-partial-classes-example">Example</h3>
-<p>Let's split a User class definition across two files. File 1: User.Data.cs C#</p>
+<p>Let's split a <code>User</code> class definition across two files.</p>
+<p><strong>File 1 (<code>User.Data.cs</code>):</strong></p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -494,13 +497,13 @@
 }</code></pre>
     </div>
   
-<p>File 2: User.Logic.cs C#</p>
+<p><strong>File 2 (<code>User.Logic.cs</code>):</strong></p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -511,27 +514,27 @@
     {
         public void SendWelcomeEmail()
         {
-            // This method can access the 'Email' property defined in the other
-            file.
+            // This method can access the 'Email' property defined in the other file.
             Console.WriteLine($&quot;Sending welcome email to {this.Email}...&quot;);
         }
     }
 }</code></pre>
     </div>
   
-<p>At compile time, these two parts are combined into a single User class that has all four members.</p>
+<p>At <strong>compile time</strong>, these two parts are combined into a <strong>single <code>User</code> class</strong> that has all four members.</p>
 
     <h2 id="sec-13-lec-3-partial-methods">Lecture 2: Partial Methods</h2>
     <h3 id="sec-13-lec-3-partial-methods-introduction">Introduction</h3>
-<p>A partial method is a special kind of method whose definition can be separated from its implementation. The signature (the declaration) of the method can be defined in one part of a partial class, and the implementation (the method body) can be optionally provided in another part of the same partial class.</p>
-    <h3 id="sec-13-lec-3-partial-methods-how-it-works">How It Works</h3>
-<p>&amp; The &quot;Magic&quot; of Unimplemented Methods A partial method is declared with the partial keyword, must have a void return type, and is implicitly private. File 1 (e.g., a generated file): The Declaration C#</p>
+<p>A <strong>partial method</strong> is a special kind of method whose definition can be separated from its implementation. The <strong>signature (declaration)</strong> of the method can be defined in one part of a partial class, and the <strong>implementation (method body)</strong> can be optionally provided in another part of the same partial class.</p>
+    <h3 id="sec-13-lec-3-partial-methods-how-it-works">How It Works &amp; The &quot;Magic&quot; of Unimplemented Methods</h3>
+<p>A partial method is declared with the <code>partial</code> keyword, must have a <strong><code>void</code> return type</strong> (for non-explicit partial methods), and is <strong>implicitly <code>private</code></strong>.</p>
+<p><strong>File 1 (e.g., a generated file) &mdash; The Declaration:</strong></p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -548,16 +551,17 @@
 }</code></pre>
     </div>
   
-<p>The key feature: If no other part of the MyComponent class provides an implementation for OnNameChanged, the C# compiler completely removes the method declaration AND all calls to it. The call OnNameChanged(name); is erased from the final compiled code. This means there is zero performance overhead for an unimplemented partial method.</p>
-<p>Why and When to Use It This feature is used almost exclusively by source generators. The generator defines a partial method as an &quot;optional hook&quot; that the developer can choose to implement. It allows the generated code to provide customizable entry points without forcing the developer to implement them if they are not needed.</p>
-    <h3 id="sec-13-lec-3-partial-methods-example">Example</h3>
-<p>Implementing the Partial Method File 2 (e.g., your handwritten file): The Optional Implementation C#</p>
+<p><strong>The key feature:</strong> If no other part of the <code>MyComponent</code> class provides an implementation for <code>OnNameChanged</code>, the C# compiler <strong>completely removes the method declaration AND all calls to it</strong>. The call <code>OnNameChanged(name);</code> is erased from the final compiled code. This means there is <strong>zero performance overhead</strong> for an unimplemented partial method.</p>
+    <h4>Why and When to Use It</h4>
+<p>This feature is used almost exclusively by <strong>source generators</strong>. The generator defines a partial method as an <strong>&quot;optional hook&quot;</strong> that the developer can choose to implement. It allows the generated code to provide <strong>customizable entry points</strong> without forcing the developer to implement them if they are not needed.</p>
+    <h3 id="sec-13-lec-3-partial-methods-example">Example: Implementing the Partial Method</h3>
+<p><strong>File 2 (e.g., your handwritten file) &mdash; The Optional Implementation:</strong></p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -575,27 +579,29 @@
 
     <h2 id="sec-13-lec-4-static-classes">Lecture 3: Static Classes</h2>
     <h3 id="sec-13-lec-4-static-classes-introduction">Introduction</h3>
-<p>A static class is a class that cannot be instantiated and cannot be inherited. It can only contain static members (fields, properties, and methods). It acts as a simple container for a group of related utility functions or constants that do not depend on any object state.</p>
-    <h3 id="sec-13-lec-4-static-classes-how-it-works">How It Works</h3>
-<p>A Compile-Time Construct Marking a class as static is primarily a way of telling the compiler to enforce two strict rules:</p>
+<p>A <strong>static class</strong> is a class that <strong>cannot be instantiated</strong> and <strong>cannot be inherited</strong>. It can only contain <strong>static members</strong> (fields, properties, and methods). It acts as a simple container for a group of related <strong>utility functions or constants</strong> that do not depend on any object state.</p>
+    <h3 id="sec-13-lec-4-static-classes-how-it-works">How It Works: A Compile-Time Construct</h3>
+<p>Marking a class as <code>static</code> is primarily a way of telling the compiler to enforce <strong>two strict rules</strong>:</p>
     <ol>
-      <li>All members of this class must also be declared as static. The compiler will give an error if you try to declare an instance member inside a static class.</li>
-      <li>No one can create an instance of this class using the new keyword, and no other class can inherit from it. You don't need to create an object; you access the members directly through the class name. Why and When to Use It Use a static class when you have a collection of helper or utility methods that are logically related but do not need to be associated with a specific object's state.</li>
+      <li>All members of this class must also be declared as <strong><code>static</code></strong>. The compiler will give an error if you try to declare an <strong>instance member</strong> inside a static class.</li>
+      <li>No one can create an instance of this class using the <strong><code>new</code> keyword</strong>, and no other class can <strong>inherit from it</strong>.</li>
     </ol>
+<p>You don't need to create an object; you access the members <strong>directly through the class name</strong>.</p>
+    <h4>Why and When to Use It</h4>
+<p>Use a <strong>static class</strong> when you have a collection of <strong>helper or utility methods</strong> that are logically related but do not need to be associated with a specific object's state.</p>
     <h3 id="sec-13-lec-4-static-classes-real-world-examples-from-the-n">Real-World Examples from the .NET Framework</h3>
     <ul>
-      <li>System.Math: Contains methods for mathematical operations like Sqrt(), Max(), Sin(). You don't need a Math object to calculate a square root.</li>
-      <li>System.Console: Contains methods for interacting with the console window like WriteLine() and ReadKey().</li>
-      <li>System.IO.File: Contains utility methods for working with files like ReadAllText() and Exists().</li>
+      <li><strong><code>System.Math</code>:</strong> Contains methods for mathematical operations like <code>Sqrt()</code>, <code>Max()</code>, <code>Sin()</code>. You don't need a <code>Math</code> object to calculate a square root.</li>
+      <li><strong><code>System.Console</code>:</strong> Contains methods for interacting with the console window like <code>WriteLine()</code> and <code>ReadKey()</code>.</li>
+      <li><strong><code>System.IO.File</code>:</strong> Contains utility methods for working with files like <code>ReadAllText()</code> and <code>Exists()</code>.</li>
     </ul>
-    <h3 id="sec-13-lec-4-static-classes-example">Example</h3>
-<p>A Custom Utility Class C#</p>
+    <h3 id="sec-13-lec-4-static-classes-example">Example: A Custom Utility Class</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -622,70 +628,70 @@ Console.WriteLine($&quot;10km is approximately {miles:F2} miles.&quot;);</code><
 
     <h2 id="sec-13-lec-5-enumerations">Lecture 4: Enumerations</h2>
     <h3 id="sec-13-lec-5-enumerations-introduction">Introduction</h3>
-<p>An enumeration, or enum, is a special value type that allows you to define a set of named integral constants. It provides a way to create a distinct type that represents a fixed set of related values, making your code more readable, maintainable, and type-safe. Why and When to Use It The primary purpose of an enum is to avoid &quot;magic numbers&quot; and improve code readability.</p>
-<p>Suspended). This is self-documenting and far less error-prone. It restricts a variable to a known set of allowed values, preventing bugs where an invalid integer might be assigned.</p>
+<p>An <strong>enumeration</strong>, or <code>enum</code>, is a special <strong>value type</strong> that allows you to define a set of <strong>named integral constants</strong>. It provides a way to create a distinct type that represents a fixed set of related values, making your code more readable, maintainable, and <strong>type-safe</strong>.</p>
+    <h4>Why and When to Use It</h4>
+<p>The primary purpose of an <code>enum</code> is to avoid <strong>&quot;magic numbers&quot;</strong> and improve <strong>code readability</strong>. Instead of writing code like <code>if (userStatus == 2)</code>, which is meaningless without context, you can write <code>if (status == UserStatus.Suspended)</code>. This is <strong>self-documenting</strong> and far less error-prone. It restricts a variable to a known set of allowed values, preventing bugs where an invalid integer might be assigned.</p>
     <h3 id="sec-13-lec-5-enumerations-how-it-works">How It Works: Underlying Values</h3>
-<p>By default, an enum's underlying data type is int. The compiler assigns values to the members starting from 0 and incrementing by one. C#</p>
+<p>By default, an <code>enum</code>'s <strong>underlying data type is <code>int</code></strong>. The compiler assigns values to the members starting from <code>0</code> and incrementing by one.</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
       <pre><code class="language-csharp">public enum DayOfWeek // Starts at 0
 {
-    Sunday, 	// 0
-    Monday, 	// 1
-    Tuesday, 	// 2
-    Wednesday, // 3
-    Thursday, 	// 4
-    Friday, 	// 5
-    Saturday 	// 6
+    Sunday,     // 0
+    Monday,     // 1
+    Tuesday,    // 2
+    Wednesday,  // 3
+    Thursday,   // 4
+    Friday,     // 5
+    Saturday    // 6
 }</code></pre>
     </div>
   
-<p>You can customize this behavior:</p>
+<p>You can customize this <strong>underlying behavior</strong>:</p>
     <ol>
-      <li><strong>Change the starting number:</strong> C#</li>
+      <li><strong>Change the starting number:</strong></li>
     </ol>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
       <pre><code class="language-csharp">public enum Month { January = 1, February = 2, /* ... */ }</code></pre>
     </div>
   
-    <ol>
-      <li>Change the underlying type (to byte, long, etc.): C#</li>
+    <ol start="2">
+      <li><strong>Change the underlying type</strong> (to <code>byte</code>, <code>long</code>, etc.):</li>
     </ol>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
-      <pre><code class="language-csharp">public enum ErrorCode : ushort { NotFound = 404, ServerError =
-500 }
-Example</code></pre>
+      <pre><code class="language-csharp">public enum ErrorCode : ushort { NotFound = 404, ServerError = 500 }</code></pre>
     </div>
   
+    <h4>Example</h4>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -710,13 +716,13 @@ public class ShippingService
         switch (order.Status)
         {
             case ShippingStatus.Ordered:
-            Console.WriteLine(&quot;Processing the order...&quot;);
-            order.Status = ShippingStatus.Processing;
-            break;
+                Console.WriteLine(&quot;Processing the order...&quot;);
+                order.Status = ShippingStatus.Processing;
+                break;
             case ShippingStatus.Processing:
-            Console.WriteLine(&quot;Shipping the order...&quot;);
-            order.Status = ShippingStatus.Shipped;
-            break;
+                Console.WriteLine(&quot;Shipping the order...&quot;);
+                order.Status = ShippingStatus.Shipped;
+                break;
             // ... other cases
         }
     }
@@ -734,28 +740,17 @@ public class ShippingService
       </div>
       <div class="callout-content">
         <ul>
-      <li>partial is a Compile-Time Feature: This is the most important takeaway. Partial classes and methods are a tool for organizing source code in different files. The compiler &quot;stitches&quot; them together into one single class</li>
-    </ul>
-
-      </div>
-    </div>
-  <p>before the program runs. At run-time, the CLR has no concept of a &quot;partial class.&quot;</p>
-
-    <div class="callout callout-tip">
-      <div class="callout-header">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5"></path></svg>
-        <span>Best Practice &amp; Architecture Tip</span>
-        
-      </div>
-      <div class="callout-content">
+      <li><strong><code>partial</code> is a Compile-Time Feature:</strong> This is the most important takeaway. Partial classes and methods are a tool for organizing source code in different files. The compiler &quot;stitches&quot; them together into one single class before the program runs. At run-time, the <strong>CLR has no concept of a &quot;partial class.&quot;</strong></li>
+      <li><strong>The Primary Use of <code>partial</code> is Code Generation:</strong> In modern C#, the main reason you'll encounter partial classes is when working with frameworks that automatically generate code (like ASP.NET Core, WPF, Entity Framework). It provides a <strong>clean separation between machine-generated code and developer-written code</strong>.</li>
+      <li><strong>A <code>static class</code> is a Sealed, Abstract Container:</strong> Thinking of it this way can be helpful. It's &quot;abstract&quot; in that you <strong>can't create an instance</strong>, and it's &quot;sealed&quot; in that you <strong>can't inherit from it</strong>. Its sole purpose is to hold a group of static members.</li>
+      <li><strong><code>static class</code> vs. Singleton Pattern:</strong> This is a good interview topic.
         <ul>
-      <li>The Primary Use of partial is Code Generation: In modern C#, the main reason you'll encounter partial classes is when working with frameworks that automatically generate code (like ASP.NET Core, WPF, Entity Framework). It provides a clean separation between machine-generated code and developer-written code.</li>
-      <li>A static class is a Sealed, Abstract Container: Thinking of it this way can be helpful. It's &quot;abstract&quot; in that you can't create an instance, and it's &quot;sealed&quot; in that you can't inherit from it. Its sole purpose is to hold a group of static members.</li>
-      <li>static class vs. Singleton Pattern: This is a good interview topic.</li>
-      <li>A static class cannot be instantiated at all. It exists only as a single container for its members. It cannot implement interfaces.</li>
-      <li>The Singleton Pattern is a design pattern where a regular class is engineered to ensure only one instance of it is ever created. That single instance is an object that can be passed around, can implement interfaces, and can be inherited from (if not sealed).</li>
-      <li><strong>enum for Type Safety and Readability:</strong> Always use an enum over integer or string constants when you have a variable that should be restricted to a small, fixed set of named values. It prevents bugs and makes the code self- documenting.</li>
-      <li><strong>Casting enums:</strong> You can explicitly cast an integer to an enum type and vice-versa. This can be useful when interoperating with databases or APIs that store the enum as a number. ShippingStatus status = (ShippingStatus)2; // status is now 'Shipped'. int statusValue = (int)ShippingStatus.Shipped; // statusValue is 2.</li>
+          <li>A <strong>static class</strong> cannot be instantiated at all. It exists only as a single container for its members and <strong>cannot implement interfaces</strong>.</li>
+          <li>The <strong>Singleton Pattern</strong> is a design pattern where a regular class is engineered to ensure only one instance of it is ever created. That single instance is an object that can be passed around, <strong>can implement interfaces</strong>, and can be inherited from (if not sealed).</li>
+        </ul>
+      </li>
+      <li><strong><code>enum</code> for Type Safety and Readability:</strong> Always use an <code>enum</code> over integer or string constants when you have a variable that should be restricted to a small, fixed set of named values. It prevents bugs and makes the code <strong>self-documenting</strong>.</li>
+      <li><strong>Casting enums:</strong> You can explicitly cast an integer to an enum type and vice-versa. This can be useful when interoperating with databases or APIs that store the enum as a number: <code>ShippingStatus status = (ShippingStatus)2;</code> (<code>status</code> is now <code>Shipped</code>) and <code>int statusValue = (int)ShippingStatus.Shipped;</code> (<code>statusValue</code> is <code>2</code>).</li>
     </ul>
 
       </div>
@@ -776,7 +771,7 @@ public class ShippingService
       </div>
 
       <!-- Bottom Navigation Prev / Next -->
-      <nav class="bottom-nav">
+      <nav class="bottom-nav" aria-label="Section navigation">
         
     <a href="section-12.html" class="nav-card prev">
       <span class="nav-direction">&larr; Previous Section</span>
@@ -799,12 +794,12 @@ public class ShippingService
     </main>
 
     <!-- Right Table of Contents (TOC) -->
-    <aside class="docs-toc">
+    <aside class="docs-toc" aria-label="On This Page">
       <div class="toc-title">On This Page</div>
       <ul class="toc-list">
         
       <li class="toc-item ">
-        <a href="#sec-13-lec-1-classes-enumerations" class="toc-link">Classes, 	Enumerations</a>
+        <a href="#sec-13-lec-1-classes-enumerations" class="toc-link">Partial, Static Classes &amp; Enums</a>
       </li>
     
       <li class="toc-item ">
@@ -852,7 +847,7 @@ public class ShippingService
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-13-lec-4-static-classes-real-world-examples-from-the-n" class="toc-link">Real-World Examples from the .NET Framewor</a>
+        <a href="#sec-13-lec-4-static-classes-real-world-examples-from-the-n" class="toc-link">Real-World Examples from the .NET Framework</a>
       </li>
     
       <li class="toc-item toc-sub-item">

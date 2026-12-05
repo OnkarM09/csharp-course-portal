@@ -19,7 +19,7 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
       </button>
       <button class="sidebar-toggle-btn" id="sidebarToggleBtn" title="Toggle Sidebar (Collapse/Expand)" aria-label="Toggle Sidebar" aria-expanded="true">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
         <span class="sidebar-toggle-text">&laquo; Collapse</span>
       </button>
       <a href="../index.html" class="brand-link">
@@ -42,7 +42,7 @@
       </button>
 
       <button class="theme-toggle-btn" aria-label="Toggle dark/light theme">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg>
       </button>
     </div>
   </header>
@@ -57,7 +57,7 @@
       <div class="sidebar-top-bar">
         <span class="sidebar-top-title">Course Outline</span>
         <button class="sidebar-close-btn mobile-only-btn" id="sidebarCloseBtn" title="Close Sidebar" aria-label="Close navigation sidebar">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
           <span>Close</span>
         </button>
       </div>
@@ -417,7 +417,7 @@
 
       <!-- Floating Expand Button when Sidebar is Collapsed -->
       <button class="expand-sidebar-pill" id="expandSidebarPill" title="Expand Sidebar">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
         <span>&raquo; Expand Sidebar</span>
       </button>
 
@@ -451,35 +451,36 @@
       <!-- Body Content -->
       <article class="docs-content">
         
-    <h2 id="sec-19-lec-1-idisposable">IDisposable</h2>
+    <h2 id="sec-19-lec-1-idisposable">GC, Destructors &amp; IDisposable</h2>
 
     <h2 id="sec-19-lec-2-garbage-collection-generations">Lecture 1: Garbage Collection &amp; Generations</h2>
     <h3 id="sec-19-lec-2-garbage-collection-generations-introduction">Introduction</h3>
-<p>NET runtime's automatic memory manager. In languages like C++, developers are responsible for manually allocating and deallocating memory, a process which is a major source of bugs like memory leaks and dangling pointers. In C#, the GC simplifies this by automatically identifying and reclaiming memory occupied by objects that are no longer being used by the application. NET Common Language Runtime (CLR).</p>
-    <h3 id="sec-19-lec-2-garbage-collection-generations-how-it-works">How It Works</h3>
-<p>The Generational Hypothesis The C# garbage collector is highly optimized. It operates on the &quot;generational hypothesis,&quot; which observes that most objects have a very short lifetime (e.g., local variables in a method call) while a few objects live for the entire duration of the application. Based on this, the GC divides the heap into three &quot;generations&quot; to manage objects efficiently.</p>
+<p><strong>Garbage Collection (GC)</strong> is the <strong>.NET runtime's automatic memory manager</strong>. In languages like C++, developers are responsible for manually allocating and deallocating memory, a process which is a major source of bugs like memory leaks and dangling pointers. In C#, the GC simplifies this by automatically identifying and reclaiming memory occupied by objects that are no longer being used by the application. This process applies to <strong>managed memory</strong>&mdash;the memory on the heap that is managed by the <strong>.NET Common Language Runtime (CLR)</strong>.</p>
+    <h3 id="sec-19-lec-2-garbage-collection-generations-how-it-works">How It Works: The Generational Hypothesis</h3>
+<p>The C# garbage collector is highly optimized. It operates on the <strong>&quot;generational hypothesis,&quot;</strong> which observes that most objects have a very short lifetime (e.g., local variables in a method call) while a few objects live for the entire duration of the application. Based on this, the GC divides the heap into <strong>three &quot;generations&quot;</strong> to manage objects efficiently:</p>
     <ul>
-      <li><strong>Generation 0 (Gen 0):</strong> The Nursery 🌱 This is where all new, small objects are allocated. GC collections happen most frequently in this generation. When the GC runs on Gen 0, it's a very fast process because it only has to scan a small segment of the heap containing the most recently created objects. Any objects that are still referenced by the application after the scan are considered &quot;survivors.&quot; They are promoted to Generation 1.</li>
-      <li><strong>Generation 1 (Gen 1):</strong> The First Stop This generation contains objects that survived a Gen 0 collection. Since they have already survived one collection, the GC assumes they might live a bit longer. Therefore, Gen 1 is collected less frequently than Gen 0. When a Gen 1 collection runs, it also collects everything in Gen 0. Objects that survive a Gen 1 collection are promoted to Generation 2.</li>
-      <li><strong>Generation 2 (Gen 2):</strong> Long-Term Storage 🏛 This generation holds long-lived objects that have survived multiple collections (e.g., application-wide services, cached data, static objects). A Gen 2 collection is a &quot;full&quot; garbage collection, meaning it scans the entire managed heap (Gen 0, Gen 1, and Gen 2). This is the most time- consuming collection, so the GC runs it as infrequently as possible. Why this design? This generational approach is a major performance optimization. Instead of having to pause the application to check every single object for cleanup every time, the GC can run extremely fast, cheap collections on just the &quot;nursery&quot; (Gen 0), where most objects are expected to be garbage anyway.</li>
+      <li><strong>Generation 0 (Gen 0) &mdash; The Nursery 🌱:</strong> This is where all new, small objects are allocated. GC collections happen <strong>most frequently</strong> in this generation. When the GC runs on Gen 0, it's a very fast process because it only has to scan a small segment of the heap containing the most recently created objects. Any objects that are still referenced by the application after the scan are considered <strong>&quot;survivors&quot;</strong> and are promoted to Generation 1.</li>
+      <li><strong>Generation 1 (Gen 1) &mdash; The First Stop:</strong> This generation contains objects that survived a Gen 0 collection. Since they have already survived one collection, the GC assumes they might live a bit longer. Therefore, Gen 1 is collected less frequently than Gen 0. When a Gen 1 collection runs, it also collects everything in Gen 0. Objects that survive a Gen 1 collection are promoted to <strong>Generation 2</strong>.</li>
+      <li><strong>Generation 2 (Gen 2) &mdash; Long-Term Storage 🏛:</strong> This generation holds <strong>long-lived objects</strong> that have survived multiple collections (e.g., application-wide services, cached data, static objects). A Gen 2 collection is a <strong>&quot;full&quot; garbage collection</strong>, meaning it scans the entire managed heap (Gen 0, Gen 1, and Gen 2). This is the most time-consuming collection, so the GC runs it as infrequently as possible.</li>
     </ul>
+<p><strong>Why this design?</strong> This <strong>generational approach</strong> is a major performance optimization. Instead of having to pause the application to check every single object for cleanup every time, the GC can run extremely fast, cheap collections on just the &quot;nursery&quot; (Gen 0), where most objects are expected to be garbage anyway.</p>
 
     <h2 id="sec-19-lec-3-destructors">Lecture 2: Destructors</h2>
     <h3 id="sec-19-lec-3-destructors-introduction">Introduction</h3>
-<p>A destructor, known in the CLR as a finalizer, is a special class method whose sole purpose is to clean up any unmanaged resources held by an object</p>
-<p>before that object is reclaimed by the garbage collector. Unmanaged resources are things the GC knows nothing about, like raw file handles, database connections, or window handles from the operating system.</p>
+<p>A <strong>destructor</strong>, known in the CLR as a <strong>finalizer</strong>, is a special class method whose sole purpose is to clean up any <strong>unmanaged resources</strong> held by an object before that object is reclaimed by the garbage collector. Unmanaged resources are things the GC knows nothing about, like <strong>raw file handles, database connections, or window handles</strong> from the operating system.</p>
     <h3 id="sec-19-lec-3-destructors-syntax">Syntax</h3>
-<p>A destructor has the same name as the class, is prefixed with a tilde (~), and can have no access modifiers or parameters. class MyResourceHolder</p>
+<p>A destructor has the same name as the class, is prefixed with a <strong>tilde (<code>~</code>)</strong>, and can have <strong>no access modifiers or parameters</strong>.</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
-      <pre><code class="language-csharp">{
+      <pre><code class="language-csharp">class MyResourceHolder
+{
     // Destructor (Finalizer)
     ~MyResourceHolder()
     {
@@ -489,34 +490,48 @@
 }</code></pre>
     </div>
   
-    <h3 id="sec-19-lec-3-destructors-how-it-works">How It Works</h3>
-<p>The Finalization Queue When you create an object that has a destructor, the CLR adds a pointer to it on a special list. Here's the complex process that happens when the object is no longer referenced:</p>
+    <h3 id="sec-19-lec-3-destructors-how-it-works">How It Works: The Finalization Queue</h3>
+<p>When you create an object that has a destructor, the CLR adds a pointer to it on a special list. Here's the complex process that happens when the object is no longer referenced:</p>
     <ol>
       <li>During a garbage collection, the GC finds the object is unreachable.</li>
-      <li>Instead of reclaiming its memory, the GC sees it has a finalizer and places a reference to the object on a special finalization queue. The object is considered &quot;alive&quot; again for this collection cycle and survives.</li>
-      <li>A dedicated, low-priority finalizer thread runs in the background. It eventually picks up the object from the queue and calls its destructor (~MyResourceHolder()).</li>
-      <li>Only on a future garbage collection, after the destructor has run, can the GC finally reclaim the memory occupied by the object. Best Practices &amp; Interview Perspective</li>
+      <li>Instead of reclaiming its memory, the GC sees it has a finalizer and places a reference to the object on a special <strong>finalization queue</strong>. The object is considered &quot;alive&quot; again for this collection cycle and survives.</li>
+      <li>A dedicated, low-priority <strong>finalizer thread</strong> runs in the background. It eventually picks up the object from the queue and calls its destructor (<code>~MyResourceHolder()</code>).</li>
+      <li>Only on a <strong>future garbage collection</strong>, after the destructor has run, can the GC finally reclaim the memory occupied by the object.</li>
     </ol>
+    <h4>Best Practices &amp; Interview Perspective</h4>
     <ul>
-      <li>Why You Should Almost Never Use Destructors:</li>
-      <li>Non-Deterministic: You have no control over when, or even if, the destructor will run. It could run immediately, or minutes later, or not at all before the application shuts down.</li>
-      <li><strong>Performance Overhead:</strong> Objects with destructors live longer (surviving at least one extra GC cycle) and add significant overhead to the collection process.</li>
-      <li><strong>Complexity:</strong> Writing them correctly, especially in a thread-safe way, is difficult.</li>
-      <li><strong>Question:</strong> &quot;When would you implement a destructor?&quot;</li>
-      <li><strong>Ideal Answer:</strong> &quot;You should almost never implement a destructor directly. The standard C# pattern is to use IDisposable for deterministic cleanup of unmanaged resources. A destructor should only be used as a last- resort safety net in a class that directly owns an unmanaged resource, to ensure the resource is eventually released even if the user of the class forgets to call Dispose. It's a backup, not the primary cleanup mechanism.&quot;</li>
+      <li><strong>Why You Should Almost Never Use Destructors:</strong>
+        <ul>
+          <li><strong>Non-Deterministic:</strong> You have no control over when, or even if, the destructor will run. It could run immediately, or minutes later, or not at all before the application shuts down.</li>
+          <li><strong>Performance Overhead:</strong> Objects with destructors live longer (surviving at least one extra GC cycle) and add significant overhead to the collection process.</li>
+          <li><strong>Complexity:</strong> Writing them correctly, especially in a thread-safe way, is difficult.</li>
+        </ul>
+      </li>
     </ul>
+    <div class="callout callout-tip">
+      <div class="callout-header">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5"></path></svg>
+        <span>Interview Perspective</span>
+      </div>
+      <div class="callout-content">
+        <ul>
+          <li><strong>Question:</strong> &quot;When would you implement a destructor?&quot;</li>
+          <li><strong>Ideal Answer:</strong> &quot;You should almost never implement a destructor directly. The standard C# pattern is to use <strong><code>IDisposable</code></strong> for <strong>deterministic cleanup</strong> of unmanaged resources. A destructor should only be used as a <strong>last-resort safety net</strong> in a class that directly owns an unmanaged resource, to ensure the resource is eventually released even if the user of the class forgets to call <code>Dispose</code>. It's a backup, not the primary cleanup mechanism.&quot;</li>
+        </ul>
+      </div>
+    </div>
 
     <h2 id="sec-19-lec-4-idisposable">Lecture 3: IDisposable</h2>
     <h3 id="sec-19-lec-4-idisposable-introduction">Introduction</h3>
-<p>The IDisposable interface is the standard, recommended, and professional mechanism in .NET for providing a deterministic way for a class to release its unmanaged resources. Deterministic means the cleanup happens at a precise and predictable time—when you decide it should happen.</p>
-    <h3 id="sec-19-lec-4-idisposable-how-it-works">How It Works</h3>
-<p>The Dispose() Contract The IDisposable interface is incredibly simple. It is defined in the System</p>
+<p>The <strong><code>IDisposable</code> interface</strong> is the standard, recommended, and professional mechanism in .NET for providing a <strong>deterministic way</strong> for a class to release its <strong>unmanaged resources</strong>. <strong>Deterministic</strong> means the cleanup happens at a precise and predictable time&mdash;when you decide it should happen.</p>
+    <h3 id="sec-19-lec-4-idisposable-how-it-works">How It Works: The <code>Dispose()</code> Contract</h3>
+<p>The <code>IDisposable</code> interface is incredibly simple. It is defined in the <code>System</code> namespace and contains only a <strong>single method signature</strong>:</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -526,27 +541,27 @@
 }</code></pre>
     </div>
   
-<p>A class that implements this interface is making a clear promise: &quot;I am holding onto a scarce or expensive resource (like a file handle or database connection). When you are finished using me, you must call my Dispose() method to release that resource immediately and predictably.&quot; Inside the Dispose() method, you write the code to perform the actual cleanup.</p>
+<p>A class that implements this interface is making a clear promise: &quot;I am holding onto a scarce or expensive resource (like a file handle or database connection). When you are finished using me, you must call my <code>Dispose()</code> method to release that resource <strong>immediately and predictably</strong>.&quot; Inside the <code>Dispose()</code> method, you write the code to perform the actual cleanup.</p>
     <h3 id="sec-19-lec-4-idisposable-real-world-examples">Real-World Examples</h3>
-<p>Many classes in the .NET framework that deal with external resources implement IDisposable:</p>
+<p>Many classes in the .NET framework that deal with external resources implement <strong><code>IDisposable</code></strong>:</p>
     <ul>
-      <li>System.IO.StreamReader and System.IO.StreamWriter (for files)</li>
-      <li>System.Data.SqlClient.SqlConnection (for databases)</li>
-      <li>System.Net.Http.HttpClient (for network requests)</li>
-      <li>System.Drawing.Bitmap (for graphics objects)</li>
+      <li><code>System.IO.StreamReader</code> and <code>System.IO.StreamWriter</code> (for <strong>files</strong>)</li>
+      <li><code>System.Data.SqlClient.SqlConnection</code> (for <strong>databases</strong>)</li>
+      <li><code>System.Net.Http.HttpClient</code> (for <strong>network requests</strong>)</li>
+      <li><code>System.Drawing.Bitmap</code> (for <strong>graphics objects</strong>)</li>
     </ul>
-    <h3 id="sec-19-lec-4-idisposable-example">Example</h3>
-<p>A Simple File Logger</p>
+    <h3 id="sec-19-lec-4-idisposable-example">Example: A Simple File Logger</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
-      <pre><code class="language-csharp">{
+      <pre><code class="language-csharp">public class FileLogger : IDisposable
+{
     private StreamWriter _streamWriter;
     private bool _isDisposed = false; // To prevent multiple dispose calls
     public FileLogger(string filePath)
@@ -580,55 +595,44 @@
 
     <h2 id="sec-19-lec-5-using-declaration">Lecture 4: Using Declaration</h2>
     <h3 id="sec-19-lec-5-using-declaration-introduction">Introduction</h3>
-<p>Calling Dispose() manually is possible, but it's risky. What if an exception occurs</p>
-<p>before the Dispose() line is reached? The resource would never be cleaned up. The using statement (and its more modern form, the using declaration) is a C# language feature that provides a convenient and completely safe syntax for working with IDisposable objects.</p>
-    <h3 id="sec-19-lec-5-using-declaration-how-it-works">How It Works</h3>
-<p>Syntactic Sugar for try...finally The using block is just syntactic sugar. When you write code with using, the C# compiler transforms it into a try...finally block behind the scenes. This guarantees that the .Dispose() method is always called, no matter how the code inside the block is exited—whether it completes normally or an exception is thrown.</p>
-    <h3 id="sec-19-lec-5-using-declaration-syntax">Syntax</h3>
-<p>Statement vs. Declaration</p>
+<p>Calling <code>Dispose()</code> manually is possible, but it's risky. What if an <strong>exception occurs</strong> before the <code>Dispose()</code> line is reached? The resource would never be cleaned up. The <strong><code>using</code> statement</strong> (and its more modern form, the <strong><code>using</code> declaration</strong>) is a C# language feature that provides a convenient and completely safe syntax for working with <code>IDisposable</code> objects.</p>
+    <h3 id="sec-19-lec-5-using-declaration-how-it-works">How It Works: Syntactic Sugar for <code>try...finally</code></h3>
+<p>The <code>using</code> block is just <strong>syntactic sugar</strong>. When you write code with <code>using</code>, the C# compiler transforms it into a <strong><code>try...finally</code> block</strong> behind the scenes. This guarantees that the <code>.Dispose()</code> method is <strong>always called</strong>, no matter how the code inside the block is exited&mdash;whether it completes normally or an exception is thrown.</p>
+    <h3 id="sec-19-lec-5-using-declaration-syntax">Syntax: Statement vs. Declaration</h3>
     <ul>
-      <li><strong>using Statement (Classic):</strong> The object is created, and its scope is limited to the curly braces {}. Dispose() is called automatically at the closing brace.</li>
+      <li><strong><code>using</code> Statement (Classic):</strong> The object is created, and its scope is limited to the curly braces <code>{}</code>. <code>Dispose()</code> is called automatically at the closing brace.</li>
     </ul>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
-      <pre><code class="language-csharp">// logger is only accessible inside these curly braces.</code></pre>
-    </div>
-  
-
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
+      <pre><code class="language-csharp">// logger is only accessible inside these curly braces.
+using (FileLogger logger = new FileLogger(&quot;log.txt&quot;))
+{
     logger.Log(&quot;This is the first message.&quot;);
     logger.Log(&quot;This is the second message.&quot;);
 } // logger.Dispose() is automatically called here.</code></pre>
     </div>
   
     <ul>
-      <li>using Declaration (Modern C# 8.0+): This is a cleaner, more concise syntax that reduces nesting. You declare the variable with using, and its scope lasts until the end of the containing block (usually the end of the method). Dispose() is automatically called when the scope is exited.</li>
+      <li><strong><code>using</code> Declaration (Modern C# 8.0+):</strong> This is a cleaner, more concise syntax that <strong>reduces nesting</strong>. You declare the variable with <code>using</code>, and its scope lasts until the end of the containing block (usually the end of the method). <code>Dispose()</code> is automatically called when the scope is exited.</li>
     </ul>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
-      <pre><code class="language-csharp">public void DoLogging() {
+      <pre><code class="language-csharp">public void DoLogging()
+{
     using var logger = new FileLogger(&quot;log.txt&quot;);
     logger.Log(&quot;This is a message.&quot;);
     // logger can be used throughout the rest of the method.
@@ -636,24 +640,37 @@
     {
         logger.Log(&quot;Another message.&quot;);
     }
-} // logger.Dispose() is automatically called here, at the end of the DoLogging
-method.</code></pre>
+} // logger.Dispose() is automatically called here, at the end of DoLogging().</code></pre>
     </div>
   
-<p>Best Practice: Always use a using statement or declaration when working with any object that implements IDisposable. It is the safest and cleanest way to ensure resources are released correctly.</p>
+<p><strong>Best Practice:</strong> Always use a <strong><code>using</code> statement or declaration</strong> when working with any object that implements <code>IDisposable</code>. It is the safest and cleanest way to ensure resources are released correctly.</p>
 
     <h2 id="sec-19-lec-6-things-to-remember">Lecture 5: Things to Remember</h2>
-    <ul>
-      <li>GC Manages Memory, You Manage Resources This is the core takeaway. The Garbage Collector is excellent at managing managed memory (objects on the heap). It knows nothing about unmanaged resources (file handles, database connections, network sockets). You are responsible for releasing unmanaged resources deterministically, and IDisposable is the standard pattern for doing so.</li>
-      <li><strong>Avoid Destructors:</strong> Favor IDisposable Destructors should be seen as a last-resort safety net, not a primary resource management tool. They are non-deterministic, have performance overhead, and complicate garbage collection. Always prefer implementing IDisposable for predictable, immediate cleanup.</li>
-      <li>Always Use 'using' for IDisposable Objects The using statement/declaration is not optional; it is the best practice for ensuring Dispose() is always called, even in the face of exceptions. It makes your code significantly safer and cleaner.</li>
-      <li>The Full &quot;Dispose Pattern&quot; (Advanced Interview Topic)</li>
-      <li><strong>Question:</strong> &quot;How would you correctly implement IDisposable in a class that also has a destructor?&quot;</li>
-      <li><strong>Ideal Answer:</strong> &quot;You implement the full Dispose Pattern. The class implements IDisposable. You create a protected virtual void Dispose(bool disposing) method.</li>
-      <li>The public Dispose() method calls Dispose(true) and then GC.SuppressFinalize(this). SuppressFinalize tells the GC that you've already cleaned up, so it doesn't need to run the destructor, which is a key performance optimization.</li>
-      <li>The destructor (~ClassName()) calls Dispose(false).</li>
-      <li>The Dispose(bool disposing) method does the actual work. Inside an if (disposing) block, it cleans up both managed and unmanaged resources. The part outside this check (or in an else) cleans up only unmanaged resources. This pattern ensures that resources are cleaned up correctly whether Dispose is called manually (the normal case) or by the finalizer thread (the backup case).&quot;</li>
-    </ul>
+    <div class="callout callout-tip">
+      <div class="callout-header">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5"></path></svg>
+        <span>Key Takeaways &amp; Dispose Pattern</span>
+      </div>
+      <div class="callout-content">
+        <ul>
+          <li><strong>GC Manages Memory, You Manage Resources:</strong> This is the core takeaway. The Garbage Collector is excellent at managing <strong>managed memory</strong> (objects on the heap). It knows nothing about <strong>unmanaged resources</strong> (file handles, database connections, network sockets). You are responsible for releasing unmanaged resources deterministically, and <code>IDisposable</code> is the standard pattern for doing so.</li>
+          <li><strong>Avoid Destructors: Favor <code>IDisposable</code>:</strong> Destructors should be seen as a last-resort safety net, not a primary resource management tool. They are <strong>non-deterministic</strong>, have <strong>performance overhead</strong>, and complicate garbage collection. Always prefer implementing <code>IDisposable</code> for predictable, immediate cleanup.</li>
+          <li><strong>Always Use <code>using</code> for <code>IDisposable</code> Objects:</strong> The <code>using</code> statement/declaration is not optional; it is the best practice for ensuring <code>Dispose()</code> is always called, even in the face of exceptions. It makes your code significantly safer and cleaner.</li>
+          <li><strong>The Full &quot;Dispose Pattern&quot; (Advanced Interview Topic):</strong>
+            <ul>
+              <li><strong>Question:</strong> &quot;How would you correctly implement <code>IDisposable</code> in a class that also has a destructor?&quot;</li>
+              <li><strong>Ideal Answer:</strong> &quot;You implement the <strong>full Dispose Pattern</strong>. The class implements <code>IDisposable</code> and defines a <code>protected virtual void Dispose(bool disposing)</code> method:
+                <ul>
+                  <li>The public <code>Dispose()</code> method calls <code>Dispose(true)</code> and then <strong><code>GC.SuppressFinalize(this)</code></strong>. <code>SuppressFinalize</code> tells the GC that you've already cleaned up, so it doesn't need to run the destructor, which is a key performance optimization.</li>
+                  <li>The destructor (<code>~ClassName()</code>) calls <code>Dispose(false)</code>.</li>
+                  <li>The <code>Dispose(bool disposing)</code> method does the actual work. Inside an <code>if (disposing)</code> block, it cleans up both <strong>managed and unmanaged resources</strong>. The part outside this check cleans up <strong>only unmanaged resources</strong>. This pattern ensures that resources are cleaned up correctly whether <code>Dispose</code> is called manually (the normal case) or by the finalizer thread (the backup case).&quot;</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
 
     <div class="diagram-container">
       <div class="diagram-title">
@@ -684,7 +701,7 @@ method.</code></pre>
       </div>
 
       <!-- Bottom Navigation Prev / Next -->
-      <nav class="bottom-nav">
+      <nav class="bottom-nav" aria-label="Section navigation">
         
     <a href="section-18.html" class="nav-card prev">
       <span class="nav-direction">&larr; Previous Section</span>
@@ -707,12 +724,12 @@ method.</code></pre>
     </main>
 
     <!-- Right Table of Contents (TOC) -->
-    <aside class="docs-toc">
+    <aside class="docs-toc" aria-label="On This Page">
       <div class="toc-title">On This Page</div>
       <ul class="toc-list">
         
       <li class="toc-item ">
-        <a href="#sec-19-lec-1-idisposable" class="toc-link">IDisposable</a>
+        <a href="#sec-19-lec-1-idisposable" class="toc-link">GC, Destructors &amp; IDisposable</a>
       </li>
     
       <li class="toc-item ">
@@ -776,7 +793,7 @@ method.</code></pre>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-19-lec-5-using-declaration-syntax" class="toc-link">Syntax</a>
+        <a href="#sec-19-lec-5-using-declaration-syntax" class="toc-link">Syntax: Statement vs. Declaration</a>
       </li>
     
       <li class="toc-item ">

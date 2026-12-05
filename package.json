@@ -1,0 +1,17 @@
+{
+  "name": "csharp-course-portal",
+  "version": "1.0.0",
+  "description": "Production Documentation & Curriculum Portal for C# Masterclass (.NET 9 / C# 13)",
+  "scripts": {
+    "test": "node tests/content-integrity-checker.js",
+    "audit": "node tests/content-integrity-checker.js"
+  },
+  "keywords": [
+    "csharp",
+    "dotnet",
+    "documentation",
+    "masterclass"
+  ],
+  "author": "Onkar Meherwade",
+  "license": "MIT"
+}

@@ -19,7 +19,7 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
       </button>
       <button class="sidebar-toggle-btn" id="sidebarToggleBtn" title="Toggle Sidebar (Collapse/Expand)" aria-label="Toggle Sidebar" aria-expanded="true">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
         <span class="sidebar-toggle-text">&laquo; Collapse</span>
       </button>
       <a href="../index.html" class="brand-link">
@@ -42,7 +42,7 @@
       </button>
 
       <button class="theme-toggle-btn" aria-label="Toggle dark/light theme">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg>
       </button>
     </div>
   </header>
@@ -57,7 +57,7 @@
       <div class="sidebar-top-bar">
         <span class="sidebar-top-title">Course Outline</span>
         <button class="sidebar-close-btn mobile-only-btn" id="sidebarCloseBtn" title="Close Sidebar" aria-label="Close navigation sidebar">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
           <span>Close</span>
         </button>
       </div>
@@ -417,7 +417,7 @@
 
       <!-- Floating Expand Button when Sidebar is Collapsed -->
       <button class="expand-sidebar-pill" id="expandSidebarPill" title="Expand Sidebar">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
         <span>&raquo; Expand Sidebar</span>
       </button>
 
@@ -451,29 +451,29 @@
       <!-- Body Content -->
       <article class="docs-content">
         
-    <h2 id="sec-18-lec-1-methods-and-pattern">Methods and Pattern</h2>
-<p>Matching</p>
+    <h2 id="sec-18-lec-1-methods-and-pattern">Extension Methods and Pattern Matching</h2>
 
     <h2 id="sec-18-lec-2-extension-methods">Lecture 1: Extension Methods</h2>
     <h3 id="sec-18-lec-2-extension-methods-introduction">Introduction</h3>
-<p>Extension methods are a powerful C# feature that allow you to &quot;add&quot; new methods to existing types without creating a new derived type, recompiling, or otherwise modifying the original type's source code. This is particularly useful for extending types that you don't own, like classes from the .NET Framework (e.g., string, DateTime) or classes from third-party libraries. They provide the illusion of being instance methods, but are actually a form of syntactic sugar for calling a static method.</p>
-    <h3 id="sec-18-lec-2-extension-methods-how-it-works">How It Works</h3>
-<p>The static and this Keywords To create an extension method, you must follow three strict rules:</p>
+<p><strong>Extension methods</strong> are a powerful C# feature that allow you to &quot;add&quot; new methods to existing types <strong>without creating a new derived type, recompiling, or modifying the original type's source code</strong>. This is particularly useful for extending types that you don't own, like classes from the .NET Framework (e.g., <code>string</code>, <code>DateTime</code>) or classes from third-party libraries. They provide the illusion of being instance methods, but are actually a form of <strong>syntactic sugar for calling a static method</strong>.</p>
+    <h3 id="sec-18-lec-2-extension-methods-how-it-works">How It Works: The <code>static</code> and <code>this</code> Keywords</h3>
+<p>To create an extension method, you must follow <strong>three strict rules</strong>:</p>
     <ol>
-      <li>The method must be defined in a static class.</li>
-      <li>The method itself must be static.</li>
-      <li>The first parameter of the method must be marked with the this keyword, followed by the name of the type it extends. The this parameter is what the compiler uses to link the method to the type. When you call the method, you do not provide an argument for this first parameter; it is automatically populated with the instance on which the method was called.</li>
+      <li>The method must be defined in a <strong><code>static</code> class</strong>.</li>
+      <li>The method itself must be <strong><code>static</code></strong>.</li>
+      <li>The <strong>first parameter</strong> of the method must be marked with the <strong><code>this</code> keyword</strong>, followed by the name of the type it extends.</li>
     </ol>
-    <h3 id="sec-18-lec-2-extension-methods-when-to-use-it">When to Use It: &amp; Real-World Examples</h3>
-<p>The most prominent real-world example of extension methods is LINQ (Language-Integrated Query). Every LINQ method you use on a collection —.Where(), .Select(), .OrderBy(), .ToList()—is an extension method on the IEnumerable&lt;T&gt; interface. Use extension methods to create reusable helper or utility functions that are logically tied to a specific type.</p>
+<p>The <code>this</code> parameter is what the compiler uses to link the method to the type. When you call the method, you do not provide an argument for this first parameter; it is automatically populated with the <strong>instance on which the method was called</strong>.</p>
+    <h3 id="sec-18-lec-2-extension-methods-when-to-use-it">When to Use It &amp; Real-World Examples</h3>
+<p>The most prominent real-world example of extension methods is <strong>LINQ (Language-Integrated Query)</strong>. Every LINQ method you use on a collection&mdash;<code>.Where()</code>, <code>.Select()</code>, <code>.OrderBy()</code>, <code>.ToList()</code>&mdash;is an extension method on the <strong><code>IEnumerable&lt;T&gt;</code> interface</strong>. Use extension methods to create reusable helper or utility functions that are logically tied to a specific type.</p>
     <h3 id="sec-18-lec-2-extension-methods-example">Example</h3>
-<p>Let's say we frequently need to count the number of words in a string. Instead of writing a separate utility function everywhere, we can extend the string type itself. C#</p>
+<p>Let's say we frequently need to count the number of words in a string. Instead of writing a separate utility function everywhere, we can <strong>extend the <code>string</code> type itself</strong>.</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -488,28 +488,16 @@ public static class StringExtensions
         {
             return 0;
         }
-        // The 'str' parameter will be the string instance the method is called
-        on.
-        return str.Split(new char[] { ' ', '.', '?' },
-        StringSplitOptions.RemoveEmptyEntries).Length;
+        // The 'str' parameter will be the string instance the method is called on.
+        return str.Split(
+            new char[] { ' ', '.', '?' },
+            StringSplitOptions.RemoveEmptyEntries).Length;
     }
 }
 // --- In your Main method ---
 string mySentence = &quot;This is a sample sentence for testing.&quot;;
-// Now we can call WordCount as if it were a built-in instance method of</code></pre>
-    </div>
-  
-<p>the string class!</p>
-
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">int count = mySentence.WordCount();
+// Now we can call WordCount as if it were a built-in instance method of the string class!
+int count = mySentence.WordCount();
 Console.WriteLine($&quot;The sentence is: '{mySentence}'&quot;);
 Console.WriteLine($&quot;The word count is: {count}&quot;); // Output: 8</code></pre>
     </div>
@@ -518,21 +506,14 @@ Console.WriteLine($&quot;The word count is: {count}&quot;); // Output: 8</code><
     <div class="callout callout-tip">
       <div class="callout-header">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5"></path></svg>
-        <span>Best Practice &amp; Architecture Tip</span>
+        <span>Interview Perspective</span>
         
       </div>
       <div class="callout-content">
         <ul>
-  <li>Question: &quot;Can an extension method access private members of the</li>
+  <li><strong>Question:</strong> &quot;Can an extension method access private members of the type it extends?&quot;</li>
+  <li><strong>Ideal Answer:</strong> &quot;No. An extension method is just <strong>syntactic sugar</strong> for calling a static method and passing the instance as the first parameter. It does not have any special access to the type's <strong><code>private</code> or <code>protected</code> members</strong>. It can only work with the <strong><code>public</code> interface</strong> of the type it extends.&quot;</li>
 </ul>
-  <p>type it extends?&quot;</p>
-<ul>
-  <li>Ideal Answer: &quot;No. An extension method is just syntactic sugar for</li>
-</ul>
-  <p>calling a static method and passing the instance as the first parameter. It</p>
-  <p>does not have any special access to the type's private or protected</p>
-  <p>members. It can only work with the public interface of the type it</p>
-  <p>extends.&quot;</p>
 
       </div>
     </div>
@@ -540,46 +521,36 @@ Console.WriteLine($&quot;The word count is: {count}&quot;); // Output: 8</code><
 
     <h2 id="sec-18-lec-3-pattern-matching">Lecture 2: Pattern Matching</h2>
     <h3 id="sec-18-lec-3-pattern-matching-introduction">Introduction</h3>
-<p>Pattern matching is a powerful set of features in modern C# that provides a more sophisticated and readable way to check if a variable conforms to a certain &quot;shape&quot; or &quot;pattern,&quot; and to extract information from it if it does. It significantly enhances the capabilities of if statements and, most notably, switch statements and expressions, turning them into highly advanced control flow tools.</p>
+<p><strong>Pattern matching</strong> is a powerful set of features in modern C# that provides a more sophisticated and readable way to check if a variable conforms to a certain <strong>&quot;shape&quot; or &quot;pattern,&quot;</strong> and to extract information from it if it does. It significantly enhances the capabilities of <code>if</code> statements and, most notably, <strong><code>switch</code> statements and expressions</strong>, turning them into highly advanced control flow tools.</p>
     <h3 id="sec-18-lec-3-pattern-matching-how-it-works">How It Works: Common Patterns</h3>
-<p>Pattern matching introduces several new patterns you can use in conditional logic.</p>
-    <ul>
-      <li>Type Pattern (is Type variableName) This pattern both checks the run-time type of an object and, if the check is successful, assigns the object to a new variable of that specific type. C#</li>
-    </ul>
+<p>Pattern matching introduces several new patterns you can use in <strong>conditional logic</strong>.</p>
+    <h4>Type Pattern (<code>is Type variableName</code>)</h4>
+<p>This pattern both checks the <strong>run-time type of an object</strong> and, if the check is successful, assigns the object to a <strong>new variable of that specific type</strong>.</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
-      <pre><code class="language-csharp">object myValue = &quot;Hello World&quot;;</code></pre>
-    </div>
-  
-<p>if (myValue is string str) // Checks if myValue is a string, and if so, assigns it to 'str'</p>
-
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
+      <pre><code class="language-csharp">object myValue = &quot;Hello World&quot;;
+// Checks if myValue is a string, and if so, assigns it to 'str'
+if (myValue is string str)
+{
     Console.WriteLine($&quot;It's a string with length: {str.Length}&quot;);
 }</code></pre>
     </div>
   
-<p>Property Pattern ({ PropertyName: pattern }) This pattern allows you to check the values of an object's properties. It's most powerful inside a switch expression. C#</p>
+    <h4>Property Pattern (<code>{ PropertyName: pattern }</code>)</h4>
+<p>This pattern allows you to check the <strong>values of an object's properties</strong>. It's most powerful inside a <strong><code>switch</code> expression</strong>.</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -591,17 +562,17 @@ string message = myCar switch
     { PassengerCount: 1 } =&gt; &quot;It's a solo ride.&quot;,
     { PassengerCount: 2 } =&gt; &quot;A couple's trip.&quot;,
     _ =&gt; &quot;It's a group.&quot;
-};
-Relational Patterns (&lt;, &gt;, &lt;=, &gt;=) These allow switch statements to work with
-ranges, not just constant values.</code></pre>
+};</code></pre>
     </div>
-  
+
+    <h4>Relational Patterns (<code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>)</h4>
+<p>These allow <code>switch</code> statements and expressions to work with <strong>numeric ranges</strong>, not just constant values.</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -612,26 +583,25 @@ string grade = score switch
     &gt;= 80 =&gt; &quot;B&quot;,
     &gt;= 70 =&gt; &quot;C&quot;,
     _ =&gt; &quot;F&quot;
-};
-Logical Patterns (and, or, not) These allow you to combine other patterns for
-more complex conditions.</code></pre>
+};</code></pre>
     </div>
-  
+
+    <h4>Logical Patterns (<code>and</code>, <code>or</code>, <code>not</code>)</h4>
+<p>These allow you to <strong>combine other patterns</strong> for more complex conditions.</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
-      <pre><code class="language-csharp">string GetWeatherReport(double temp, bool isRaining) =&gt; (temp,
-isRaining) switch
+      <pre><code class="language-csharp">string GetWeatherReport(double temp, bool isRaining) =&gt; (temp, isRaining) switch
 {
     (&gt; 30.0, false) =&gt; &quot;Hot and sunny.&quot;,
     (&gt; 20.0, true) =&gt; &quot;Warm and rainy.&quot;,
-    (&lt; 10.0, _ ) and (_, true) =&gt; &quot;Cold and rainy.&quot;, // _ is a discard pattern
+    (&lt; 10.0, _) and (_, true) =&gt; &quot;Cold and rainy.&quot;, // _ is a discard pattern
     _ =&gt; &quot;Moderate weather.&quot;
 };</code></pre>
     </div>
@@ -640,22 +610,14 @@ isRaining) switch
     <div class="callout callout-tip">
       <div class="callout-header">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5"></path></svg>
-        <span>Best Practice &amp; Architecture Tip</span>
+        <span>Interview Perspective</span>
         
       </div>
       <div class="callout-content">
         <ul>
-  <li>Question: &quot;How has pattern matching changed the switch statement in</li>
+  <li><strong>Question:</strong> &quot;How has pattern matching changed the <code>switch</code> statement in modern C#?&quot;</li>
+  <li><strong>Ideal Answer:</strong> &quot;Pattern matching has transformed the <code>switch</code> statement from a simple control structure that only worked with constant integral values into a <strong>highly expressive tool</strong>. With modern pattern matching, a <code>switch</code> can branch on an <strong>object's type</strong>, the <strong>values of its properties</strong>, and <strong>numeric ranges</strong> using relational and logical patterns, which makes it a much cleaner alternative to complex <code>if-else if</code> chains.&quot;</li>
 </ul>
-  <p>modern C#?&quot;</p>
-<ul>
-  <li>Ideal Answer: &quot;Pattern matching has transformed the switch statement</li>
-</ul>
-  <p>from a simple control structure that only worked with constant integral</p>
-  <p>values into a highly expressive tool. With modern pattern matching, a</p>
-  <p>switch can branch on an object's type, the values of its properties, and</p>
-  <p>numeric ranges using relational and logical patterns, which makes it a</p>
-  <p>much cleaner alternative to complex if-else if chains.&quot;</p>
 
       </div>
     </div>
@@ -663,52 +625,81 @@ isRaining) switch
 
     <h2 id="sec-18-lec-4-implicitly-typed-variables-var">Lecture 3: Implicitly Typed Variables (var)</h2>
     <h3 id="sec-18-lec-4-implicitly-typed-variables-var-introduction">Introduction</h3>
-<p>The var keyword, introduced in C# 3.0, lets you declare a local variable without explicitly specifying its data type. The compiler infers the type for you based on the value you use to initialize the variable.</p>
+<p>The <strong><code>var</code> keyword</strong>, introduced in C# 3.0, lets you declare a local variable without explicitly specifying its data type. The <strong>compiler infers the type</strong> for you based on the value you use to initialize the variable.</p>
     <h3 id="sec-18-lec-4-implicitly-typed-variables-var-how-it-works">How It Works: Compile-Time Type Inference</h3>
-<p>This is the most critical concept to understand: var does not create a dynamically typed variable. C# remains a statically-typed language. The var keyword is purely a compile-time feature.</p>
-<p>The compiler looks at the expression on the right-hand side of the assignment and determines its type. It then replaces the var keyword with that explicit type in the Intermediate Language (IL).</p>
+<p>This is the most critical concept to understand: <strong><code>var</code> does not create a dynamically typed variable</strong>. C# remains a <strong>statically-typed language</strong>. The <code>var</code> keyword is purely a <strong>compile-time feature</strong>.</p>
+<p>The compiler looks at the expression on the right-hand side of the assignment and determines its type. It then replaces the <code>var</code> keyword with that explicit type in the <strong>Intermediate Language (IL)</strong>.</p>
     <ul>
-      <li><strong>When you write:</strong> var name = &quot;John&quot;;</li>
-      <li>The compiler generates the same code as if you had written: string name = &quot;John&quot;; Once the type is inferred and compiled, it is locked in. You cannot later assign a value of a different type to that variable.</li>
+      <li><strong>When you write:</strong> <code>var name = &quot;John&quot;;</code></li>
+      <li><strong>The compiler generates the same code as if you had written:</strong> <code>string name = &quot;John&quot;;</code></li>
     </ul>
-    <h3 id="sec-18-lec-4-implicitly-typed-variables-var-rules">Rules: and Best Practices</h3>
+<p>Once the type is inferred and compiled, it is <strong>locked in</strong>. You cannot later assign a value of a different type to that variable.</p>
+    <h3 id="sec-18-lec-4-implicitly-typed-variables-var-rules">Rules and Best Practices</h3>
     <ul>
-      <li><strong>Rule:</strong> A var variable must be initialized at the time of its declaration so the compiler can infer its type. var x; is a compiler error.</li>
-      <li><strong>Rule:</strong> var can only be used for local variables inside a method. It cannot be used for fields or method parameters.</li>
-      <li>Best Practice - When to Use var: Use it when the type of the variable is obvious from the right-hand side of the assignment. This reduces code clutter and improves readability.</li>
-      <li>var user = new User(); (Good: type is clearly User)</li>
-      <li>var names = new List&lt;string&gt;(); (Good: type is clearly List&lt;string&gt;)</li>
-      <li>var name = GetName(); (Good, if GetName() clearly returns a string)</li>
-      <li>Best Practice - When to Avoid var: Avoid it when the type is not immediately clear, as this can harm readability.</li>
-      <li>var amount = 20; (Is this an int, double, decimal? Be explicit: decimal amount = 20M;)</li>
-      <li>var result = ProcessData(); (What does ProcessData return? Better to be explicit: ProcessResult result = ProcessData();) Interview Perspective</li>
-      <li><strong>Question:</strong> &quot;Does the var keyword make C# a dynamic language?&quot;</li>
-      <li><strong>Ideal Answer:</strong> &quot;No, absolutely not. var is a feature for compile-time type inference. The variable is still strongly and statically typed; the compiler just figures out the type for you based on the initialization value. Once compiled, there is no difference between a variable declared with var and one declared with an explicit type name.&quot;</li>
+      <li><strong>Rule:</strong> A <code>var</code> variable <strong>must be initialized</strong> at the time of its declaration so the compiler can infer its type. <code>var x;</code> is a compiler error.</li>
+      <li><strong>Rule:</strong> <code>var</code> can only be used for <strong>local variables inside a method</strong>. It cannot be used for fields or method parameters.</li>
+      <li><strong>Best Practice &mdash; When to Use <code>var</code>:</strong> Use it when the type of the variable is <strong>obvious from the right-hand side</strong> of the assignment. This reduces code clutter and improves readability.
+        <ul>
+          <li><code>var user = new User();</code> (Good: type is clearly <code>User</code>)</li>
+          <li><code>var names = new List&lt;string&gt;();</code> (Good: type is clearly <code>List&lt;string&gt;</code>)</li>
+          <li><code>var name = GetName();</code> (Good, if <code>GetName()</code> clearly returns a <code>string</code>)</li>
+        </ul>
+      </li>
+      <li><strong>Best Practice &mdash; When to Avoid <code>var</code>:</strong> Avoid it when the type is <strong>not immediately clear</strong>, as this can harm readability.
+        <ul>
+          <li><code>var amount = 20;</code> (Is this an <code>int</code>, <code>double</code>, <code>decimal</code>? Be explicit: <code>decimal amount = 20M;</code>)</li>
+          <li><code>var result = ProcessData();</code> (What does <code>ProcessData</code> return? Better to be explicit: <code>ProcessResult result = ProcessData();</code>)</li>
+        </ul>
+      </li>
     </ul>
+    <div class="callout callout-tip">
+      <div class="callout-header">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5"></path></svg>
+        <span>Interview Perspective</span>
+      </div>
+      <div class="callout-content">
+        <ul>
+          <li><strong>Question:</strong> &quot;Does the <code>var</code> keyword make C# a dynamic language?&quot;</li>
+          <li><strong>Ideal Answer:</strong> &quot;No, absolutely not. <code>var</code> is a feature for <strong>compile-time type inference</strong>. The variable is still <strong>strongly and statically typed</strong>; the compiler just figures out the type for you based on the initialization value. Once compiled, there is no difference between a variable declared with <code>var</code> and one declared with an explicit type name.&quot;</li>
+        </ul>
+      </div>
+    </div>
 
     <h2 id="sec-18-lec-5-dynamically-typed-variables-dynamic">Lecture 4: Dynamically Typed Variables (dynamic)</h2>
     <h3 id="sec-18-lec-5-dynamically-typed-variables-dynamic-introduction">Introduction</h3>
-<p>The dynamic keyword, introduced in C# 4.0, allows you to create variables that bypass static type checking at compile-time. It fundamentally changes how the compiler treats the variable.</p>
+<p>The <strong><code>dynamic</code> keyword</strong>, introduced in C# 4.0, allows you to create variables that <strong>bypass static type checking at compile-time</strong>. It fundamentally changes how the compiler treats the variable.</p>
     <h3 id="sec-18-lec-5-dynamically-typed-variables-dynamic-how-it-works">How It Works: Run-Time Resolution</h3>
-<p>When you declare a variable as dynamic, you are telling the compiler: &quot;Trust me. Don't check anything I do with this variable right now. &quot; All calls to methods, properties, or operators on a dynamic variable are packaged up and resolved only when the program is actually running.</p>
-<p>If the member you tried to call exists at run-time, the code works. If it does not exist, the program will crash with a RuntimeBinderException. Why and When to Use It You should use dynamic with great caution as it sacrifices the core benefit of C#'s static type safety. Its main valid use cases are for interoperability:</p>
+<p>When you declare a variable as <code>dynamic</code>, you are telling the compiler: &quot;Trust me. Don't check anything I do with this variable right now. We will figure it out at run-time.&quot; All calls to methods, properties, or operators on a <code>dynamic</code> variable are packaged up and <strong>resolved only when the program is actually running</strong>.</p>
+<p>If the member you tried to call exists at run-time, the code works. If it does not exist, the program will crash with a <strong><code>RuntimeBinderException</code></strong>.</p>
+    <h4>Why and When to Use It</h4>
+<p>You should use <code>dynamic</code> with great caution as it sacrifices the core benefit of C#'s <strong>static type safety</strong>. Its main valid use cases are for <strong>interoperability</strong>:</p>
     <ul>
       <li><strong>Working with Dynamic Languages:</strong> Interacting with libraries from languages like Python or IronRuby.</li>
       <li><strong>Working with the DOM in HTML:</strong> Manipulating HTML elements in certain web contexts.</li>
       <li><strong>Parsing Dynamic Data Formats:</strong> Working with data like JSON where the structure might not be known ahead of time.</li>
-      <li><strong>COM Interop:</strong> Interacting with older COM components. var vs. dynamic: The Core Interview Question This is a fundamental question to test your understanding of C#'s type system.</li>
-      <li>var (Implicitly Typed)</li>
-      <li><strong>Typing:</strong> Statically typed.</li>
-      <li><strong>When Checked:</strong> Type is determined and checked by the compiler at compile-time.</li>
-      <li><strong>IntelliSense:</strong> Full IntelliSense and compile-time error checking.</li>
-      <li><strong>Errors:</strong> Produces compile-time errors if you call a non-existent method.</li>
-      <li><strong>Example:</strong> var x = 10; x = &quot;hello&quot;; // COMPILE-TIME ERROR</li>
-      <li>dynamic (Dynamically Typed)</li>
-      <li><strong>Typing:</strong> Dynamically typed.</li>
-      <li><strong>When Checked:</strong> Type is resolved by the runtime at run-time.</li>
-      <li><strong>IntelliSense:</strong> No IntelliSense support for its members.</li>
-      <li><strong>Errors:</strong> Bypasses the compiler and throws a run-time exception if you call a non-existent method.</li>
-      <li><strong>Example:</strong> dynamic x = 10; x = &quot;hello&quot;; // NO ERROR. The type of x changes at runtime.</li>
+      <li><strong>COM Interop:</strong> Interacting with older COM components.</li>
+    </ul>
+    <h4><code>var</code> vs. <code>dynamic</code>: The Core Interview Question</h4>
+<p>This is a fundamental question to test your understanding of <strong>C#'s type system</strong>:</p>
+    <ul>
+      <li><strong><code>var</code> (Implicitly Typed)</strong>
+        <ul>
+          <li><strong>Typing:</strong> <strong>Statically typed</strong>.</li>
+          <li><strong>When Checked:</strong> Type is determined and checked by the compiler at <strong>compile-time</strong>.</li>
+          <li><strong>IntelliSense:</strong> Full IntelliSense and compile-time error checking.</li>
+          <li><strong>Errors:</strong> Produces compile-time errors if you call a non-existent method.</li>
+          <li><strong>Example:</strong> <code>var x = 10; x = &quot;hello&quot;; // COMPILE-TIME ERROR</code></li>
+        </ul>
+      </li>
+      <li><strong><code>dynamic</code> (Dynamically Typed)</strong>
+        <ul>
+          <li><strong>Typing:</strong> <strong>Dynamically typed</strong>.</li>
+          <li><strong>When Checked:</strong> Type is resolved by the runtime at <strong>run-time</strong>.</li>
+          <li><strong>IntelliSense:</strong> No IntelliSense support for its members.</li>
+          <li><strong>Errors:</strong> Bypasses the compiler and throws a run-time exception if you call a non-existent method.</li>
+          <li><strong>Example:</strong> <code>dynamic x = 10; x = &quot;hello&quot;; // NO ERROR. The type of x changes at runtime.</code></li>
+        </ul>
+      </li>
     </ul>
     <h3 id="sec-18-lec-5-dynamically-typed-variables-dynamic-example">Example</h3>
 
@@ -716,29 +707,17 @@ isRaining) switch
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
       <pre><code class="language-csharp">// The compiler knows x is an int.
 var x = 10;
-// Console.WriteLine(x.ToUpper()); // Compile-time error: 'int' does not</code></pre>
-    </div>
-  
-<p>contain a definition for 'ToUpper'</p>
+// Console.WriteLine(x.ToUpper()); // Compile-time error: 'int' does not contain 'ToUpper'
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">// The compiler knows nothing about what y can do. It trusts you.
+// The compiler knows nothing about what y can do. It trusts you.
 dynamic y = 10;
-// This next line compiles fine, but will CRASH at runtime because the
-integer 10
+// This next line compiles fine, but will CRASH at runtime because the integer 10
 // does not have a ToUpper() method.
 try
 {
@@ -756,20 +735,23 @@ Console.WriteLine(y.ToUpper()); // This works now. Output: HELLO</code></pre>
 
     <h2 id="sec-18-lec-6-inner-classes-nested-classes">Lecture 5: Inner Classes (Nested Classes)</h2>
     <h3 id="sec-18-lec-6-inner-classes-nested-classes-introduction">Introduction</h3>
-<p>An inner class, more formally known as a nested class, is a class that is declared within the scope of another containing class. It is a way to group classes that are tightly coupled and to control their visibility.</p>
+<p>An <strong>inner class</strong>, more formally known as a <strong>nested class</strong>, is a class that is declared within the scope of another containing class. It is a way to group classes that are <strong>tightly coupled</strong> and to <strong>control their visibility</strong>.</p>
     <h3 id="sec-18-lec-6-inner-classes-nested-classes-how-it-works">How It Works</h3>
-<p>A nested class is a member of its containing class. This has two key implications:</p>
+<p>A nested class is a member of its containing class. This has <strong>two key implications</strong>:</p>
     <ol>
-      <li><strong>Access:</strong> A nested class has access to all members of its containing class, including private fields and methods. This is because it is considered part of the containing class's implementation.</li>
-      <li><strong>Visibility:</strong> The nested class itself can have an access modifier (public, private, etc.). If you declare a nested class as private, it is completely hidden from the outside world and can only be used by the containing class. Why and When to Use It Use a nested class when a class logically only makes sense in the context of its containing class and is not intended for general public use. It's a tool for better organization and encapsulation. The most classic real-world example is the relationship between a LinkedList and its Node. The concept of a Node (which holds a value and a pointer to the next node) is an implementation detail of the linked list. No outside code should ever need to create or work with a Node directly. By making the Node class a private nested class inside the LinkedList, you hide this implementation detail completely.</li>
+      <li><strong>Access:</strong> A nested class has access to <strong>all members of its containing class</strong>, including <code>private</code> fields and methods. This is because it is considered part of the containing class's implementation.</li>
+      <li><strong>Visibility:</strong> The nested class itself can have an <strong>access modifier</strong> (<code>public</code>, <code>private</code>, etc.). If you declare a nested class as <code>private</code>, it is completely hidden from the outside world and can only be used by the containing class.</li>
     </ol>
+    <h4>Why and When to Use It</h4>
+<p>Use a <strong>nested class</strong> when a class logically only makes sense in the context of its containing class and is not intended for general public use. It's a tool for better <strong>organization and encapsulation</strong>.</p>
+<p>The most classic real-world example is the relationship between a <code>LinkedList</code> and its <code>Node</code>. The concept of a <code>Node</code> (which holds a value and a pointer to the next node) is an implementation detail of the linked list. No outside code should ever need to create or work with a <code>Node</code> directly. By making the <code>Node</code> class a <strong><code>private</code> nested class</strong> inside the <code>LinkedList</code>, you hide this implementation detail completely.</p>
     <h3 id="sec-18-lec-6-inner-classes-nested-classes-example">Example: LinkedList and Node</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -786,13 +768,11 @@ Console.WriteLine(y.ToUpper()); // This works now. Output: HELLO</code></pre>
             this.Value = value;
         }
     }
-    // The containing class has a field that is an instance of the nested
-    class.
+    // The containing class has a field that is an instance of the nested class.
     private Node _head;
     public void Add(T value)
     {
-        Node newNode = new Node(value); // We can create Node objects
-        here.
+        Node newNode = new Node(value); // We can create Node objects here.
         if (_head == null)
         {
             _head = newNode;
@@ -812,13 +792,10 @@ Console.WriteLine(y.ToUpper()); // This works now. Output: HELLO</code></pre>
 MyLinkedList&lt;int&gt; list = new MyLinkedList&lt;int&gt;();
 list.Add(1);
 list.Add(2);
-// The following line would cause a compiler error because the Node
-class
+// The following line would cause a compiler error because the Node class
 // is private and nested inside MyLinkedList.
-// MyLinkedList&lt;int&gt;.Node myNode = new MyLinkedList&lt;int&gt;.Node(3); //</code></pre>
+// MyLinkedList&lt;int&gt;.Node myNode = new MyLinkedList&lt;int&gt;.Node(3); // ERROR! Inaccessible.</code></pre>
     </div>
-  
-<p>ERROR! Inaccessible.</p>
 
       </article>
 
@@ -835,7 +812,7 @@ class
       </div>
 
       <!-- Bottom Navigation Prev / Next -->
-      <nav class="bottom-nav">
+      <nav class="bottom-nav" aria-label="Section navigation">
         
     <a href="section-17.html" class="nav-card prev">
       <span class="nav-direction">&larr; Previous Section</span>
@@ -858,12 +835,12 @@ class
     </main>
 
     <!-- Right Table of Contents (TOC) -->
-    <aside class="docs-toc">
+    <aside class="docs-toc" aria-label="On This Page">
       <div class="toc-title">On This Page</div>
       <ul class="toc-list">
         
       <li class="toc-item ">
-        <a href="#sec-18-lec-1-methods-and-pattern" class="toc-link">Methods and Pattern</a>
+        <a href="#sec-18-lec-1-methods-and-pattern" class="toc-link">Extension Methods &amp; Pattern Matching</a>
       </li>
     
       <li class="toc-item ">
@@ -879,7 +856,7 @@ class
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-18-lec-2-extension-methods-when-to-use-it" class="toc-link">When to Use It: &amp; Real-World Exampl</a>
+        <a href="#sec-18-lec-2-extension-methods-when-to-use-it" class="toc-link">When to Use It &amp; Real-World Examples</a>
       </li>
     
       <li class="toc-item toc-sub-item">
@@ -911,7 +888,7 @@ class
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-18-lec-4-implicitly-typed-variables-var-rules" class="toc-link">Rules: and Best Practices</a>
+        <a href="#sec-18-lec-4-implicitly-typed-variables-var-rules" class="toc-link">Rules and Best Practices</a>
       </li>
     
       <li class="toc-item ">

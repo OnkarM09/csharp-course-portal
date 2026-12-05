@@ -19,7 +19,7 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
       </button>
       <button class="sidebar-toggle-btn" id="sidebarToggleBtn" title="Toggle Sidebar (Collapse/Expand)" aria-label="Toggle Sidebar" aria-expanded="true">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
         <span class="sidebar-toggle-text">&laquo; Collapse</span>
       </button>
       <a href="../index.html" class="brand-link">
@@ -42,7 +42,7 @@
       </button>
 
       <button class="theme-toggle-btn" aria-label="Toggle dark/light theme">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg>
       </button>
     </div>
   </header>
@@ -57,7 +57,7 @@
       <div class="sidebar-top-bar">
         <span class="sidebar-top-title">Course Outline</span>
         <button class="sidebar-close-btn mobile-only-btn" id="sidebarCloseBtn" title="Close Sidebar" aria-label="Close navigation sidebar">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
           <span>Close</span>
         </button>
       </div>
@@ -417,7 +417,7 @@
 
       <!-- Floating Expand Button when Sidebar is Collapsed -->
       <button class="expand-sidebar-pill" id="expandSidebarPill" title="Expand Sidebar">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
         <span>&raquo; Expand Sidebar</span>
       </button>
 
@@ -453,18 +453,18 @@
         
     <h2 id="sec-17-lec-1-what-is-null">Lecture 1: What is null</h2>
     <h3 id="sec-17-lec-1-what-is-null-introduction">Introduction</h3>
-<p>In C#, null is a special literal that represents the absence of a value. It is used with reference types (like string, object, or any class instance) to signify that a variable does not point to any object in memory on the heap. It means the reference is empty or non-existent.</p>
-<p>By default, any variable of a reference type that has not been assigned an object is initialized to null. NET programming.</p>
-    <h3 id="sec-17-lec-1-what-is-null-how-it-works">How It Works</h3>
-<p>The NullReferenceException The danger of null is that it leads to the dreaded NullReferenceException. This exception occurs at run-time when you try to access a member (a method, property, or field) on a variable that is currently null. You are essentially trying to press a button on a remote control that doesn't exist. The C# compiler cannot always detect this situation, so the program compiles fine but crashes when it runs.</p>
+<p>In C#, <strong><code>null</code></strong> is a special literal that represents the <strong>absence of a value</strong>. It is used with <strong>reference types</strong> (like <code>string</code>, <code>object</code>, or any class instance) to signify that a variable does not point to any object in memory on the heap. It means the reference is empty or non-existent.</p>
+<p>By default, any variable of a reference type that has not been assigned an object is initialized to <code>null</code>. Understanding how to handle <code>null</code> is one of the most critical skills for a C# developer, as it is the source of the most common run-time error in <strong>.NET programming</strong>.</p>
+    <h3 id="sec-17-lec-1-what-is-null-how-it-works">How It Works: The NullReferenceException</h3>
+<p>The danger of <code>null</code> is that it leads to the dreaded <strong><code>NullReferenceException</code></strong>. This exception occurs at run-time when you try to access a member (a method, property, or field) on a variable that is currently <code>null</code>. You are essentially trying to press a button on a remote control that doesn't exist. The C# compiler cannot always detect this situation, so the program compiles fine but crashes when it runs.</p>
     <h3 id="sec-17-lec-1-what-is-null-example">Example</h3>
-<p>Let's look at a simple scenario that causes this error. C#</p>
+<p>Let's look at a simple scenario that causes this error.</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -475,12 +475,10 @@
         // 'name' is a reference type (string). We explicitly set it to null.
         // This is the same as if it were an uninitialized class field.
         string name = null;
-        // This line looks fine to the compiler. It only knows that 'name' is a
-        string,
+        // This line looks fine to the compiler. It only knows that 'name' is a string,
         // and strings have a 'Length' property.
         Console.WriteLine(&quot;The length of the name is: &quot; + name.Length);
-        // When this code runs, the .NET runtime tries to find the object that
-        'name'
+        // When this code runs, the .NET runtime tries to find the object that 'name'
         // points to. Since it points to nothing (null), the program cannot
         // get a 'Length' property from nothing, and it crashes immediately
         // by throwing a NullReferenceException.
@@ -488,17 +486,19 @@
 }</code></pre>
     </div>
   
-<p>Best Practices &amp; Interview Perspective Defensive Programming: The key to avoiding this exception is &quot;defensive programming.&quot; Before you use an object, especially one coming from a method parameter or a class field, always consider checking if it's null. C#</p>
+    <h4>Best Practices &amp; Interview Perspective</h4>
+<p><strong>Defensive Programming:</strong> The key to avoiding this exception is <strong>&quot;defensive programming.&quot;</strong> Before you use an object, especially one coming from a method parameter or a class field, always consider checking if it's <code>null</code>.</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
-      <pre><code class="language-csharp">{
+      <pre><code class="language-csharp">if (name != null)
+{
     Console.WriteLine(name.Length);
 }
 else
@@ -507,22 +507,30 @@ else
 }</code></pre>
     </div>
   
-    <ul>
-      <li><strong>Question:</strong> &quot;What is a NullReferenceException and what causes it?&quot;</li>
-      <li><strong>Ideal Answer:</strong> &quot;A NullReferenceException is a run-time error that occurs when you try to access a member—like a method or property—on a variable that holds a null reference. It means the variable isn't pointing to an actual object instance in memory, so the operation cannot be performed.&quot;</li>
-    </ul>
+    <div class="callout callout-tip">
+      <div class="callout-header">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5"></path></svg>
+        <span>Interview Perspective</span>
+      </div>
+      <div class="callout-content">
+        <ul>
+          <li><strong>Question:</strong> &quot;What is a <code>NullReferenceException</code> and what causes it?&quot;</li>
+          <li><strong>Ideal Answer:</strong> &quot;A <strong><code>NullReferenceException</code></strong> is a run-time error that occurs when you try to access a member&mdash;like a method or property&mdash;on a variable that holds a <strong><code>null</code> reference</strong>. It means the variable isn't pointing to an actual object instance in memory, so the operation cannot be performed.&quot;</li>
+        </ul>
+      </div>
+    </div>
 
     <h2 id="sec-17-lec-2-nullable-types">Lecture 2: Nullable Types</h2>
     <h3 id="sec-17-lec-2-nullable-types-introduction">Introduction</h3>
-<p>) cannot be null. This is because they are not references; a variable of a value type always contains the value itself. An int variable always contains a number, even if it's just 0.</p>
-<p>&quot; For example, in a database, a Price or DateOfBirth column might allow NULL values. To represent this in C#, the language provides nullable value types.</p>
-    <h3 id="sec-17-lec-2-nullable-types-how-it-works">How It Works</h3>
-<p>The ? Syntax and Nullable&lt;T&gt; You make a value type nullable by adding a question mark (?) after its name.</p>
-    <h3 id="sec-17-lec-2-nullable-types-syntax">Syntax: int?, double?, bool?</h3>
-<p>This shorthand is an alias for a special generic struct called System.Nullable&lt;T&gt;. So, int? is just a cleaner way of writing Nullable&lt;int&gt;. This struct wraps your value type and adds two important properties:</p>
+<p>By default, <strong>value types</strong> (<code>int</code>, <code>double</code>, <code>bool</code>, <code>struct</code>, etc.) <strong>cannot be <code>null</code></strong>. This is because they are not references; a variable of a value type always contains the value itself. An <code>int</code> variable always contains a number, even if it's just <code>0</code>.</p>
+<p>However, there are many real-world scenarios where a value type might logically be &quot;missing&quot; or &quot;undefined.&quot; For example, in a database, a <code>Price</code> or <code>DateOfBirth</code> column might allow <code>NULL</code> values. To represent this in C#, the language provides <strong>nullable value types</strong>.</p>
+    <h3 id="sec-17-lec-2-nullable-types-how-it-works">How It Works: The <code>?</code> Syntax and <code>Nullable&lt;T&gt;</code></h3>
+<p>You make a value type nullable by adding a <strong>question mark (<code>?</code>)</strong> after its name.</p>
+    <h4 id="sec-17-lec-2-nullable-types-syntax">Syntax: <code>int?</code>, <code>double?</code>, <code>bool?</code></h4>
+<p>This shorthand is an alias for a special generic struct called <strong><code>System.Nullable&lt;T&gt;</code></strong>. So, <code>int?</code> is just a cleaner way of writing <code>Nullable&lt;int&gt;</code>. This struct wraps your value type and adds <strong>two important properties</strong>:</p>
     <ol>
-      <li><strong>HasValue:</strong> A bool property that is true if the variable holds an actual value and false if it is null.</li>
-      <li><strong>Value:</strong> A property of type T that gets the underlying value. You should only access this property after checking that HasValue is true, otherwise you will get an InvalidOperationException.</li>
+      <li><strong><code>HasValue</code>:</strong> A <code>bool</code> property that is <code>true</code> if the variable holds an <strong>actual value</strong> and <code>false</code> if it is <code>null</code>.</li>
+      <li><strong><code>Value</code>:</strong> A property of type <code>T</code> that gets the <strong>underlying value</strong>. You should only access this property after checking that <code>HasValue</code> is <code>true</code>, otherwise you will get an <strong><code>InvalidOperationException</code></strong>.</li>
     </ol>
     <h3 id="sec-17-lec-2-nullable-types-example">Example</h3>
 
@@ -530,7 +538,7 @@ else
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -566,28 +574,34 @@ public class Program
     </div>
   
     <h3 id="sec-17-lec-2-nullable-types-output">Output</h3>
-<p>Rating provided: 5 No rating was provided.</p>
+    <div class="code-block-container">
+      <div class="code-header">
+        <span class="code-lang-label">Output</span>
+      </div>
+      <pre><code class="language-plaintext">Rating provided: 5
+No rating was provided.</code></pre>
+    </div>
 
     <h2 id="sec-17-lec-3-null-coalescing-operator">Lecture 3: Null Coalescing Operator (??)</h2>
     <h3 id="sec-17-lec-3-null-coalescing-operator-introduction">Introduction</h3>
-<p>The null coalescing operator ?? is a concise binary operator used to provide a default value for a nullable type or a reference type if it is null. It's a clean and highly readable shortcut for a common type of if check.</p>
+<p>The <strong>null coalescing operator <code>??</code></strong> is a concise binary operator used to provide a <strong>default value</strong> for a nullable type or a reference type if it is <code>null</code>. It's a clean and highly readable shortcut for a common type of <code>if</code> check.</p>
     <h3 id="sec-17-lec-3-null-coalescing-operator-how-it-works">How It Works</h3>
-<p>The operator works on two operands: A ?? B</p>
+<p>The operator works on two operands: <strong><code>A ?? B</code></strong>.</p>
     <ol>
-      <li>It evaluates the left-hand operand (A).</li>
-      <li>If A is not null, the expression returns the value of A.</li>
-      <li>If A is null, the expression returns the value of the right-hand operand (B).</li>
+      <li>It evaluates the <strong>left-hand operand (<code>A</code>)</strong>.</li>
+      <li>If <code>A</code> is <strong>not <code>null</code></strong>, the expression returns the value of <code>A</code>.</li>
+      <li>If <code>A</code> <strong>is <code>null</code></strong>, the expression returns the value of the <strong>right-hand operand (<code>B</code>)</strong>.</li>
     </ol>
     <h3 id="sec-17-lec-3-null-coalescing-operator-when-to-use-it">When to Use It</h3>
-<p>Use this operator whenever you want to use a variable's value but fall back to a default value if the variable is null. It makes your code much shorter and more expressive.</p>
+<p>Use this operator whenever you want to use a variable's value but <strong>fall back to a default value</strong> if the variable is <code>null</code>. It makes your code much shorter and more expressive.</p>
     <h3 id="sec-17-lec-3-null-coalescing-operator-example">Example</h3>
-<p>Let's say we want to get a user's nickname to display, but if they haven't set one, we should use their full name as a fallback. C#</p>
+<p>Let's say we want to get a user's nickname to display, but if they haven't set one, we should use their <strong>full name as a fallback</strong>.</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -599,52 +613,43 @@ public class Program
 // --- In your Main method ---
 User user1 = new User { FullName = &quot;John Doe&quot;, Nickname = &quot;Johnny&quot; };
 User user2 = new User { FullName = &quot;Jane Smith&quot;, Nickname = null };
-// The old way using an if statement:
-string displayName1;</code></pre>
-    </div>
-  
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
+// The old way using an if statement:
+string displayName1;
+if (user1.Nickname != null)
+{
     displayName1 = user1.Nickname;
 }
 else
 {
     displayName1 = user1.FullName;
 }
-Console.WriteLine($&quot;Welcome, {displayName1}&quot;); // Output: Welcome,
-Johnny
+Console.WriteLine($&quot;Welcome, {displayName1}&quot;); // Output: Welcome, Johnny
+
 // The modern, concise way using the ?? operator:
 string displayName2 = user2.Nickname ?? user2.FullName;
-Console.WriteLine($&quot;Welcome, {displayName2}&quot;); // Output: Welcome, Jane
-Smith</code></pre>
+Console.WriteLine($&quot;Welcome, {displayName2}&quot;); // Output: Welcome, Jane Smith</code></pre>
     </div>
   
 
     <h2 id="sec-17-lec-4-null-propagation-operator">Lecture 4: Null Propagation Operator (?.)</h2>
     <h3 id="sec-17-lec-4-null-propagation-operator-introduction">Introduction</h3>
-<p>The null propagation operator ?. (also known as the null-conditional operator) is a modern C# feature designed to make navigating object chains with potential null values much safer and more concise. It helps you avoid writing deeply nested if statements just to check for null at each step.</p>
+<p>The <strong>null propagation operator <code>?.</code></strong> (also known as the <strong>null-conditional operator</strong>) is a modern C# feature designed to make navigating object chains with potential <code>null</code> values much <strong>safer and more concise</strong>. It helps you avoid writing deeply nested <code>if</code> statements just to check for <code>null</code> at each step.</p>
     <h3 id="sec-17-lec-4-null-propagation-operator-how-it-works">How It Works</h3>
-<p>When you use ?. to access a member (a property or method), C# first checks if the object on the left of the ?. is null.</p>
+<p>When you use <code>?.</code> to access a member (a property or method), C# first checks if the object on the left of the <code>?.</code> is <code>null</code>.</p>
     <ul>
-      <li>If it is null, the entire expression immediately short-circuits and returns null. It never attempts to access the member on the right, thus avoiding a NullReferenceException.</li>
-      <li>If it is not null, it proceeds to access the member as usual. This operator can be chained. If any part of the chain A?.B?.C is null, the entire expression gracefully evaluates to null. There is also a version for accessing indexers, called the null-conditional indexer (?[]).</li>
+      <li>If it <strong>is <code>null</code></strong>, the entire expression immediately <strong>short-circuits and returns <code>null</code></strong>. It never attempts to access the member on the right, thus avoiding a <code>NullReferenceException</code>.</li>
+      <li>If it is <strong>not <code>null</code></strong>, it proceeds to access the member as usual.</li>
     </ul>
+<p>This operator can be <strong>chained</strong>. If any part of the chain <code>A?.B?.C</code> is <code>null</code>, the entire expression gracefully evaluates to <code>null</code>. There is also a version for accessing indexers, called the <strong>null-conditional indexer (<code>?[]</code>)</strong>.</p>
     <h3 id="sec-17-lec-4-null-propagation-operator-example">Example</h3>
-<p>Consider a common scenario where you need to get a customer's postal code. The customer might be null, or their address might be null. C#</p>
+<p>Consider a common scenario where you need to get a customer's postal code. The <code>customer</code> might be <code>null</code>, or their <code>ShippingAddress</code> might be <code>null</code>.</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -659,7 +664,9 @@ public class Program
             ShippingAddress = new Address { PostalCode = &quot;501505&quot; }
         };
         Customer customerWithoutAddress = new Customer
-        { ShippingAddress = null };
+        {
+            ShippingAddress = null
+        };
         Customer nullCustomer = null;
         // --- The Old Way: Nested if checks (&quot;pyramid of doom&quot;) ---
         if (customerWithAddress != null)
@@ -672,16 +679,12 @@ public class Program
         // --- The Modern, Safe, and Concise Way ---
         // Using the null propagation operator.
         string postal1 = customerWithAddress?.ShippingAddress?.PostalCode;
-        string postal2 =
-        customerWithoutAddress?.ShippingAddress?.PostalCode;
+        string postal2 = customerWithoutAddress?.ShippingAddress?.PostalCode;
         string postal3 = nullCustomer?.ShippingAddress?.PostalCode;
         // We can use the null coalescing operator to provide a default.
-        Console.WriteLine($&quot;Postal Code 1: {postal1 ?? &quot;Not Found&quot;}&quot;); //
-        Output: 501505
-        Console.WriteLine($&quot;Postal Code 2: {postal2 ?? &quot;Not Found&quot;}&quot;); //
-        Output: Not Found
-        Console.WriteLine($&quot;Postal Code 3: {postal3 ?? &quot;Not Found&quot;}&quot;); //
-        Output: Not Found
+        Console.WriteLine($&quot;Postal Code 1: {postal1 ?? &quot;Not Found&quot;}&quot;); // Output: 501505
+        Console.WriteLine($&quot;Postal Code 2: {postal2 ?? &quot;Not Found&quot;}&quot;); // Output: Not Found
+        Console.WriteLine($&quot;Postal Code 3: {postal3 ?? &quot;Not Found&quot;}&quot;); // Output: Not Found
     }
 }</code></pre>
     </div>
@@ -697,14 +700,17 @@ public class Program
       </div>
       <div class="callout-content">
         <ul>
-      <li><strong>null is for Reference Types:</strong> Remember that null means a reference variable points to nothing. Value types cannot be null unless you explicitly make them nullable.</li>
-      <li>NullReferenceException is The Developer's Responsibility: This was famously called the &quot;billion-dollar mistake&quot; by its inventor. Modern C# features are designed to help you avoid it. Always be defensive and check for null, especially with data from external sources.</li>
-      <li>Use Nullable Types (int?, bool?) for Optional Values: When a value type logically might not have a value (e.g., data from a database that can be NULL, an optional survey answer), use a nullable type. Always check the .HasValue property before accessing the .Value property to avoid an InvalidOperationException.</li>
-      <li>Prefer ?? and ?. for Conciseness and Safety: These operators are not just shortcuts; they lead to significantly cleaner, more readable, and safer code than manual if (x != null) checks. Embrace them in all modern C# code. They are a sign of a developer who knows the language well.</li>
-      <li>Nullable Reference Types (Advanced Interview Point): In C# 8.0 and later, you can enable a project-level feature called &quot;Nullable Reference Types.&quot; When enabled, the compiler's behavior flips:</li>
-      <li>A standard string variable is considered non-nullable and the compiler will warn you if you try to assign null to it.</li>
-      <li>To declare a reference type that is allowed to be null, you must use the ? syntax, just like with value types: string?.</li>
-      <li><strong>Why it matters:</strong> This feature helps you eliminate NullReferenceException errors at compile-time instead of waiting for them to crash your program at run-time. Mentioning your awareness of this modern feature demonstrates that you are up-to- date with C# best practices for writing robust code.</li>
+      <li><strong><code>null</code> is for Reference Types:</strong> Remember that <code>null</code> means a reference variable points to nothing. <strong>Value types cannot be <code>null</code></strong> unless you explicitly make them nullable.</li>
+      <li><strong><code>NullReferenceException</code> is The Developer's Responsibility:</strong> This was famously called the &quot;billion-dollar mistake&quot; by its inventor. Modern C# features are designed to help you avoid it. Always be <strong>defensive and check for <code>null</code></strong>, especially with data from external sources.</li>
+      <li><strong>Use Nullable Types (<code>int?</code>, <code>bool?</code>) for Optional Values:</strong> When a value type logically might not have a value (e.g., data from a database that can be <code>NULL</code>, an optional survey answer), use a nullable type. Always check the <strong><code>.HasValue</code> property</strong> before accessing the <code>.Value</code> property to avoid an <code>InvalidOperationException</code>.</li>
+      <li><strong>Prefer <code>??</code> and <code>?.</code> for Conciseness and Safety:</strong> These operators are not just shortcuts; they lead to significantly cleaner, more readable, and safer code than manual <code>if (x != null)</code> checks. Embrace them in all modern C# code. They are a sign of a developer who knows the language well.</li>
+      <li><strong>Nullable Reference Types (Advanced Interview Point):</strong> In C# 8.0 and later, you can enable a project-level feature called <strong>&quot;Nullable Reference Types.&quot;</strong> When enabled, the compiler's behavior flips:
+        <ul>
+          <li>A standard <code>string</code> variable is considered <strong>non-nullable</strong> and the compiler will warn you if you try to assign <code>null</code> to it.</li>
+          <li>To declare a reference type that is allowed to be <code>null</code>, you must use the <code>?</code> syntax, just like with value types: <strong><code>string?</code></strong>.</li>
+          <li><strong>Why it matters:</strong> This feature helps you eliminate <code>NullReferenceException</code> errors at <strong>compile-time</strong> instead of waiting for them to crash your program at run-time. Mentioning your awareness of this modern feature demonstrates that you are up-to-date with C# best practices for writing robust code.</li>
+        </ul>
+      </li>
     </ul>
 
       </div>
@@ -725,7 +731,7 @@ public class Program
       </div>
 
       <!-- Bottom Navigation Prev / Next -->
-      <nav class="bottom-nav">
+      <nav class="bottom-nav" aria-label="Section navigation">
         
     <a href="section-16.html" class="nav-card prev">
       <span class="nav-direction">&larr; Previous Section</span>
@@ -748,7 +754,7 @@ public class Program
     </main>
 
     <!-- Right Table of Contents (TOC) -->
-    <aside class="docs-toc">
+    <aside class="docs-toc" aria-label="On This Page">
       <div class="toc-title">On This Page</div>
       <ul class="toc-list">
         

@@ -19,7 +19,7 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
       </button>
       <button class="sidebar-toggle-btn" id="sidebarToggleBtn" title="Toggle Sidebar (Collapse/Expand)" aria-label="Toggle Sidebar" aria-expanded="true">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
         <span class="sidebar-toggle-text">&laquo; Collapse</span>
       </button>
       <a href="../index.html" class="brand-link">
@@ -42,7 +42,7 @@
       </button>
 
       <button class="theme-toggle-btn" aria-label="Toggle dark/light theme">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg>
       </button>
     </div>
   </header>
@@ -57,7 +57,7 @@
       <div class="sidebar-top-bar">
         <span class="sidebar-top-title">Course Outline</span>
         <button class="sidebar-close-btn mobile-only-btn" id="sidebarCloseBtn" title="Close Sidebar" aria-label="Close navigation sidebar">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
           <span>Close</span>
         </button>
       </div>
@@ -417,7 +417,7 @@
 
       <!-- Floating Expand Button when Sidebar is Collapsed -->
       <button class="expand-sidebar-pill" id="expandSidebarPill" title="Expand Sidebar">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
         <span>&raquo; Expand Sidebar</span>
       </button>
 
@@ -450,21 +450,20 @@
 
       <!-- Body Content -->
       <article class="docs-content">
-        
-    <h2 id="sec-5-lec-1-introduction-to-fields">Lecture 1: Introduction to Fields</h2>
+<h2 id="sec-5-lec-1-introduction-to-fields">Lecture 1: Introduction to Fields</h2>
     <h3 id="sec-5-lec-1-introduction-to-fields-introduction">Introduction</h3>
-<p>In Object-Oriented Programming, fields are variables declared directly inside a class. They are the fundamental building blocks for storing data and represent the state, or attributes, of an object. If a class is a blueprint for a Student, the fields would be the lines on that blueprint for name, studentId, and dateOfBirth. Every object created from the class gets its own copy of these fields to store its unique state.</p>
-    <h3 id="sec-5-lec-1-introduction-to-fields-how-it-works">How It Works</h3>
-<p>Memory Allocation and Object Isolation This is a critical concept. NET runtime allocates a block of memory on a region called the heap. This block is sized to hold all of the instance fields defined in that object's class.</p>
-<p>The most important takeaway is that each object gets its own, separate block of memory. This ensures that objects are isolated from one another. Modifying the state (the field values) of one object has no effect on the state of another object of the same class.</p>
-    <h3 id="sec-5-lec-1-introduction-to-fields-example">Example: 1: Demonstrating Object Isolation</h3>
-<p>This example proves that two objects have separate memory for their fields. C#</p>
+<p>In Object-Oriented Programming, <strong>fields</strong> are variables declared directly inside a class. They are the fundamental building blocks for <strong>storing data</strong> and represent the <strong>state, or attributes</strong>, of an object. If a class is a blueprint for a <code>Student</code>, the fields would be the lines on that blueprint for <code>name</code>, <code>studentId</code>, and <code>dateOfBirth</code>. Every object created from the class gets its own copy of these fields to store its unique state.</p>
+    <h3 id="sec-5-lec-1-introduction-to-fields-how-it-works">How It Works: Memory Allocation and Object Isolation</h3>
+<p>This is a critical concept. When you create an object using the <code>new</code> keyword, the <strong>.NET runtime</strong> allocates a block of memory on a region called the <strong>heap</strong>. This block is sized to hold all of the <strong>instance fields</strong> defined in that object's class.</p>
+<p>The most important takeaway is that <strong>each object gets its own, separate block of memory</strong>. This ensures that <strong>objects are isolated</strong> from one another. Modifying the state (the field values) of one object has <strong>no effect on the state of another object</strong> of the same class.</p>
+    <h3 id="sec-5-lec-1-introduction-to-fields-example">Example 1: Demonstrating Object Isolation</h3>
+<p>This example proves that two objects have <strong>separate memory</strong> for their fields.</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -475,44 +474,48 @@
     public int studentId;
     public string name;
 }
+
 public class Program
 {
     public static void Main(string[] args)
     {
-        // Create the first Student object. A block of memory is allocated on
-        the heap for it.
+        // Create the first Student object.
+        // A block of memory is allocated on the heap for it.
         Student student1 = new Student();
         student1.studentId = 101;
         student1.name = &quot;Alice&quot;;
+
         // Create a second, completely separate Student object.
         // A NEW block of memory is allocated on the heap for this one.
         Student student2 = new Student();
         student2.studentId = 102;
         student2.name = &quot;Bob&quot;;
-        Console.WriteLine($&quot;Student 1 Info: ID={student1.studentId},Name={student1.name}&quot;);
-        Console.WriteLine($&quot;Student 2 Info: ID={student2.studentId},Name={student2.name}&quot;);
+
+        Console.WriteLine($&quot;Student 1 Info: ID={student1.studentId}, Name={student1.name}&quot;);
+        Console.WriteLine($&quot;Student 2 Info: ID={student2.studentId}, Name={student2.name}&quot;);
+
         // Now, let's change the name of the first student.
         student1.name = &quot;Alicia&quot;;
         Console.WriteLine(&quot;\n--- Changed student1's name ---&quot;);
-        // The change only affects the first object because they have separate
-        memory.
-        Console.WriteLine($&quot;Student 1 Info: ID={student1.studentId},
-        Name={student1.name}&quot;); // Name is now Alicia
-        Console.WriteLine($&quot;Student 2 Info: ID={student2.studentId},
-        Name={student2.name}&quot;); // Name is still Bob
+
+        // The change only affects the first object because they have separate memory.
+        // Name is now Alicia; student2.name is still Bob
+        Console.WriteLine(
+            $&quot;Student 1 Info: ID={student1.studentId}, Name={student1.name}&quot;);
+        Console.WriteLine(
+            $&quot;Student 2 Info: ID={student2.studentId}, Name={student2.name}&quot;);
     }
 }</code></pre>
     </div>
-  
-    <h3 id="sec-5-lec-1-introduction-to-fields-how-it-works">How It Works: Copying Object References</h3>
-<p>A class is a reference type. This means the variable (student1) does not hold the object itself, but rather the memory address (a reference) to the object on the heap. When you assign one object variable to another, you are only copying this memory address.</p>
-    <h3 id="sec-5-lec-1-introduction-to-fields-example">Example: 2: Demonstrating Reference Sharing</h3>
+    <h3 id="sec-5-lec-1-introduction-to-fields-how-it-works-2">How It Works: Copying Object References</h3>
+<p>A class is a <strong>reference type</strong>. This means the variable (<code>student1</code>) does not hold the object itself, but rather the <strong>memory address (a reference)</strong> to the object on the heap. When you assign one object variable to another, you are <strong>only copying this memory address</strong>.</p>
+    <h3 id="sec-5-lec-1-introduction-to-fields-example-2">Example 2: Demonstrating Reference Sharing</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -521,155 +524,158 @@ public class Program
     // studentA holds a reference to a new Student object in memory.
     Student studentA = new Student();
     studentA.name = &quot;Charles&quot;;
-    // studentB is created, and the REFERENCE from studentA is copied into
-    it.
+
+    // studentB is created, and the REFERENCE from studentA is copied into it.
     // Both variables now point to the EXACT SAME object on the heap.
     Student studentB = studentA;
-    Console.WriteLine($&quot;Student A's Name: {studentA.name}&quot;); // Output:
-    Charles
-    Console.WriteLine($&quot;Student B's Name: {studentB.name}&quot;); // Output:
-    Charles
+    Console.WriteLine($&quot;Student A's Name: {studentA.name}&quot;); // Output: Charles
+    Console.WriteLine($&quot;Student B's Name: {studentB.name}&quot;); // Output: Charles
+
     // Let's change the name using the studentB reference.
     studentB.name = &quot;Charlie&quot;;
     Console.WriteLine(&quot;\n--- Changed name via studentB ---&quot;);
-    // Because they both point to the same object, the change is visible
-    through studentA.
-    Console.WriteLine($&quot;Student A's Name: {studentA.name}&quot;); // Output:
-    Charlie
+
+    // Because they both point to the same object, the change is visible through studentA.
+    Console.WriteLine($&quot;Student A's Name: {studentA.name}&quot;); // Output: Charlie
 }</code></pre>
     </div>
-  
 
     <div class="callout callout-tip">
       <div class="callout-header">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5"></path></svg>
         <span>Best Practice &amp; Architecture Tip</span>
-        
       </div>
       <div class="callout-content">
-          <p>You must be able to clearly explain the difference between the two scenarios</p>
-  <p>above.</p>
-<ul>
-  <li>Question: &quot;What is the difference between creating two new objects versus</li>
-</ul>
-  <p>assigning one object variable to another?&quot;</p>
-<ul>
-  <li>Ideal Answer: &quot;Creating two objects with new allocates two separate blocks</li>
-</ul>
-  <p>of memory on the heap, making them independent. Assigning one object</p>
-  <p>variable to another does not create a new object; it only copies the memory</p>
-  <p>reference. As a result, both variables point to the same single object, and a</p>
-  <p>change made through one variable is visible through the other.&quot;</p>
-
+        <p>You must be able to clearly explain the difference between the two scenarios above.</p>
+  <ul>
+    <li><strong>Question:</strong> &quot;What is the difference between creating two new objects versus assigning one object variable to another?&quot;</li>
+    <li><strong>Ideal Answer:</strong> &quot;Creating two objects with <code>new</code> allocates <strong>two separate blocks of memory on the heap</strong>, making them independent. Assigning one object variable to another does not create a new object; it only <strong>copies the memory reference</strong>. As a result, both variables point to the <strong>same single object</strong>, and a change made through one variable is visible through the other.&quot;</li>
+  </ul>
       </div>
     </div>
-  
 
     <h2 id="sec-5-lec-2-access-modifiers-for-fields">Lecture 2: Access Modifiers for Fields</h2>
     <h3 id="sec-5-lec-2-access-modifiers-for-fields-introduction">Introduction</h3>
-<p>Access modifiers are keywords that define the visibility of a class member. They are the core mechanism for enforcing encapsulation, which dictates that an object's internal data should be protected from direct, uncontrolled external access. The golden rule is to make your fields as private as possible. List and Explanation of Access Modifiers</p>
+<p><strong>Access modifiers</strong> are keywords that define the <strong>visibility of a class member</strong>. They are the core mechanism for enforcing <strong>encapsulation</strong>, which dictates that an object's internal data should be protected from direct, uncontrolled external access. The golden rule is to make your fields as <strong><code>private</code> as possible</strong>.</p>
+<p><strong>List and Explanation of Access Modifiers:</strong></p>
     <ul>
-      <li>public</li>
-      <li><strong>Accessibility:</strong> Can be accessed from anywhere.</li>
-      <li><strong>When to Use:</strong> Almost never for fields. Making a field public breaks encapsulation entirely. It's only used for constants or in simple Data Transfer Objects (DTOs).</li>
-      <li>private</li>
-      <li><strong>Accessibility:</strong> Can only be accessed by code within the same class. This is the default modifier if you don't specify one.</li>
-      <li><strong>When to Use:</strong> This should be your default choice for all fields. It is the cornerstone of encapsulation. It forces all interaction with the data to go through public methods or properties.</li>
-      <li>protected</li>
-      <li><strong>Accessibility:</strong> Can be accessed within the containing class and by any derived (child) classes, even if those child classes are in a different project.</li>
-      <li><strong>When to Use:</strong> When designing a class to be inherited, and you want to give child classes direct access to certain helper fields or data.</li>
-      <li>internal</li>
-      <li><strong>Accessibility:</strong> Can be accessed from any code within the same project (assembly).</li>
-      <li><strong>When to Use:</strong> For utility classes or helper fields that need to be shared within a project but should not be part of its public API.</li>
-      <li>protected internal</li>
-      <li><strong>Accessibility:</strong> A combination of protected OR internal. Can be accessed by any code in the same project, OR by derived classes in any other project.</li>
-      <li>private protected</li>
-      <li><strong>Accessibility:</strong> A combination of private AND protected. The field can be accessed only by derived classes that are declared in the same project (assembly). Interview Perspective</li>
-      <li><strong>Question:</strong> &quot;Explain the difference between protected and private protected.&quot;</li>
-      <li><strong>Ideal Answer:</strong> &quot;protected allows access by any derived class, regardless of which project it's in. private protected is more restrictive; it allows access only by derived classes that are located within the same project as the base class.&quot;</li>
+      <li><code>public</code>
+        <ul>
+          <li><strong>Accessibility:</strong> Can be accessed from <strong>anywhere</strong>.</li>
+          <li><strong>When to Use:</strong> Almost never for fields. Making a field <code>public</code> <strong>breaks encapsulation</strong> entirely. It's only used for constants or in simple Data Transfer Objects (DTOs).</li>
+        </ul>
+      </li>
+      <li><code>private</code>
+        <ul>
+          <li><strong>Accessibility:</strong> Can only be accessed by code <strong>within the same class</strong>. This is the <strong>default modifier</strong> if you don't specify one.</li>
+          <li><strong>When to Use:</strong> This should be your <strong>default choice for all fields</strong>. It is the cornerstone of encapsulation, forcing all interaction with the data to go through public methods or properties.</li>
+        </ul>
+      </li>
+      <li><code>protected</code>
+        <ul>
+          <li><strong>Accessibility:</strong> Can be accessed within the containing class and by any <strong>derived (child) classes</strong>, even if those child classes are in a different project.</li>
+          <li><strong>When to Use:</strong> When designing a class to be inherited, and you want to give child classes direct access to certain helper fields or data.</li>
+        </ul>
+      </li>
+      <li><code>internal</code>
+        <ul>
+          <li><strong>Accessibility:</strong> Can be accessed from any code within the <strong>same project (assembly)</strong>.</li>
+          <li><strong>When to Use:</strong> For utility classes or helper fields that need to be shared within a project but should not be part of its public API.</li>
+        </ul>
+      </li>
+      <li><code>protected internal</code>
+        <ul>
+          <li><strong>Accessibility:</strong> A combination of <strong><code>protected</code> OR <code>internal</code></strong>. Can be accessed by any code in the same project, OR by derived classes in any other project.</li>
+        </ul>
+      </li>
+      <li><code>private protected</code>
+        <ul>
+          <li><strong>Accessibility:</strong> A combination of <strong><code>private</code> AND <code>protected</code></strong>. The field can be accessed only by <strong>derived classes</strong> that are declared in the <strong>same project (assembly)</strong>.</li>
+        </ul>
+      </li>
     </ul>
+
+    <div class="callout callout-tip">
+      <div class="callout-header">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5"></path></svg>
+        <span>Best Practice &amp; Architecture Tip</span>
+      </div>
+      <div class="callout-content">
+        <ul>
+    <li><strong>Question:</strong> &quot;Explain the difference between <code>protected</code> and <code>private protected</code>.&quot;</li>
+    <li><strong>Ideal Answer:</strong> &quot;<code>protected</code> allows access by <strong>any derived class</strong>, regardless of which project it's in. <code>private protected</code> is more restrictive; it allows access only by derived classes that are located <strong>within the same project (assembly)</strong> as the base class.&quot;</li>
+  </ul>
+      </div>
+    </div>
 
     <h2 id="sec-5-lec-3-static-fields">Lecture 3: Static Fields</h2>
     <h3 id="sec-5-lec-3-static-fields-introduction">Introduction</h3>
-<p>A static field belongs to the class itself, not to any individual object instance. No matter how many objects of the class you create, there is only one copy of the static field in memory, and it is shared by all of them.</p>
+<p>A <strong><code>static</code> field</strong> belongs to the <strong>class itself</strong>, not to any individual object instance. No matter how many objects of the class you create, there is <strong>only one copy</strong> of the static field in memory, and it is <strong>shared by all of them</strong>.</p>
     <h3 id="sec-5-lec-3-static-fields-how-it-works">How It Works: Memory</h3>
-<p>While instance fields are stored on the heap with their respective objects, a static field is stored in a special area of memory associated with the type's metadata (often on a special section of the heap called the High-Frequency Heap). It is initialized only once, before the type is first used. You access it using the ClassName.FieldName syntax.</p>
-    <h3 id="sec-5-lec-3-static-fields-when-to-use">When to Use: &amp; Real-World Examples</h3>
+<p>While instance fields are stored on the heap with their respective objects, a static field is stored in a special area of memory associated with the <strong>type's metadata</strong> (often on a special section of the heap called the <strong>High-Frequency Heap</strong>). It is initialized <strong>only once</strong>, before the type is first used. You access it using the <code>ClassName.FieldName</code> syntax.</p>
+    <h3 id="sec-5-lec-3-static-fields-when-to-use">When to Use &amp; Real-World Examples</h3>
     <ul>
       <li><strong>Counters:</strong> To keep track of how many objects of a class have been created.</li>
       <li><strong>Shared Resources:</strong> Storing a single database connection string or a logger instance that all objects of the class should share.</li>
-      <li><strong>Singleton Pattern:</strong> A design pattern where a static field holds the single instance of a class.</li>
+      <li><strong>Singleton Pattern:</strong> A design pattern where a <code>static</code> field holds the <strong>single instance</strong> of a class.</li>
     </ul>
-    <h3 id="sec-5-lec-3-static-fields-example">Example</h3>
+    <h3 id="sec-5-lec-3-static-fields-example">Example: Static Counter</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
       <pre><code class="language-csharp">public class User
 {
     public string name;
-    public static int userCount = 0; // One counter shared by ALL User
-    objects.
+    public static int userCount = 0; // One counter shared by ALL User objects.
+
     public User(string name)
     {
         this.name = name;
         userCount++; // Increment the shared static counter.
     }
 }
+
 public class Program
 {
     public static void Main(string[] args)
     {
-        Console.WriteLine($&quot;Initial user count: {User.userCount}&quot;); // Access
-        via class name
+        // Access via class name
+        Console.WriteLine($&quot;Initial user count: {User.userCount}&quot;);
+
         User user1 = new User(&quot;Alice&quot;);
         User user2 = new User(&quot;Bob&quot;);
+
         // The count is shared across all instances.
-        Console.WriteLine($&quot;User count after creating users:
-        {User.userCount}&quot;); // Output: 2
+        Console.WriteLine($&quot;User count after creating users: {User.userCount}&quot;); // Output: 2
     }
 }</code></pre>
     </div>
-  
 
     <h2 id="sec-5-lec-4-constant-fields-const">Lecture 4: Constant Fields (const)</h2>
     <h3 id="sec-5-lec-4-constant-fields-const-introduction">Introduction</h3>
-<p>A const (constant) field declares a value that can never be changed. Its value is fixed at compile-time.</p>
+<p>A <strong><code>const</code> (constant) field</strong> declares a value that <strong>can never be changed</strong>. Its value is fixed at <strong>compile-time</strong>.</p>
     <h3 id="sec-5-lec-4-constant-fields-const-how-it-works">How It Works: Compilation</h3>
-<p>The C# compiler replaces every usage of the const field in your code with its literal value directly in the Intermediate Language (IL). It's essentially a compile- time &quot;find and replace&quot; operation. For this reason, a const field is implicitly static and must be initialized at the time of declaration.</p>
-    <h3 id="sec-5-lec-4-constant-fields-const-when-to-use">When to Use: &amp; Real-World Examples</h3>
+<p>The C# compiler replaces every usage of the <code>const</code> field in your code with its <strong>literal value directly in the Intermediate Language (IL)</strong>. It's essentially a <strong>compile-time &quot;find and replace&quot;</strong> operation. For this reason, a <code>const</code> field is <strong>implicitly static</strong> and must be initialized at the time of declaration.</p>
+    <h3 id="sec-5-lec-4-constant-fields-const-when-to-use">When to Use &amp; Real-World Examples</h3>
     <ul>
-      <li><strong>Mathematical Constants:</strong> When a value is universally and eternally fixed.</li>
+      <li><strong>Mathematical Constants:</strong> When a value is universally and eternally fixed: <code>public const double PI = 3.14159;</code></li>
+      <li><strong>Physical Constants:</strong> <code>public const int SpeedOfLight = 299792458;</code></li>
+      <li><strong>Fixed Conversion Factors:</strong> <code>public const int SecondsInHour = 3600;</code></li>
+      <li><strong>Application-wide Keys:</strong> When you have a key for a dictionary or configuration that should never change: <code>public const string ApiKeyName = &quot;MyApp:ApiKey&quot;;</code></li>
     </ul>
+    <h3 id="sec-5-lec-4-constant-fields-const-example">Example: Constant Configuration</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">public const double PI = 3.14159;</code></pre>
-    </div>
-  
-    <ul>
-      <li><strong>Physical Constants:</strong> public const int SpeedOfLight = 299792458;</li>
-      <li><strong>Fixed Conversion Factors:</strong> public const int SecondsInHour = 3600;</li>
-      <li>Application-wide Keys: When you have a key for a dictionary or configuration that should never change. public const string ApiKeyName = &quot;MyApp:ApiKey&quot;;</li>
-    </ul>
-    <h3 id="sec-5-lec-4-constant-fields-const-example">Example</h3>
-
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -677,35 +683,36 @@ public class Program
 {
     public const int DefaultTimeoutSeconds = 30;
 }
+
 public class Program
 {
     public static void Main(string[] args)
     {
-        Console.WriteLine($&quot;The default timeout is{Configuration.DefaultTimeoutSeconds} seconds.&quot;);
+        Console.WriteLine(
+            $&quot;The default timeout is {Configuration.DefaultTimeoutSeconds} seconds.&quot;);
     }
 }</code></pre>
     </div>
-  
 
     <h2 id="sec-5-lec-5-readonly-fields-readonly">Lecture 5: Readonly Fields (readonly)</h2>
     <h3 id="sec-5-lec-5-readonly-fields-readonly-introduction">Introduction</h3>
-<p>A readonly field's value can only be assigned once. This assignment can happen either at its declaration or within the constructor of the same class. After the constructor finishes, the field becomes &quot;read-only&quot; and cannot be changed.</p>
+<p>A <strong><code>readonly</code> field's</strong> value can only be <strong>assigned once</strong>. This assignment can happen either at its <strong>declaration</strong> or within the <strong>constructor</strong> of the same class. After the constructor finishes, the field becomes &quot;read-only&quot; and cannot be changed.</p>
     <h3 id="sec-5-lec-5-readonly-fields-readonly-how-it-works">How It Works: Initialization</h3>
-<p>Unlike const, a readonly field's value is fixed at run-time. This is a crucial difference. It allows each instance of an object to have its own unique, immutable value that is determined when the object is created.</p>
-    <h3 id="sec-5-lec-5-readonly-fields-readonly-when-to-use">When to Use: &amp; Real-World Examples</h3>
-<p>This is perfect for per-object values that should not change after creation.</p>
+<p>Unlike <code>const</code>, a <code>readonly</code> field's value is fixed at <strong>run-time</strong>. This is a crucial difference: it allows each instance of an object to have its own <strong>unique, immutable value</strong> that is determined when the object is created.</p>
+    <h3 id="sec-5-lec-5-readonly-fields-readonly-when-to-use">When to Use &amp; Real-World Examples</h3>
+<p>This is perfect for <strong>per-object values</strong> that should not change after creation:</p>
     <ul>
-      <li><strong>Unique IDs:</strong> public readonly Guid transactionId;</li>
-      <li><strong>Creation Timestamps:</strong> public readonly DateTime creationDate;</li>
-      <li><strong>Dependency Injection:</strong> When a service is injected via the constructor and should be used for the lifetime of the object without being replaced. private readonly ILogger _logger;</li>
+      <li><strong>Unique IDs:</strong> <code>public readonly Guid transactionId;</code></li>
+      <li><strong>Creation Timestamps:</strong> <code>public readonly DateTime creationDate;</code></li>
+      <li><strong>Dependency Injection:</strong> When a service is injected via the constructor and should be used for the lifetime of the object without being replaced: <code>private readonly ILogger _logger;</code></li>
     </ul>
-    <h3 id="sec-5-lec-5-readonly-fields-readonly-example">Example</h3>
+    <h3 id="sec-5-lec-5-readonly-fields-readonly-example">Example: Readonly Fields in Constructor</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -714,70 +721,71 @@ public class Program
     public readonly Guid entryId;
     public readonly DateTime entryTime;
     public string message;
+
     public LogEntry(string message)
     {
-        // The readonly fields are assigned here, in the constructor, at run-
-        time.
+        // The readonly fields are assigned here, in the constructor, at run-time.
         this.entryId = Guid.NewGuid();
         this.entryTime = DateTime.UtcNow;
         this.message = message;
     }
 }</code></pre>
     </div>
-  
 
     <h2 id="sec-5-lec-6-local-constants">Lecture 6: Local Constants</h2>
     <h3 id="sec-5-lec-6-local-constants-introduction">Introduction</h3>
-<p>You can also declare constants that are local to a method. The const keyword, when used inside a method, creates a local variable whose value is fixed for the duration of that method call.</p>
+<p>You can also declare constants that are <strong>local to a method</strong>. The <code>const</code> keyword, when used inside a method, creates a local variable whose value is fixed for the duration of that method call.</p>
     <h3 id="sec-5-lec-6-local-constants-when-to-use-it">When to Use It</h3>
-<p>To improve readability and maintainability by giving a descriptive name to a &quot;magic number&quot; or &quot;magic string&quot; that is used within a method. It also prevents accidental modification of a value that should remain fixed.</p>
-    <h3 id="sec-5-lec-6-local-constants-example">Example</h3>
+<p>To improve <strong>readability and maintainability</strong> by giving a descriptive name to a <strong>&quot;magic number&quot; or &quot;magic string&quot;</strong> used within a method. It also prevents accidental modification of a value that should remain fixed.</p>
+    <h3 id="sec-5-lec-6-local-constants-example">Example: Local Constant</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
       <pre><code class="language-csharp">public decimal CalculateSalesTax(decimal amount)
 {
-    // Instead of using a magic number like '0.0875', we declare a local
-    constant.
+    // Instead of using a magic number like '0.0875', we declare a local constant.
     const decimal SalesTaxRate = 0.0875M;
     return amount * SalesTaxRate;
 }</code></pre>
     </div>
-  
 
     <h2 id="sec-5-lec-7-imp-points-to-remember-about-fields">Lecture 7: IMP Points to remember about Fields</h2>
     <h3 id="sec-5-lec-7-imp-points-to-remember-about-fields-introduction">Introduction</h3>
-<p>This lecture summarizes the most critical, practical, and interview-worthy points about working with fields in C#.</p>
+<p>This lecture summarizes the most critical, practical, and interview-worthy points about working with <strong>fields in C#</strong>.</p>
     <ol>
-      <li>Fields Represent State Remember that fields are the &quot;nouns&quot; or &quot;adjectives&quot; of your class. They hold the data that defines the current state of any given object.</li>
-      <li>Default to private This is the golden rule of encapsulation. Always declare your fields as private. Expose them in a controlled manner using public methods or properties.</li>
-      <li>Instance vs. Static Memory</li>
-    </ol>
+      <li><strong>Fields Represent State:</strong> Remember that fields are the <strong>&quot;nouns&quot; or &quot;adjectives&quot;</strong> of your class. They hold the data that defines the current state of any given object.</li>
+      <li><strong>Default to <code>private</code>:</strong> This is the <strong>golden rule of encapsulation</strong>. Always declare your fields as <code>private</code>, and expose them in a controlled manner using public methods or properties.</li>
+      <li><strong>Instance vs. Static Memory:</strong>
 
     <div class="callout callout-tip">
       <div class="callout-header">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5"></path></svg>
         <span>Best Practice &amp; Architecture Tip</span>
-        
       </div>
       <div class="callout-content">
         <ul>
-      <li>Instance Fields (readonly, public, private, etc.): A copy of this field exists for every object you create. They live on the heap with their object.</li>
-      <li><strong>Static Fields (static):</strong> Only one copy of this field exists, and it's associated with the class itself. It lives in a separate memory area and is shared by all objects.</li>
-    </ul>
-
+    <li><strong>Instance Fields (<code>readonly</code>, <code>public</code>, <code>private</code>, etc.):</strong> A separate copy of this field exists for <strong>every object</strong> you create. They live on the heap with their object.</li>
+    <li><strong>Static Fields (<code>static</code>):</strong> Only <strong>one copy</strong> of this field exists, associated with the class itself. It lives in a separate memory area and is <strong>shared by all objects</strong>.</li>
+  </ul>
       </div>
     </div>
-      <ol>
-      <li>const vs. readonly: The Core Interview Question You will almost certainly be asked to compare these. Be ready with a clear, multi- point answer. When Set Const: At compile-time. Must be initialized at declaration. Readonly: At run-time. Can be set at declaration or in the constructor. Scope Const: Implicitly static. Belongs to the class. Readonly: Can be either instance (belongs to the object) or static. Per-Object Const: No. One value for the entire application. Readonly: Yes (if instance). Each object can have a different readonly value. Types Const: Limited to built-in value types, enums, and strings. Readonly: Can be any type, including complex objects. Use Case Const: Universal, unchanging constants (e.g., Math.PI). Readonly: Per-object immutable values set at creation (e.g., a unique TransactionID).</li>
+      </li>
+      <li><strong><code>const</code> vs. <code>readonly</code>: The Core Interview Question:</strong> You will almost certainly be asked to compare these. Be ready with a clear, multi-point comparison:
+        <ul>
+          <li><strong>When Set:</strong> <code>const</code> is set at <strong>compile-time</strong> (must be initialized at declaration). <code>readonly</code> is set at <strong>run-time</strong> (can be set at declaration or in the constructor).</li>
+          <li><strong>Scope:</strong> <code>const</code> is <strong>implicitly static</strong> (belongs to the class). <code>readonly</code> can be either <strong>instance</strong> (belongs to the object) or <code>static</code>.</li>
+          <li><strong>Per-Object Value:</strong> <code>const</code> has <strong>one value</strong> for the entire application. An instance <code>readonly</code> field can hold a <strong>different value per object</strong>.</li>
+          <li><strong>Allowed Types:</strong> <code>const</code> is limited to <strong>built-in value types, enums, and strings</strong>. <code>readonly</code> can be <strong>any type</strong>, including complex objects.</li>
+          <li><strong>Use Case:</strong> Use <code>const</code> for <strong>universal, unchanging constants</strong> (e.g., <code>Math.PI</code>); use <code>readonly</code> for <strong>per-object immutable values</strong> set at creation (e.g., a unique <code>TransactionId</code>).</li>
+        </ul>
+      </li>
     </ol>
-
       </article>
 
       <!-- Section Completion Tracker -->
@@ -793,7 +801,7 @@ public class Program
       </div>
 
       <!-- Bottom Navigation Prev / Next -->
-      <nav class="bottom-nav">
+      <nav class="bottom-nav" aria-label="Section navigation">
         
     <a href="section-04.html" class="nav-card prev">
       <span class="nav-direction">&larr; Previous Section</span>
@@ -816,126 +824,124 @@ public class Program
     </main>
 
     <!-- Right Table of Contents (TOC) -->
-    <aside class="docs-toc">
+    <aside class="docs-toc" aria-label="On This Page">
       <div class="toc-title">On This Page</div>
       <ul class="toc-list">
-        
       <li class="toc-item ">
         <a href="#sec-5-lec-1-introduction-to-fields" class="toc-link">Lecture 1: Introduction to Fields</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-5-lec-1-introduction-to-fields-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-5-lec-1-introduction-to-fields-how-it-works" class="toc-link">How It Works</a>
+        <a href="#sec-5-lec-1-introduction-to-fields-how-it-works" class="toc-link">How It Works: Memory Allocation and Object Isolation</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-5-lec-1-introduction-to-fields-example" class="toc-link">Example: 1: Demonstrating Object Is</a>
+        <a href="#sec-5-lec-1-introduction-to-fields-example" class="toc-link">Example 1: Demonstrating Object Isolation</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-5-lec-1-introduction-to-fields-how-it-works" class="toc-link">How It Works: Copying Object Refere</a>
+        <a href="#sec-5-lec-1-introduction-to-fields-how-it-works-2" class="toc-link">How It Works: Copying Object References</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-5-lec-1-introduction-to-fields-example" class="toc-link">Example: 2: Demonstrating Reference</a>
+        <a href="#sec-5-lec-1-introduction-to-fields-example-2" class="toc-link">Example 2: Demonstrating Reference Sharing</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-5-lec-2-access-modifiers-for-fields" class="toc-link">Lecture 2: Access Modifiers for Fields</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-5-lec-2-access-modifiers-for-fields-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-5-lec-3-static-fields" class="toc-link">Lecture 3: Static Fields</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-5-lec-3-static-fields-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-5-lec-3-static-fields-how-it-works" class="toc-link">How It Works: Memory</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-5-lec-3-static-fields-when-to-use" class="toc-link">When to Use: &amp; Real-World Examples</a>
+        <a href="#sec-5-lec-3-static-fields-when-to-use" class="toc-link">When to Use &amp; Real-World Examples</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-5-lec-3-static-fields-example" class="toc-link">Example</a>
+        <a href="#sec-5-lec-3-static-fields-example" class="toc-link">Example: Static Counter</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-5-lec-4-constant-fields-const" class="toc-link">Lecture 4: Constant Fields (const)</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-5-lec-4-constant-fields-const-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-5-lec-4-constant-fields-const-how-it-works" class="toc-link">How It Works: Compilation</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-5-lec-4-constant-fields-const-when-to-use" class="toc-link">When to Use: &amp; Real-World Examples</a>
+        <a href="#sec-5-lec-4-constant-fields-const-when-to-use" class="toc-link">When to Use &amp; Real-World Examples</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-5-lec-4-constant-fields-const-example" class="toc-link">Example</a>
+        <a href="#sec-5-lec-4-constant-fields-const-example" class="toc-link">Example: Constant Configuration</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-5-lec-5-readonly-fields-readonly" class="toc-link">Lecture 5: Readonly Fields (readonly)</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-5-lec-5-readonly-fields-readonly-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-5-lec-5-readonly-fields-readonly-how-it-works" class="toc-link">How It Works: Initialization</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-5-lec-5-readonly-fields-readonly-when-to-use" class="toc-link">When to Use: &amp; Real-World Examples</a>
+        <a href="#sec-5-lec-5-readonly-fields-readonly-when-to-use" class="toc-link">When to Use &amp; Real-World Examples</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-5-lec-5-readonly-fields-readonly-example" class="toc-link">Example</a>
+        <a href="#sec-5-lec-5-readonly-fields-readonly-example" class="toc-link">Example: Readonly Fields in Constructor</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-5-lec-6-local-constants" class="toc-link">Lecture 6: Local Constants</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-5-lec-6-local-constants-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-5-lec-6-local-constants-when-to-use-it" class="toc-link">When to Use It</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-5-lec-6-local-constants-example" class="toc-link">Example</a>
+        <a href="#sec-5-lec-6-local-constants-example" class="toc-link">Example: Local Constant</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-5-lec-7-imp-points-to-remember-about-fields" class="toc-link">Lecture 7: IMP Points to remember about Fields</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-5-lec-7-imp-points-to-remember-about-fields-introduction" class="toc-link">Introduction</a>
       </li>
-    
       </ul>
     </aside>
 

@@ -19,7 +19,7 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
       </button>
       <button class="sidebar-toggle-btn" id="sidebarToggleBtn" title="Toggle Sidebar (Collapse/Expand)" aria-label="Toggle Sidebar" aria-expanded="true">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
         <span class="sidebar-toggle-text">&laquo; Collapse</span>
       </button>
       <a href="../index.html" class="brand-link">
@@ -42,7 +42,7 @@
       </button>
 
       <button class="theme-toggle-btn" aria-label="Toggle dark/light theme">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg>
       </button>
     </div>
   </header>
@@ -57,7 +57,7 @@
       <div class="sidebar-top-bar">
         <span class="sidebar-top-title">Course Outline</span>
         <button class="sidebar-close-btn mobile-only-btn" id="sidebarCloseBtn" title="Close Sidebar" aria-label="Close navigation sidebar">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
           <span>Close</span>
         </button>
       </div>
@@ -417,7 +417,7 @@
 
       <!-- Floating Expand Button when Sidebar is Collapsed -->
       <button class="expand-sidebar-pill" id="expandSidebarPill" title="Expand Sidebar">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
         <span>&raquo; Expand Sidebar</span>
       </button>
 
@@ -453,22 +453,22 @@
         
     <h2 id="sec-14-lec-1-intro-and-working-with-structs">Lecture 1: Intro and Working with Structs</h2>
     <h3 id="sec-14-lec-1-intro-and-working-with-structs-introduction">Introduction</h3>
-<p>A struct (short for structure) is a composite data type that allows you to group a set of related variables under a single name. The single most important characteristic of a struct is that it is a value type. This fundamentally distinguishes it from a class, which is a reference type.</p>
-<p>This difference dictates how structs are stored in memory, how they are passed between methods, and how they behave during assignment. Structs are typically used for creating small, lightweight objects that logically represent a single value, such as a coordinate point, a color, or a pair of related numbers.</p>
+<p>A <strong><code>struct</code></strong> (short for structure) is a <strong>composite data type</strong> that allows you to group a set of related variables under a single name. The single most important characteristic of a struct is that it is a <strong>value type</strong>. This fundamentally distinguishes it from a <code>class</code>, which is a <strong>reference type</strong>.</p>
+<p>This difference dictates how structs are <strong>stored in memory</strong>, how they are <strong>passed between methods</strong>, and how they behave during <strong>assignment</strong>. Structs are typically used for creating <strong>small, lightweight objects</strong> that logically represent a single value, such as a coordinate point, a color, or a pair of related numbers.</p>
     <h3 id="sec-14-lec-1-intro-and-working-with-structs-how-it-works">How It Works: Value Type Semantics and Memory</h3>
-<p>Because a struct is a value type, a variable of a struct type holds the actual data itself, not a reference (or pointer) to the data.</p>
+<p>Because a struct is a <strong>value type</strong>, a variable of a struct type holds the <strong>actual data itself</strong>, not a reference (or pointer) to the data.</p>
     <ul>
-      <li><strong>Memory Allocation:</strong> Structs are almost always allocated on the stack, a region of memory that is very fast and efficient. When a method call finishes, any structs created within it are instantly deallocated as the stack frame is popped. This avoids the overhead of garbage collection that comes with class objects on the heap.</li>
-      <li><strong>Assignment Behavior:</strong> When you assign one struct variable to another, you are creating a complete copy of the data. Each variable will have its own independent instance.</li>
+      <li><strong>Memory Allocation:</strong> Structs are almost always allocated on the <strong>stack</strong>, a region of memory that is very fast and efficient. When a method call finishes, any structs created within it are <strong>instantly deallocated</strong> as the stack frame is popped. This avoids the overhead of <strong>garbage collection</strong> that comes with class objects on the heap.</li>
+      <li><strong>Assignment Behavior:</strong> When you assign one struct variable to another, you are creating a <strong>complete copy of the data</strong>. Each variable will have its own <strong>independent instance</strong>.</li>
     </ul>
     <h3 id="sec-14-lec-1-intro-and-working-with-structs-example">Example: Demonstrating Copy-on-Assignment</h3>
-<p>Let's create a simple Point struct to see this behavior in action. C#</p>
+<p>Let's create a simple <code>Point</code> struct to see this <strong>copy-on-assignment</strong> behavior in action.</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -487,43 +487,52 @@ public class Program
         Point point1 = new Point();
         point1.X = 10;
         point1.Y = 20;
-        // When we assign point1 to point2, a complete COPY of the data is
-        made.
+        // When we assign point1 to point2, a complete COPY of the data is made.
         // point2 is now a new, independent instance with the same values.
         Point point2 = point1;
-        Console.WriteLine($&quot;Before change: point1=({point1.X}, {point1.Y}),point2=({point2.X}, {point2.Y})&quot;);
+        Console.WriteLine(
+            $&quot;Before change: point1=({point1.X}, {point1.Y}), &quot; +
+            $&quot;point2=({point2.X}, {point2.Y})&quot;);
         // Now, let's change the X value of the FIRST point.
         point1.X = 99;
         Console.WriteLine(&quot;\n--- Changed point1.X to 99 ---&quot;);
         // The change only affects point1. point2 is completely unaffected
         // because it is a separate copy.
-        Console.WriteLine($&quot;After change: point1=({point1.X}, {point1.Y}),point2=({point2.X}, {point2.Y})&quot;);
+        Console.WriteLine(
+            $&quot;After change: point1=({point1.X}, {point1.Y}), &quot; +
+            $&quot;point2=({point2.X}, {point2.Y})&quot;);
     }
 }</code></pre>
     </div>
   
     <h3 id="sec-14-lec-1-intro-and-working-with-structs-output">Output</h3>
-<p>Before change: point1=(10, 20), point2=(10, 20) --- Changed point1.X to 99 ---</p>
-<p>After change: point1=(99, 20), point2=(10, 20)</p>
+    <div class="code-block-container">
+      <div class="code-header">
+        <span class="code-lang-label">Output</span>
+      </div>
+      <pre><code class="language-plaintext">Before change: point1=(10, 20), point2=(10, 20)
+--- Changed point1.X to 99 ---
+After change: point1=(99, 20), point2=(10, 20)</code></pre>
+    </div>
 
     <h2 id="sec-14-lec-2-structures-with-constructors">Lecture 2: Structures with Constructors</h2>
     <h3 id="sec-14-lec-2-structures-with-constructors-introduction">Introduction</h3>
-<p>Like classes, structs can declare constructors to initialize their fields. Using a constructor is the preferred way to create a struct instance and ensure it starts in a valid and predictable state, rather than setting each field manually after creation.</p>
-    <h3 id="sec-14-lec-2-structures-with-constructors-how-it-works">How It Works: &amp; Rules</h3>
-<p>There are specific rules for struct constructors that differ from class constructors:</p>
+<p>Like classes, structs can declare <strong>constructors</strong> to initialize their fields. Using a constructor is the preferred way to create a struct instance and ensure it starts in a <strong>valid and predictable state</strong>, rather than setting each field manually after creation.</p>
+    <h3 id="sec-14-lec-2-structures-with-constructors-how-it-works">How It Works &amp; Rules</h3>
+<p>There are specific rules for <strong>struct constructors</strong> that differ from class constructors:</p>
     <ol>
-      <li><strong>Parameterized Constructors:</strong> You can define constructors that take parameters. Within a parameterized constructor, you must initialize all instance fields of the struct. The C# compiler enforces this rule to ensure the struct is fully initialized.</li>
-      <li><strong>The Implicit Parameterless Constructor:</strong> Every struct always has a built-in, parameterless constructor that initializes all its fields to their system default values (0, false, null). You cannot delete or override this default behavior.</li>
-      <li>Explicit Parameterless Constructors (C# 10+): In modern C# (version 10 and later), you are now allowed to explicitly declare your own public, parameterless constructor to provide different default initialization logic. However, the implicit one still exists behind the scenes.</li>
+      <li><strong>Parameterized Constructors:</strong> You can define constructors that take parameters. Within a parameterized constructor, you must <strong>initialize all instance fields</strong> of the struct. The C# compiler enforces this rule to ensure the struct is fully initialized.</li>
+      <li><strong>The Implicit Parameterless Constructor:</strong> Every struct always has a built-in, <strong>parameterless constructor</strong> that initializes all its fields to their <strong>system default values</strong> (<code>0</code>, <code>false</code>, <code>null</code>). You cannot delete or override this default behavior.</li>
+      <li><strong>Explicit Parameterless Constructors (C# 10+):</strong> In modern C# (version 10 and later), you are now allowed to explicitly declare your own <code>public</code>, parameterless constructor to provide custom default initialization logic. However, the implicit one still exists behind the scenes.</li>
     </ol>
     <h3 id="sec-14-lec-2-structures-with-constructors-example">Example</h3>
-<p>Let's enhance our Point struct with a constructor to make initialization cleaner. C#</p>
+<p>Let's enhance our <code>Point</code> struct with a <strong>parameterized constructor</strong> to make initialization cleaner.</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -564,30 +573,48 @@ public class Program
 
     <h2 id="sec-14-lec-3-structures-vs-classes">Lecture 3: Structures vs. Classes</h2>
     <h3 id="sec-14-lec-3-structures-vs-classes-introduction">Introduction</h3>
-<p>Knowing when to use a struct versus a class is a critical skill for any C# developer. This is one of the most fundamental and frequently asked interview questions because the choice has significant implications for memory management, performance, and program behavior. The core difference is that structs are value types and classes are reference types. Detailed Comparison</p>
+<p>Knowing when to use a <code>struct</code> versus a <code>class</code> is a critical skill for any C# developer. This is one of the most fundamental and frequently asked interview questions because the choice has significant implications for <strong>memory management</strong>, <strong>performance</strong>, and <strong>program behavior</strong>. The core difference is that <strong>structs are value types</strong> and <strong>classes are reference types</strong>.</p>
+    <h4>Detailed Comparison</h4>
     <ul>
-      <li>Type &amp; Memory:</li>
-      <li><strong>Class:</strong> A reference type. The object itself is created on the heap (a large pool of memory managed by the garbage collector). The variable holds only a small reference (or pointer) to the object's memory location.</li>
-      <li><strong>Struct:</strong> A value type. The object is typically created on the stack (a fast, temporary memory region for method calls). The variable holds the actual data of the object directly.</li>
-      <li>Assignment Behavior:</li>
-      <li><strong>Class:</strong> Assigning a class variable to another copies the reference. Both variables then point to the same single object.</li>
-      <li><strong>Struct:</strong> Assigning a struct variable to another copies the entire data. This creates a new, independent instance.</li>
-      <li>Passing to Methods:</li>
-      <li><strong>Class:</strong> When you pass a class object to a method, a copy of the reference is passed. The method can modify the state of the original object.</li>
-      <li><strong>Struct:</strong> When you pass a struct to a method, a copy of the entire struct is passed. The method works on the copy; changes inside the method do not affect the original struct.</li>
-      <li>Inheritance:</li>
-      <li><strong>Class:</strong> Fully supports single inheritance. A class can inherit from another class.</li>
-      <li><strong>Struct:</strong> Does not support inheritance. A struct cannot inherit from another struct or class (except implicitly from System.ValueType).</li>
-      <li>Default Value:</li>
-      <li><strong>Class:</strong> The default value of a class variable is null (it references nothing).</li>
-      <li><strong>Struct:</strong> The default value is an instance of the struct with all its fields set to their own default values (0, false, etc.). A struct can never be null. Practical Example: The Method Pass-Through Test This example clearly demonstrates the fundamental difference in behavior when passing a class versus a struct to a method. C#</li>
+      <li><strong>Type &amp; Memory:</strong>
+        <ul>
+          <li><strong>Class:</strong> A <strong>reference type</strong>. The object itself is created on the <strong>heap</strong> (a large pool of memory managed by the garbage collector). The variable holds only a small reference (or pointer) to the object's memory location.</li>
+          <li><strong>Struct:</strong> A <strong>value type</strong>. The object is typically created on the <strong>stack</strong> (a fast, temporary memory region for method calls). The variable holds the actual data of the object directly.</li>
+        </ul>
+      </li>
+      <li><strong>Assignment Behavior:</strong>
+        <ul>
+          <li><strong>Class:</strong> Assigning a class variable to another <strong>copies the reference</strong>. Both variables then point to the same single object.</li>
+          <li><strong>Struct:</strong> Assigning a struct variable to another <strong>copies the entire data</strong>. This creates a new, independent instance.</li>
+        </ul>
+      </li>
+      <li><strong>Passing to Methods:</strong>
+        <ul>
+          <li><strong>Class:</strong> When you pass a class object to a method, a <strong>copy of the reference</strong> is passed. The method can modify the state of the original object.</li>
+          <li><strong>Struct:</strong> When you pass a struct to a method, a <strong>copy of the entire struct</strong> is passed. The method works on the copy; changes inside the method do not affect the original struct.</li>
+        </ul>
+      </li>
+      <li><strong>Inheritance:</strong>
+        <ul>
+          <li><strong>Class:</strong> Fully supports <strong>single inheritance</strong>. A class can inherit from another class.</li>
+          <li><strong>Struct:</strong> <strong>Does not support inheritance</strong>. A struct cannot inherit from another struct or class (except implicitly from <code>System.ValueType</code>).</li>
+        </ul>
+      </li>
+      <li><strong>Default Value:</strong>
+        <ul>
+          <li><strong>Class:</strong> The default value of a class variable is <strong><code>null</code></strong> (it references nothing).</li>
+          <li><strong>Struct:</strong> The default value is an instance of the struct with all its fields set to their own default values (<code>0</code>, <code>false</code>, etc.). A struct <strong>can never be <code>null</code></strong> (unless wrapped in <code>Nullable&lt;T&gt;</code>).</li>
+        </ul>
+      </li>
     </ul>
+    <h4>Practical Example: The Method Pass-Through Test</h4>
+<p>This example clearly demonstrates the fundamental difference in behavior when passing a <strong>reference type (class)</strong> versus a <strong>value type (struct)</strong> to a method.</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -609,32 +636,38 @@ public class Program
         myClassPoint.X = 10;
         StructPoint myStructPoint = new StructPoint();
         myStructPoint.X = 10;
-        Console.WriteLine($&quot;Before method call: ClassPoint.X ={myClassPoint.X}, StructPoint.X = {myStructPoint.X}&quot;);
+        Console.WriteLine(
+            $&quot;Before method call: ClassPoint.X = {myClassPoint.X}, &quot; +
+            $&quot;StructPoint.X = {myStructPoint.X}&quot;);
         // Pass both to the method.
         TryToChangeValue(myClassPoint, myStructPoint);
-        Console.WriteLine($&quot;After method call: 	ClassPoint.X ={myClassPoint.X}, StructPoint.X = {myStructPoint.X}&quot;);
+        Console.WriteLine(
+            $&quot;After method call:  ClassPoint.X = {myClassPoint.X}, &quot; +
+            $&quot;StructPoint.X = {myStructPoint.X}&quot;);
     }
 }</code></pre>
     </div>
   
     <h3 id="sec-14-lec-3-structures-vs-classes-output">Output</h3>
-<p>Before method call: ClassPoint.X = 10, StructPoint.X = 10</p>
-<p>After method call: ClassPoint.X = 100, StructPoint.X = 10 Conclusion: The change to the ClassPoint persisted because the method received a reference to the original object. The change to the StructPoint was lost because the method only operated on a temporary copy.</p>
+    <div class="code-block-container">
+      <div class="code-header">
+        <span class="code-lang-label">Output</span>
+      </div>
+      <pre><code class="language-plaintext">Before method call: ClassPoint.X = 10, StructPoint.X = 10
+After method call:  ClassPoint.X = 100, StructPoint.X = 10</code></pre>
+    </div>
+<p><strong>Conclusion:</strong> The change to the <code>ClassPoint</code> <strong>persisted</strong> because the method received a reference to the original object. The change to the <code>StructPoint</code> was <strong>lost</strong> because the method only operated on a temporary copy.</p>
 
     <div class="callout callout-tip">
       <div class="callout-header">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5"></path></svg>
-        <span>Best Practice &amp; Architecture Tip</span>
+        <span>Interview Perspective: When should you use a struct?</span>
         
       </div>
       <div class="callout-content">
         <ul>
-  <li>Ideal Answer: &quot;You should use a class by default. You should only consider</li>
+  <li><strong>Ideal Answer:</strong> &quot;You should use a <strong><code>class</code> by default</strong>. You should only consider using a <code>struct</code> when the type meets several criteria: it <strong>logically represents a single value</strong> (like a number or a coordinate), it is <strong>small (typically under 16 bytes)</strong>, it is <strong>immutable</strong> (won't change after creation), and it will not be frequently <strong>'boxed' or unboxed</strong>.&quot;</li>
 </ul>
-  <p>using a struct when the type meets several criteria: it logically represents a</p>
-  <p>single value (like a number or a coordinate), it is small (typically under 16</p>
-  <p>bytes), it is immutable (won't change after creation), and it will not be</p>
-  <p>frequently 'boxed' or unboxed.&quot;</p>
 
       </div>
     </div>
@@ -642,26 +675,29 @@ public class Program
 
     <h2 id="sec-14-lec-4-readonly-structures">Lecture 4: Readonly Structures</h2>
     <h3 id="sec-14-lec-4-readonly-structures-introduction">Introduction</h3>
-<p>A readonly struct is a special type of structure that is declared as immutable. This means that once an instance of the struct is created, its state can never be changed for its entire lifetime. This provides a strong compile-time guarantee of immutability.</p>
+<p>A <strong><code>readonly struct</code></strong> is a special type of structure that is declared as <strong>immutable</strong>. This means that once an instance of the struct is created, its state can <strong>never be changed</strong> for its entire lifetime. This provides a strong <strong>compile-time guarantee of immutability</strong>.</p>
     <h3 id="sec-14-lec-4-readonly-structures-how-it-works">How It Works</h3>
-<p>When you add the readonly modifier to a struct declaration, the C# compiler enforces two rules:</p>
+<p>When you add the <code>readonly</code> modifier to a struct declaration, the C# compiler enforces <strong>two rules</strong>:</p>
     <ol>
-      <li>All instance fields within the struct must also be declared as readonly.</li>
-      <li>Because all fields are readonly, they can only be assigned values either at their declaration or within the struct's constructor. This creates a powerful guarantee that the struct is truly a &quot;snapshot&quot; of data that cannot be altered. Why and When to Use It Use a readonly struct when you want to create small, lightweight, data-centric types that are guaranteed to be immutable. This is extremely useful for:</li>
+      <li>All instance fields within the struct must also be declared as <strong><code>readonly</code></strong>.</li>
+      <li>Because all fields are <code>readonly</code>, they can only be assigned values either at their <strong>declaration</strong> or within the <strong>struct's constructor</strong>.</li>
     </ol>
+<p>This creates a powerful guarantee that the struct is truly a <strong>&quot;snapshot&quot; of data</strong> that cannot be altered.</p>
+    <h4>Why and When to Use It</h4>
+<p>Use a <strong><code>readonly struct</code></strong> when you want to create small, lightweight, data-centric types that are guaranteed to be immutable. This is extremely useful for:</p>
     <ul>
-      <li>Creating predictable and safe code, especially in multi-threaded applications, as immutable types are inherently thread-safe.</li>
-      <li>Preventing accidental modification of data.</li>
-      <li>Clearly communicating the design intent that an object is just a &quot;value&quot; and should not have its state changed.</li>
+      <li>Creating <strong>predictable and safe code</strong>, especially in <strong>multi-threaded applications</strong>, as immutable types are inherently <strong>thread-safe</strong>.</li>
+      <li>Preventing <strong>accidental modification</strong> of data.</li>
+      <li>Clearly communicating the <strong>design intent</strong> that an object is just a &quot;value&quot; and should not have its state changed.</li>
     </ul>
     <h3 id="sec-14-lec-4-readonly-structures-example">Example</h3>
-<p>A Color or RgbValue is a perfect candidate for a readonly struct. C#</p>
+<p>A <code>Color</code> or <code>RgbColor</code> value is a perfect candidate for a <strong><code>readonly struct</code></strong>.</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -680,52 +716,45 @@ public class Program
     }
     public void ChangeRed(byte newRed)
     {
-        // The following line would cause a compiler error because R is
-        readonly.
-        // this.R = newRed; // ERROR! Cannot assign to 'R' because it is a
-        readonly field.
+        // The following line would cause a compiler error because R is readonly.
+        // this.R = newRed;
+        // ERROR! Cannot assign to 'R' because it is a readonly field.
     }
 }
-// --- In your Main method ---</code></pre>
-    </div>
-  
-<p>RgbColor myColor = new RgbColor(255, 165, 0); // Orange</p>
-
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">// 'myColor' is now immutable. Its state cannot be changed.</code></pre>
+// --- In your Main method ---
+RgbColor myColor = new RgbColor(255, 165, 0); // Orange
+// 'myColor' is now immutable. Its state cannot be changed.</code></pre>
     </div>
   
 
     <h2 id="sec-14-lec-5-primitive-types-are-structures">Lecture 5: Primitive Types are Structures</h2>
     <h3 id="sec-14-lec-5-primitive-types-are-structures-introduction">Introduction</h3>
-<p>This lecture reveals a fundamental truth about C#'s type system that clarifies much of the behavior we've seen so far. Most of the basic types that we think of as built-in keywords are, in fact, just convenient C# aliases for struct types defined in the .NET System namespace.</p>
+<p>This lecture reveals a fundamental truth about C#'s <strong>type system</strong> that clarifies much of the behavior we've seen so far. Most of the basic types that we think of as built-in keywords are, in fact, just <strong>convenient C# aliases for <code>struct</code> types</strong> defined in the <code>.NET System</code> namespace.</p>
     <h3 id="sec-14-lec-5-primitive-types-are-structures-how-it-works">How It Works: Keywords as Aliases</h3>
-<p>Here is a list of some of the most common primitive types and the structs they represent:</p>
+<p>Here is a list of some of the most common <strong>primitive types</strong> and the <strong>structs</strong> they represent:</p>
     <ul>
-      <li>int is an alias for System.Int32</li>
-      <li>double is an alias for System.Double</li>
-      <li>bool is an alias for System.Boolean</li>
-      <li>char is an alias for System.Char</li>
-      <li>long is an alias for System.Int64</li>
-      <li>decimal is an alias for System.Decimal The Implication Because these fundamental types are structs, they are all value types. This single fact explains their core behavior:</li>
-      <li>They are stored on the stack, making them fast.</li>
-      <li>When you assign one int variable to another, the value is copied.</li>
-      <li>When you pass an int to a method, a copy of the value is passed.</li>
-      <li>They cannot be null (because they are not references). Since they are fully-featured structs, they even have methods you can call on them. C#</li>
+      <li><strong><code>int</code></strong> is an alias for <code>System.Int32</code></li>
+      <li><strong><code>double</code></strong> is an alias for <code>System.Double</code></li>
+      <li><strong><code>bool</code></strong> is an alias for <code>System.Boolean</code></li>
+      <li><strong><code>char</code></strong> is an alias for <code>System.Char</code></li>
+      <li><strong><code>long</code></strong> is an alias for <code>System.Int64</code></li>
+      <li><strong><code>decimal</code></strong> is an alias for <code>System.Decimal</code></li>
     </ul>
+    <h4>The Implication</h4>
+<p>Because these fundamental types are <strong>structs</strong>, they are all <strong>value types</strong>. This single fact explains their core behavior:</p>
+    <ul>
+      <li>They are stored on the <strong>stack</strong>, making them fast.</li>
+      <li>When you assign one <code>int</code> variable to another, the <strong>value is copied</strong>.</li>
+      <li>When you pass an <code>int</code> to a method, a <strong>copy of the value</strong> is passed.</li>
+      <li>They <strong>cannot be <code>null</code></strong> (because they are not references).</li>
+    </ul>
+<p>Since they are <strong>fully-featured structs</strong>, they even have methods you can call directly on them.</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -740,18 +769,14 @@ Console.WriteLine(123.ToString());</code></pre>
     <div class="callout callout-tip">
       <div class="callout-header">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5"></path></svg>
-        <span>Best Practice &amp; Architecture Tip</span>
+        <span>Interview Perspective</span>
         
       </div>
       <div class="callout-content">
         <ul>
-  <li>Question: &quot;Is int in C# a primitive type or an object?&quot;</li>
-  <li>Ideal Answer: &quot;In C#, int is an alias for the System.Int32 struct. Because</li>
+  <li><strong>Question:</strong> &quot;Is <code>int</code> in C# a primitive type or an object?&quot;</li>
+  <li><strong>Ideal Answer:</strong> &quot;In C#, <code>int</code> is an alias for the <strong><code>System.Int32</code> struct</strong>. Because it's a struct, it is a <strong>value type</strong>. However, since all structs in .NET implicitly inherit from <strong><code>System.ValueType</code></strong>, which in turn inherits from <strong><code>System.Object</code></strong>, it can be treated like an object when needed (a process called <strong>boxing</strong>), giving it methods like <code>ToString()</code>.&quot;</li>
 </ul>
-  <p>it's a struct, it is a value type. However, since all structs in .NET implicitly</p>
-  <p>inherit from System.ValueType, which in turn inherits from</p>
-  <p>System.Object, it can be treated like an object when needed (a process</p>
-  <p>called boxing), giving it methods like ToString().&quot;</p>
 
       </div>
     </div>
@@ -767,12 +792,12 @@ Console.WriteLine(123.ToString());</code></pre>
       </div>
       <div class="callout-content">
         <ul>
-      <li>Structs are Value Types, Classes are Reference Types: This is the most important distinction. It dictates how they are stored in memory (stack vs. heap), how they behave on assignment (copy vs. reference), and how they are passed to methods.</li>
-      <li><strong>Structs for Performance:</strong> Because structs are typically allocated on the stack, they do not create &quot;garbage&quot; that the garbage collector needs to clean up. For applications that create and destroy millions of small objects, using structs can lead to significant performance improvements.</li>
-      <li>Copying Behavior is a Double-Edged Sword: The fact that structs are copied on assignment prevents one part of your code from unexpectedly changing a value used by another part. However, if you expect reference behavior, it can be a source of bugs. Always be conscious of this when passing structs to methods.</li>
-      <li><strong>Choose class by Default:</strong> This is the official Microsoft recommendation. The C# language and runtime are highly optimized for classes. You should only choose to use a struct when you have a specific, performance-related reason and the type you are creating fits the criteria: it's small, logically represents a single value, and is preferably immutable.</li>
-      <li>Embrace Immutability with readonly struct: readonly struct is a powerful feature for creating safe, predictable value types. When a type has no reason to change its state after creation, making it a readonly struct is an excellent design choice.</li>
-      <li>All The &quot;Primitives&quot; are Structs: Remembering that int, double, bool, etc., are all structs under the hood provides a unified mental model for understanding C#'s type system.</li>
+      <li><strong>Structs are Value Types, Classes are Reference Types:</strong> This is the most important distinction. It dictates how they are stored in memory (<strong>stack vs. heap</strong>), how they behave on assignment (<strong>copy vs. reference</strong>), and how they are passed to methods.</li>
+      <li><strong>Structs for Performance:</strong> Because structs are typically allocated on the <strong>stack</strong>, they do not create &quot;garbage&quot; that the garbage collector needs to clean up. For applications that create and destroy millions of small objects, using structs can lead to significant performance improvements.</li>
+      <li><strong>Copying Behavior is a Double-Edged Sword:</strong> The fact that structs are copied on assignment prevents one part of your code from unexpectedly changing a value used by another part. However, if you expect reference behavior, it can be a source of bugs. Always be conscious of this when passing structs to methods.</li>
+      <li><strong>Choose <code>class</code> by Default:</strong> This is the official Microsoft recommendation. The C# language and runtime are highly optimized for classes. You should only choose to use a struct when you have a specific, performance-related reason and the type you are creating fits the criteria: it's <strong>small</strong>, logically represents a <strong>single value</strong>, and is preferably <strong>immutable</strong>.</li>
+      <li><strong>Embrace Immutability with <code>readonly struct</code>:</strong> <code>readonly struct</code> is a powerful feature for creating safe, predictable value types. When a type has no reason to change its state after creation, making it a <code>readonly struct</code> is an excellent design choice.</li>
+      <li><strong>All The &quot;Primitives&quot; are Structs:</strong> Remembering that <code>int</code>, <code>double</code>, <code>bool</code>, etc., are all structs under the hood provides a <strong>unified mental model</strong> for understanding C#'s type system.</li>
     </ul>
 
       </div>
@@ -794,7 +819,7 @@ Console.WriteLine(123.ToString());</code></pre>
     </div>
   
       <h2 id="sec-14-comparison-table">Structs vs. Classes vs. Records Architectural Comparison Matrix</h2>
-      <p>Side-by-side architectural comparison matrix across C# type constructs:</p>
+      <p>Side-by-side <strong>architectural comparison matrix</strong> across C# type constructs:</p>
       
     <div class="table-responsive">
       <table>
@@ -819,7 +844,7 @@ Console.WriteLine(123.ToString());</code></pre>
       </div>
 
       <!-- Bottom Navigation Prev / Next -->
-      <nav class="bottom-nav">
+      <nav class="bottom-nav" aria-label="Section navigation">
         
     <a href="section-13.html" class="nav-card prev">
       <span class="nav-direction">&larr; Previous Section</span>
@@ -842,7 +867,7 @@ Console.WriteLine(123.ToString());</code></pre>
     </main>
 
     <!-- Right Table of Contents (TOC) -->
-    <aside class="docs-toc">
+    <aside class="docs-toc" aria-label="On This Page">
       <div class="toc-title">On This Page</div>
       <ul class="toc-list">
         
@@ -875,7 +900,7 @@ Console.WriteLine(123.ToString());</code></pre>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-14-lec-2-structures-with-constructors-how-it-works" class="toc-link">How It Works: &amp; Rules</a>
+        <a href="#sec-14-lec-2-structures-with-constructors-how-it-works" class="toc-link">How It Works &amp; Rules</a>
       </li>
     
       <li class="toc-item toc-sub-item">

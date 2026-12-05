@@ -19,7 +19,7 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
       </button>
       <button class="sidebar-toggle-btn" id="sidebarToggleBtn" title="Toggle Sidebar (Collapse/Expand)" aria-label="Toggle Sidebar" aria-expanded="true">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
         <span class="sidebar-toggle-text">&laquo; Collapse</span>
       </button>
       <a href="../index.html" class="brand-link">
@@ -42,7 +42,7 @@
       </button>
 
       <button class="theme-toggle-btn" aria-label="Toggle dark/light theme">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg>
       </button>
     </div>
   </header>
@@ -57,7 +57,7 @@
       <div class="sidebar-top-bar">
         <span class="sidebar-top-title">Course Outline</span>
         <button class="sidebar-close-btn mobile-only-btn" id="sidebarCloseBtn" title="Close Sidebar" aria-label="Close navigation sidebar">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
           <span>Close</span>
         </button>
       </div>
@@ -417,7 +417,7 @@
 
       <!-- Floating Expand Button when Sidebar is Collapsed -->
       <button class="expand-sidebar-pill" id="expandSidebarPill" title="Expand Sidebar">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
         <span>&raquo; Expand Sidebar</span>
       </button>
 
@@ -453,29 +453,33 @@
         
     <h2 id="sec-22-lec-1-introduction-to-collections">Lecture 1: Introduction to Collections</h2>
     <h3 id="sec-22-lec-1-introduction-to-collections-introduction">Introduction</h3>
-<p>While arrays are fundamental, they have one major limitation: they are fixed- size. Once you create an array, you cannot change its length. In most real- world applications, you don't know ahead of time how many items you'll need to store, or that number might need to change as the program runs.</p>
-<p>Collections are classes designed to solve this problem. They are dynamic data structures created to efficiently store, manage, and manipulate groups of objects. Their key advantage over arrays is that they can grow and shrink in size as needed.</p>
-<p>Generic namespaces. Why and When to Use Them You should use a collection whenever you are working with a group of objects and:</p>
+<p>While arrays are fundamental, they have one major limitation: they are <strong>fixed-size</strong>. Once you create an array, you cannot change its length. In most real-world applications, you don't know ahead of time how many items you'll need to store, or that number might need to change as the program runs.</p>
+<p><strong>Collections</strong> are classes designed to solve this problem. They are <strong>dynamic data structures</strong> created to efficiently store, manage, and manipulate groups of objects. Their key advantage over arrays is that they can <strong>grow and shrink in size</strong> as needed. The .NET framework provides a rich set of collection classes, found primarily in the <code>System.Collections</code> and <strong><code>System.Collections.Generic</code></strong> namespaces.</p>
+    <h4>Why and When to Use Them</h4>
+<p>You should use a collection whenever you are working with a group of objects and:</p>
     <ul>
       <li>You don't know the number of items beforehand.</li>
       <li>You need to frequently add or remove items.</li>
-      <li>You need more powerful searching, sorting, and manipulation capabilities than what a basic array offers. Best Practice: Generic vs. Non-Generic The System.Collections namespace contains older, non-generic collections like ArrayList. These are legacy types that store everything as object, leading to a lack of type safety and performance issues due to boxing. You should always prefer the modern, generic collections found in the System.Collections.Generic namespace, such as List&lt;T&gt; and Dictionary&lt;TKey, TValue&gt;. They provide full type safety at compile time and significantly better performance.</li>
+      <li>You need more powerful searching, sorting, and manipulation capabilities than what a basic array offers.</li>
     </ul>
+    <h4>Best Practice: Generic vs. Non-Generic</h4>
+<p>The <code>System.Collections</code> namespace contains older, <strong>non-generic collections</strong> like <code>ArrayList</code>. These are legacy types that store everything as <code>object</code>, leading to a <strong>lack of type safety</strong> and <strong>performance issues due to boxing</strong>. You should always prefer the modern, <strong>generic collections</strong> found in the <code>System.Collections.Generic</code> namespace, such as <code>List&lt;T&gt;</code> and <code>Dictionary&lt;TKey, TValue&gt;</code>. They provide full <strong>type safety at compile time</strong> and significantly better performance.</p>
 
     <h2 id="sec-22-lec-2-list-t">Lecture 2: List&lt;T&gt;</h2>
     <h3 id="sec-22-lec-2-list-t-introduction">Introduction</h3>
-<p>NET. It is essentially a dynamically-sized array. It gives you the benefits of an array—fast, indexed access to elements—with the flexibility of being able to easily add and remove items.</p>
-<p>If you need a simple list of items and you're not sure which collection to use, List&lt;T&gt; is almost always the right choice to start with.</p>
-    <h3 id="sec-22-lec-2-list-t-how-it-works">How It Works</h3>
-<p>The Internal Array and Capacity This is a critical concept for understanding its performance. A List&lt;T&gt; is a clever wrapper around an underlying array.</p>
+<p>The <strong><code>List&lt;T&gt;</code> class</strong> is the most common, general-purpose, and important collection class in .NET. It is essentially a <strong>dynamically-sized array</strong>. It gives you the benefits of an array&mdash;fast, indexed access to elements&mdash;with the flexibility of being able to easily add and remove items.</p>
+<p>If you need a simple list of items and you're not sure which collection to use, <strong><code>List&lt;T&gt;</code></strong> is almost always the right choice to start with.</p>
+    <h3 id="sec-22-lec-2-list-t-how-it-works">How It Works: The Internal Array and Capacity</h3>
+<p>This is a critical concept for understanding its performance. A <code>List&lt;T&gt;</code> is a clever wrapper around an <strong>underlying array</strong>:</p>
     <ol>
-      <li>When you create a new List&lt;T&gt;, it allocates a small internal array (e.g., with a capacity of 4).</li>
+      <li>When you create a new <code>List&lt;T&gt;</code>, it allocates a small internal array (e.g., with a capacity of 4).</li>
       <li>As you add items, they are placed into this internal array.</li>
-      <li>When you try to add an item and the internal array is full, the List&lt;T&gt; performs a resizing operation: it creates a new, larger array (typically double the size of the old one), copies all the elements from the old array to the new one, and then discards the old array. Essential Properties</li>
+      <li>When you try to add an item and the internal array is full, the <code>List&lt;T&gt;</code> performs a <strong>resizing operation</strong>: it creates a new, larger array (typically <strong>double the size</strong> of the old one), copies all the elements from the old array to the new one, and then discards the old array.</li>
     </ol>
+    <h4>Essential Properties</h4>
     <ul>
-      <li><strong>Count:</strong> Gets the number of elements currently contained in the list. This is what you will use most often.</li>
-      <li><strong>Capacity:</strong> Gets or sets the total number of elements the internal data structure can hold without resizing. Count is always less than or equal to Capacity. Understanding this distinction is important for performance tuning with very large lists.</li>
+      <li><strong><code>Count</code>:</strong> Gets the number of elements currently contained in the list. This is what you will use most often.</li>
+      <li><strong><code>Capacity</code>:</strong> Gets or sets the total number of elements the internal data structure can hold without resizing. <code>Count</code> is always less than or equal to <code>Capacity</code>. Understanding this distinction is important for performance tuning with very large lists.</li>
     </ul>
     <h3 id="sec-22-lec-2-list-t-example">Example</h3>
 
@@ -483,25 +487,35 @@
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
       <pre><code class="language-csharp">List&lt;string&gt; shoppingList = new List&lt;string&gt;();
-Console.WriteLine($&quot;Initial Count: {shoppingList.Count}, Initial Capacity:{shoppingList.Capacity}&quot;);shoppingList.Add(&quot;Apples&quot;);shoppingList.Add(&quot;Bananas&quot;);
-Console.WriteLine($&quot;After adding 2 items: Count: {shoppingList.Count},Capacity: {shoppingList.Capacity}&quot;);
+Console.WriteLine(
+    $&quot;Initial Count: {shoppingList.Count}, &quot; +
+    $&quot;Initial Capacity: {shoppingList.Capacity}&quot;);
+shoppingList.Add(&quot;Apples&quot;);
+shoppingList.Add(&quot;Bananas&quot;);
+Console.WriteLine(
+    $&quot;After adding 2 items: Count: {shoppingList.Count}, &quot; +
+    $&quot;Capacity: {shoppingList.Capacity}&quot;);
 // The capacity will have been set to a default, likely 4.</code></pre>
     </div>
   
 
     <h2 id="sec-22-lec-3-add-and-addrange">Lecture 3: Add and AddRange</h2>
     <h3 id="sec-22-lec-3-add-and-addrange-introduction">Introduction</h3>
-<p>These are the primary methods for adding new elements to the end of a List&lt;T&gt;. Add(T item)</p>
+<p>These are the primary methods for adding new elements to the <strong>end of a <code>List&lt;T&gt;</code></strong>.</p>
+    <h4><code>Add(T item)</code></h4>
     <ul>
       <li><strong>What it does:</strong> Adds a single item to the end of the list.</li>
-      <li><strong>How it Works:</strong> It places the new item at the index specified by the current Count, and then increments the Count. If the Count becomes equal to the Capacity before adding, it will trigger the resizing operation mentioned in the previous lecture. AddRange(IEnumerable&lt;T&gt; collection)</li>
+      <li><strong>How it Works:</strong> It places the new item at the index specified by the current <code>Count</code>, and then increments the <code>Count</code>. If the <code>Count</code> becomes equal to the <code>Capacity</code> before adding, it will trigger the resizing operation mentioned in the previous lecture.</li>
+    </ul>
+    <h4><code>AddRange(IEnumerable&lt;T&gt; collection)</code></h4>
+    <ul>
       <li><strong>What it does:</strong> Efficiently adds all the elements from another collection (like an array or another list) to the end of the list.</li>
-      <li><strong>How it Works:</strong> It's more efficient than calling Add in a loop because it can calculate the total new size required, perform a single resizing operation if needed, and then copy the elements over in a highly optimized block operation.</li>
+      <li><strong>How it Works:</strong> It's <strong>more efficient than calling <code>Add</code> in a loop</strong> because it can calculate the total new size required, perform a <strong>single resizing operation</strong> if needed, and then copy the elements over in a highly optimized block operation.</li>
     </ul>
     <h3 id="sec-22-lec-3-add-and-addrange-example">Example</h3>
 
@@ -509,7 +523,7 @@ Console.WriteLine($&quot;After adding 2 items: Count: {shoppingList.Count},Capac
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -529,12 +543,16 @@ Console.WriteLine(&quot;Final list: &quot; + string.Join(&quot;, &quot;, numbers
 
     <h2 id="sec-22-lec-4-insert-and-insertrange">Lecture 4: Insert and InsertRange</h2>
     <h3 id="sec-22-lec-4-insert-and-insertrange-introduction">Introduction</h3>
-<p>While Add and AddRange always work at the end of the list, Insert and InsertRange give you the power to add elements at a specific index. Insert(int index, T item)</p>
+<p>While <code>Add</code> and <code>AddRange</code> always work at the end of the list, <strong><code>Insert</code> and <code>InsertRange</code></strong> give you the power to add elements at a <strong>specific index</strong>.</p>
+    <h4><code>Insert(int index, T item)</code></h4>
     <ul>
-      <li><strong>What it does:</strong> Inserts a single item into the list at the specified zero- based index.</li>
-      <li><strong>How it Works:</strong> This can be a slow operation for large lists. To insert an item at index i, the list must shift all existing elements from index i to the end one position to the right to make room. The cost of this operation grows as the list gets larger. InsertRange(int index, IEnumerable&lt;T&gt; collection)</li>
+      <li><strong>What it does:</strong> Inserts a single item into the list at the specified <strong>zero-based index</strong>.</li>
+      <li><strong>How it Works:</strong> This can be a <strong>slow operation for large lists</strong>. To insert an item at index <code>i</code>, the list must <strong>shift all existing elements</strong> from index <code>i</code> to the end one position to the right to make room. The cost of this operation grows as the list gets larger.</li>
+    </ul>
+    <h4><code>InsertRange(int index, IEnumerable&lt;T&gt; collection)</code></h4>
+    <ul>
       <li><strong>What it does:</strong> Inserts the elements of another collection into the list at the specified index.</li>
-      <li><strong>Performance:</strong> Like Insert, this can also be slow due to the shifting of existing elements.</li>
+      <li><strong>Performance:</strong> Like <code>Insert</code>, this can also be slow due to the shifting of existing elements.</li>
     </ul>
     <h3 id="sec-22-lec-4-insert-and-insertrange-example">Example</h3>
 
@@ -542,7 +560,7 @@ Console.WriteLine(&quot;Final list: &quot; + string.Join(&quot;, &quot;, numbers
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -558,22 +576,38 @@ Console.WriteLine(&quot;Corrected guest list: &quot; + string.Join(&quot;, &quot
 
     <h2 id="sec-22-lec-5-remove-removeat-removerange-removeall-clear">Lecture 5: Remove, RemoveAt, RemoveRange, RemoveAll, Clear</h2>
     <h3 id="sec-22-lec-5-remove-removeat-removerange-removeall-clear-introduction">Introduction</h3>
-<p>These methods provide a comprehensive toolkit for deleting elements from a List&lt;T&gt;. Methods for Deletion</p>
+<p>These methods provide a comprehensive toolkit for <strong>deleting elements</strong> from a <code>List&lt;T&gt;</code>.</p>
+    <h4>Methods for Deletion</h4>
     <ul>
-      <li>Remove(T item)</li>
-      <li><strong>What it does:</strong> Searches for the specified item and removes the first occurrence it finds.</li>
-      <li><strong>Return Value:</strong> It returns a bool—true if the item was found and removed, false otherwise.</li>
-      <li>RemoveAt(int index)</li>
-      <li><strong>What it does:</strong> Removes the element at the specified zero-based index.</li>
-      <li><strong>Performance:</strong> Like Insert, this can be a slow operation for large lists because all subsequent elements must be shifted one position to the left to fill the gap.</li>
-      <li>RemoveRange(int index, int count)</li>
-      <li><strong>What it does:</strong> Removes a block of count elements starting at index.</li>
-      <li>RemoveAll(Predicate&lt;T&gt; match)</li>
-      <li><strong>What it does:</strong> This is a very powerful method that removes all elements that match the condition defined by the provided predicate.</li>
-      <li><strong>Usage:</strong> You typically provide the condition as a lambda expression.</li>
-      <li>Clear()</li>
-      <li><strong>What it does:</strong> Removes all elements from the list.</li>
-      <li><strong>How it Works:</strong> It sets the Count property to 0 but does not change the Capacity. The internal array is not deallocated, which is an optimization if you intend to immediately start adding new items to the list again.</li>
+      <li><strong><code>Remove(T item)</code></strong>
+        <ul>
+          <li><strong>What it does:</strong> Searches for the specified item and removes the <strong>first occurrence</strong> it finds.</li>
+          <li><strong>Return Value:</strong> It returns a <code>bool</code>&mdash;<code>true</code> if the item was found and removed, <code>false</code> otherwise.</li>
+        </ul>
+      </li>
+      <li><strong><code>RemoveAt(int index)</code></strong>
+        <ul>
+          <li><strong>What it does:</strong> Removes the element at the specified <strong>zero-based index</strong>.</li>
+          <li><strong>Performance:</strong> Like <code>Insert</code>, this can be a slow operation for large lists because all subsequent elements must be shifted one position to the left to fill the gap.</li>
+        </ul>
+      </li>
+      <li><strong><code>RemoveRange(int index, int count)</code></strong>
+        <ul>
+          <li><strong>What it does:</strong> Removes a block of <code>count</code> elements starting at <code>index</code>.</li>
+        </ul>
+      </li>
+      <li><strong><code>RemoveAll(Predicate&lt;T&gt; match)</code></strong>
+        <ul>
+          <li><strong>What it does:</strong> This is a very powerful method that removes all elements that match the condition defined by the provided <strong>predicate</strong>.</li>
+          <li><strong>Usage:</strong> You typically provide the condition as a <strong>lambda expression</strong>.</li>
+        </ul>
+      </li>
+      <li><strong><code>Clear()</code></strong>
+        <ul>
+          <li><strong>What it does:</strong> Removes all elements from the list.</li>
+          <li><strong>How it Works:</strong> It sets the <code>Count</code> property to <code>0</code> but <strong>does not change the <code>Capacity</code></strong>. The internal array is not deallocated, which is an optimization if you intend to immediately start adding new items to the list again.</li>
+        </ul>
+      </li>
     </ul>
     <h3 id="sec-22-lec-5-remove-removeat-removerange-removeall-clear-example">Example</h3>
 
@@ -581,7 +615,7 @@ Console.WriteLine(&quot;Corrected guest list: &quot; + string.Join(&quot;, &quot
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -598,29 +632,37 @@ scores.RemoveAll(score =&gt; score &lt; 20);
 Console.WriteLine(&quot;After RemoveAll(&lt; 20): &quot; + string.Join(&quot;, &quot;, scores));
 // Clear the rest.
 scores.Clear();
-Console.WriteLine($&quot;After Clear: Count is {scores.Count}, Capacity is{scores.Capacity}&quot;);</code></pre>
+Console.WriteLine(
+    $&quot;After Clear: Count is {scores.Count}, Capacity is {scores.Capacity}&quot;);</code></pre>
     </div>
   
 
     <h2 id="sec-22-lec-6-indexof-binarysearch-contains">Lecture 6: IndexOf, BinarySearch, Contains</h2>
     <h3 id="sec-22-lec-6-indexof-binarysearch-contains-introduction">Introduction</h3>
-<p>These methods are used to find elements within a list. Methods for Searching</p>
+<p>These methods are used to <strong>find elements</strong> within a <code>List&lt;T&gt;</code>.</p>
+    <h4>Methods for Searching</h4>
     <ul>
-      <li>IndexOf(T item)</li>
-      <li><strong>What it does:</strong> Searches for an item and returns the zero-based index of its first occurrence.</li>
-      <li><strong>How it Works:</strong> It performs a linear search (O(n)), starting from the beginning.</li>
-      <li><strong>Return Value:</strong> If the item is found, it returns the index. If not found, it returns -1.</li>
-      <li>Contains(T item)</li>
-      <li><strong>What it does:</strong> A simple helper that returns a bool indicating whether an item exists in the list.</li>
-      <li><strong>How it Works:</strong> It's a convenient wrapper that internally calls IndexOf and checks if the result is not -1.</li>
-      <li>BinarySearch(T item)</li>
-      <li><strong>What it does:</strong> A highly efficient search method.</li>
-      <li><strong>Prerequisite:</strong> Just like with arrays, the list MUST BE SORTED</li>
-    </ul>
-<p>before you call this method. If it's not sorted, the results are unpredictable and incorrect.</p>
-    <ul>
-      <li><strong>How it Works:</strong> It uses the &quot;divide and conquer&quot; binary search algorithm (O(log n)), which is much faster than a linear search for large lists.</li>
-      <li><strong>Return Value:</strong> If found, it returns the index. If not found, it returns a negative number that can be used to determine where the item would be inserted.</li>
+      <li><strong><code>IndexOf(T item)</code></strong>
+        <ul>
+          <li><strong>What it does:</strong> Searches for an item and returns the zero-based index of its first occurrence.</li>
+          <li><strong>How it Works:</strong> It performs a <strong>linear search (O(n))</strong>, starting from the beginning.</li>
+          <li><strong>Return Value:</strong> If the item is found, it returns the index. If not found, it returns <strong><code>-1</code></strong>.</li>
+        </ul>
+      </li>
+      <li><strong><code>Contains(T item)</code></strong>
+        <ul>
+          <li><strong>What it does:</strong> A simple helper that returns a <code>bool</code> indicating whether an item exists in the list.</li>
+          <li><strong>How it Works:</strong> It's a convenient wrapper that internally calls <code>IndexOf</code> and checks if the result is not <code>-1</code>.</li>
+        </ul>
+      </li>
+      <li><strong><code>BinarySearch(T item)</code></strong>
+        <ul>
+          <li><strong>What it does:</strong> A highly efficient search method.</li>
+          <li><strong>Prerequisite:</strong> Just like with arrays, the list <strong>MUST BE SORTED</strong> before you call this method. If it's not sorted, the results are unpredictable and incorrect.</li>
+          <li><strong>How it Works:</strong> It uses the &quot;divide and conquer&quot; binary search algorithm (<strong>O(log n)</strong>), which is much faster than a linear search for large lists.</li>
+          <li><strong>Return Value:</strong> If found, it returns the index. If not found, it returns a negative number that can be used to determine where the item would be inserted.</li>
+        </ul>
+      </li>
     </ul>
     <h3 id="sec-22-lec-6-indexof-binarysearch-contains-example">Example</h3>
 
@@ -628,49 +670,56 @@ Console.WriteLine($&quot;After Clear: Count is {scores.Count}, Capacity is{score
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
-      <pre><code class="language-csharp">List&lt;string&gt; planets = new List&lt;string&gt; { &quot;Mercury&quot;, &quot;Venus&quot;, &quot;Earth&quot;,&quot;Mars&quot; };
+      <pre><code class="language-csharp">List&lt;string&gt; planets = new List&lt;string&gt; {
+    &quot;Mercury&quot;, &quot;Venus&quot;, &quot;Earth&quot;, &quot;Mars&quot;
+};
 // Contains
 bool hasEarth = planets.Contains(&quot;Earth&quot;);
 Console.WriteLine($&quot;Does the list contain Earth? {hasEarth}&quot;); // True
 // IndexOf
 int marsIndex = planets.IndexOf(&quot;Mars&quot;);
-Console.WriteLine($&quot;The index of Mars is: {marsIndex}&quot;); // 3int plutoIndex = planets.IndexOf(&quot;Pluto&quot;);
+Console.WriteLine($&quot;The index of Mars is: {marsIndex}&quot;); // 3
+int plutoIndex = planets.IndexOf(&quot;Pluto&quot;);
 Console.WriteLine($&quot;The index of Pluto is: {plutoIndex}&quot;); // -1
 // BinarySearch requires a sorted list.
 planets.Sort(); // Now the list is { &quot;Earth&quot;, &quot;Mars&quot;, &quot;Mercury&quot;, &quot;Venus&quot; }
-Console.WriteLine(&quot;\nSorted list: &quot; + string.Join(&quot;, &quot;, planets));int venusIndex = planets.BinarySearch(&quot;Venus&quot;);
-Console.WriteLine($&quot;After sorting, the index of Venus is: {venusIndex}&quot;); //
-3</code></pre>
+Console.WriteLine(&quot;\nSorted list: &quot; + string.Join(&quot;, &quot;, planets));
+int venusIndex = planets.BinarySearch(&quot;Venus&quot;);
+Console.WriteLine(
+    $&quot;After sorting, the index of Venus is: {venusIndex}&quot;); // 3</code></pre>
     </div>
   
 
     <h2 id="sec-22-lec-7-sort-and-reverse">Lecture 7: Sort and Reverse</h2>
     <h3 id="sec-22-lec-7-sort-and-reverse-introduction">Introduction</h3>
-<p>These are two essential instance methods on the List&lt;T&gt; class that allow you to rearrange the order of elements directly within the list. Both of these methods modify the list in place, meaning they do not create a new list but rather reorder the elements of the original one. Sort()</p>
+<p>These are two essential instance methods on the <code>List&lt;T&gt;</code> class that allow you to rearrange the order of elements directly within the list. Both of these methods modify the list <strong>in place</strong>, meaning they do not create a new list but rather reorder the elements of the original one.</p>
+    <h4><code>Sort()</code></h4>
     <ul>
       <li><strong>What it does:</strong> Sorts the elements in the entire list.</li>
-      <li><strong>How it Works:</strong> It uses a highly efficient introspective sort algorithm (a hybrid of Quicksort, Heapsort, and Insertion sort). The sorting behavior depends on the type T:</li>
-      <li>For primitive types like int and string, it uses their natural default order (ascending numerical or alphabetical).</li>
-      <li>For your own custom class objects, the class must implement the IComparable&lt;T&gt; interface to define its &quot;natural&quot; sort order. If it doesn't, calling Sort() will throw an exception. Alternatively, you can pass a custom sorting logic (an IComparer&lt;T&gt; or a Comparison&lt;T&gt; delegate) as a parameter to the Sort method.</li>
-      <li><strong>When to Use It:</strong> Whenever you need to order the elements of a list, for</li>
+      <li><strong>How it Works:</strong> It uses a highly efficient <strong>introspective sort</strong> algorithm (a hybrid of Quicksort, Heapsort, and Insertion sort). The sorting behavior depends on the type <code>T</code>:
+        <ul>
+          <li>For primitive types like <code>int</code> and <code>string</code>, it uses their natural default order (ascending numerical or alphabetical).</li>
+          <li>For your own custom class objects, the class must implement the <strong><code>IComparable&lt;T&gt;</code> interface</strong> to define its &quot;natural&quot; sort order. If it doesn't, calling <code>Sort()</code> will throw an exception. Alternatively, you can pass a custom sorting logic (an <code>IComparer&lt;T&gt;</code> or a <code>Comparison&lt;T&gt;</code> delegate) as a parameter to the <code>Sort</code> method.</li>
+        </ul>
+      </li>
+      <li><strong>When to Use It:</strong> Whenever you need to order the elements of a list, for example, to display a list of names alphabetically or a list of scores from lowest to highest.</li>
     </ul>
-    <h3 id="sec-22-lec-7-sort-and-reverse-example">example</h3>
-<p>, to display a list of names alphabetically or a list of scores from lowest to highest. Reverse()</p>
+    <h4 id="sec-22-lec-7-sort-and-reverse-example"><code>Reverse()</code></h4>
     <ul>
-      <li><strong>What it does:</strong> Reverses the sequence of the elements in the entire list. The first element becomes the last, the second becomes the second-to- last, and so on.</li>
-      <li><strong>How it Works:</strong> It swaps the elements in place, making it a very efficient operation.</li>
+      <li><strong>What it does:</strong> Reverses the sequence of the elements in the entire list. The first element becomes the last, the second becomes the second-to-last, and so on.</li>
+      <li><strong>How it Works:</strong> It swaps the elements <strong>in place</strong>, making it a very efficient operation.</li>
     </ul>
-    <h3 id="sec-22-lec-7-sort-and-reverse-example">Example</h3>
+    <h3 id="sec-22-lec-7-sort-and-reverse-example-2">Example</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -678,27 +727,39 @@ Console.WriteLine($&quot;After sorting, the index of Venus is: {venusIndex}&quot
 Console.WriteLine(&quot;Original list: &quot; + string.Join(&quot;, &quot;, scores));
 // Sort the list in place (ascending).
 scores.Sort();
-Console.WriteLine(&quot;After Sort(): 	&quot; + string.join(&quot;, &quot;, scores));
+Console.WriteLine(&quot;After Sort():    &quot; + string.Join(&quot;, &quot;, scores));
 // Reverse the now-sorted list to get descending order.
 scores.Reverse();
 Console.WriteLine(&quot;After Reverse(): &quot; + string.Join(&quot;, &quot;, scores));</code></pre>
     </div>
   
     <h3 id="sec-22-lec-7-sort-and-reverse-output">Output</h3>
-<p>Original list: 88, 54, 95, 72, 68</p>
-<p>After Sort(): 54, 68, 72, 88, 95</p>
-<p>After Reverse(): 95, 88, 72, 68, 54</p>
+    <div class="code-block-container">
+      <div class="code-header">
+        <span class="code-lang-label">Output</span>
+      </div>
+      <pre><code class="language-plaintext">Original list: 88, 54, 95, 72, 68
+After Sort():    54, 68, 72, 88, 95
+After Reverse(): 95, 88, 72, 68, 54</code></pre>
+    </div>
 
     <h2 id="sec-22-lec-8-toarray-and-foreach">Lecture 8: ToArray and ForEach</h2>
     <h3 id="sec-22-lec-8-toarray-and-foreach-introduction">Introduction</h3>
-<p>These are two useful utility methods on the List&lt;T&gt; class for converting the list and performing actions on its elements. ToArray()</p>
+<p>These are two useful utility methods on the <code>List&lt;T&gt;</code> class for converting the list and performing actions on its elements.</p>
+    <h4><code>ToArray()</code></h4>
     <ul>
-      <li><strong>What it does:</strong> Creates and returns a new array of type T[] containing all the elements from the list in the same order.</li>
-      <li>Why and When to Use It:</li>
-      <li>When you need to pass your collection to a legacy method or an API that specifically requires an array.</li>
-      <li>When you want a fixed &quot;snapshot&quot; of the list at a certain point in time. The returned array is a separate copy, so future changes to the original list will not affect the array. ForEach(Action&lt;T&gt; action)</li>
+      <li><strong>What it does:</strong> Creates and returns a new array of type <code>T[]</code> containing all the elements from the list in the same order.</li>
+      <li><strong>Why and When to Use It:</strong>
+        <ul>
+          <li>When you need to pass your collection to a legacy method or an API that specifically requires an array.</li>
+          <li>When you want a <strong>fixed &quot;snapshot&quot;</strong> of the list at a certain point in time. The returned array is a separate copy, so future changes to the original list will not affect the array.</li>
+        </ul>
+      </li>
+    </ul>
+    <h4><code>ForEach(Action&lt;T&gt; action)</code></h4>
+    <ul>
       <li><strong>What it does:</strong> Executes a given action on each element of the list. The action is provided as a delegate, almost always as a concise lambda expression.</li>
-      <li><strong>How it differs from a foreach loop:</strong> This is a common interview point. A foreach loop is a C# language construct that works on any collection that implements IEnumerable&lt;T&gt;. The ForEach() method is a specific method that only exists on the List&lt;T&gt; class. While they can achieve similar results, the foreach loop is generally considered more readable and is universally applicable, making it the preferred choice in most style guides.</li>
+      <li><strong>How it differs from a <code>foreach</code> loop:</strong> This is a common interview point. A <code>foreach</code> loop is a C# language construct that works on <strong>any collection that implements <code>IEnumerable&lt;T&gt;</code></strong>. The <code>ForEach()</code> method is a specific method that <strong>only exists on the <code>List&lt;T&gt;</code> class</strong>. While they can achieve similar results, the <code>foreach</code> loop is generally considered more readable and is universally applicable, making it the preferred choice in most style guides.</li>
     </ul>
     <h3 id="sec-22-lec-8-toarray-and-foreach-example">Example</h3>
 
@@ -706,42 +767,49 @@ Console.WriteLine(&quot;After Reverse(): &quot; + string.Join(&quot;, &quot;, sc
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
       <pre><code class="language-csharp">List&lt;string&gt; technologies = new List&lt;string&gt; { &quot;C#&quot;, &quot;SQL&quot;, &quot;Azure&quot; };
 // --- Using ToArray ---
 string[] techArray = technologies.ToArray();
-Console.WriteLine($&quot;The type of techArray is:{techArray.GetType().Name}&quot;);
+Console.WriteLine(
+    $&quot;The type of techArray is: {techArray.GetType().Name}&quot;);
 // --- Using ForEach ---
-Console.WriteLine(&quot;\nPrinting items using ForEach():&quot;);technologies.ForEach(tech =&gt; Console.WriteLine($&quot;- {tech}&quot;));</code></pre>
+Console.WriteLine(&quot;\nPrinting items using ForEach():&quot;);
+technologies.ForEach(tech =&gt; Console.WriteLine($&quot;- {tech}&quot;));</code></pre>
     </div>
   
 
     <h2 id="sec-22-lec-9-the-find-family-of-methods">Lecture 9: The Find Family of Methods</h2>
     <h3 id="sec-22-lec-9-the-find-family-of-methods-introduction">Introduction</h3>
-<p>This group of powerful methods allows you to search a list for elements that match a specific condition. They all take a Predicate&lt;T&gt; as a parameter, which is a delegate that takes an element T and returns a bool. You will almost always provide this condition as a lambda expression. The Methods</p>
+<p>This group of powerful methods allows you to search a list for elements that match a <strong>specific condition</strong>. They all take a <strong><code>Predicate&lt;T&gt;</code></strong> as a parameter, which is a delegate that takes an element <code>T</code> and returns a <code>bool</code>. You will almost always provide this condition as a <strong>lambda expression</strong>.</p>
+    <h4>The Methods</h4>
     <ul>
-      <li>Exists(Predicate&lt;T&gt; match): Returns true if at least one element in the list matches the predicate. It stops searching as soon as it finds a match.</li>
-      <li>Find(Predicate&lt;T&gt; match): Returns the first element that matches the predicate. If no match is found, it returns the default value for the type T (e.g., null for objects, 0 for int).</li>
-      <li>FindLast(Predicate&lt;T&gt; match): Same as Find, but it starts searching from the end of the list and works backwards.</li>
-      <li>FindAll(Predicate&lt;T&gt; match): Returns a new List&lt;T&gt; containing all elements from the original list that match the predicate.</li>
-      <li>FindIndex(Predicate&lt;T&gt; match): Returns the zero-based index of the first element that matches the predicate. Returns -1 if no match is found.</li>
-      <li>FindLastIndex(Predicate&lt;T&gt; match): Same as FindIndex, but it searches backwards from the end.</li>
+      <li><strong><code>Exists(Predicate&lt;T&gt; match)</code>:</strong> Returns <code>true</code> if at least one element in the list matches the predicate. It stops searching as soon as it finds a match.</li>
+      <li><strong><code>Find(Predicate&lt;T&gt; match)</code>:</strong> Returns the <strong>first element</strong> that matches the predicate. If no match is found, it returns the default value for the type <code>T</code> (e.g., <code>null</code> for objects, <code>0</code> for <code>int</code>).</li>
+      <li><strong><code>FindLast(Predicate&lt;T&gt; match)</code>:</strong> Same as <code>Find</code>, but it starts searching from the end of the list and works backwards.</li>
+      <li><strong><code>FindAll(Predicate&lt;T&gt; match)</code>:</strong> Returns a <strong>new <code>List&lt;T&gt;</code></strong> containing all elements from the original list that match the predicate.</li>
+      <li><strong><code>FindIndex(Predicate&lt;T&gt; match)</code>:</strong> Returns the <strong>zero-based index</strong> of the first element that matches the predicate. Returns <code>-1</code> if no match is found.</li>
+      <li><strong><code>FindLastIndex(Predicate&lt;T&gt; match)</code>:</strong> Same as <code>FindIndex</code>, but it searches backwards from the end.</li>
     </ul>
     <h3 id="sec-22-lec-9-the-find-family-of-methods-example">Example</h3>
-<p>Let's use a list of Product objects to demonstrate these methods.</p>
+<p>Let's use a list of <code>Product</code> objects to demonstrate these methods.</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
-      <pre><code class="language-csharp">public class Product { public string Name; public decimal Price; }
+      <pre><code class="language-csharp">public class Product
+{
+    public string Name;
+    public decimal Price;
+}
 List&lt;Product&gt; products = new List&lt;Product&gt;
 {
     new Product { Name = &quot;Laptop&quot;, Price = 1200 },
@@ -751,23 +819,11 @@ List&lt;Product&gt; products = new List&lt;Product&gt;
 };
 // --- Exists ---
 bool isAnythingExpensive = products.Exists(p =&gt; p.Price &gt; 1000);
-Console.WriteLine($&quot;Are there any expensive products?</code></pre>
-    </div>
-  
-<p>{isAnythingExpensive}&quot;); // True</p>
-
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">// --- Find ---
+Console.WriteLine(
+    $&quot;Are there any expensive products? {isAnythingExpensive}&quot;); // True
+// --- Find ---
 Product cheapItem = products.Find(p =&gt; p.Price &lt; 50);
-Console.WriteLine($&quot;First cheap item found: {cheapItem.Name}&quot;); //
-Mouse
+Console.WriteLine($&quot;First cheap item found: {cheapItem.Name}&quot;); // Mouse
 // --- FindAll ---
 List&lt;Product&gt; affordableItems = products.FindAll(p =&gt; p.Price &lt; 200);
 Console.WriteLine(&quot;\nAffordable Items:&quot;);
@@ -783,13 +839,13 @@ Console.WriteLine($&quot;\nThe index of Keyboard is: {keyboardIndex}&quot;); // 
 
     <h2 id="sec-22-lec-10-convertall">Lecture 10: ConvertAll</h2>
     <h3 id="sec-22-lec-10-convertall-introduction">Introduction</h3>
-<p>The ConvertAll method is a specific feature of the List&lt;T&gt; class that creates a new list by converting every element from the original list to a new type. It applies a specified conversion logic to each element individually.</p>
+<p>The <strong><code>ConvertAll</code> method</strong> is a specific feature of the <code>List&lt;T&gt;</code> class that creates a new list by <strong>converting every element</strong> from the original list to a new type. It applies a specified conversion logic to each element individually.</p>
     <h3 id="sec-22-lec-10-convertall-how-it-works">How It Works</h3>
-<p>It takes a Converter&lt;TInput, TOutput&gt; delegate as its parameter. This delegate is essentially a Func&lt;TInput, TOutput&gt;—it takes an item of the input type and returns a corresponding item of the output type. ConvertAll iterates through the source list, calls your converter delegate for each item, and adds the returned value to the new list it creates.</p>
-    <h3 id="sec-22-lec-10-convertall-when-to-use-it">When to Use It</h3>
-<p>&amp; The LINQ Select Method ConvertAll is useful when you need to project or transform every item in a list into a new form. For example, getting a list of all product names from a list of Product objects.</p>
+<p>It takes a <strong><code>Converter&lt;TInput, TOutput&gt;</code> delegate</strong> as its parameter. This delegate is essentially a <code>Func&lt;TInput, TOutput&gt;</code>&mdash;it takes an item of the input type and returns a corresponding item of the output type. <code>ConvertAll</code> iterates through the source list, calls your converter delegate for each item, and adds the returned value to the new list it creates.</p>
+    <h3 id="sec-22-lec-10-convertall-when-to-use-it">When to Use It &amp; The LINQ Select Method</h3>
+<p><code>ConvertAll</code> is useful when you need to <strong>project or transform</strong> every item in a list into a new form. For example, getting a list of all product names from a list of <code>Product</code> objects.</p>
     <h3 id="sec-22-lec-10-convertall-important-note">Important Note</h3>
-<p>In modern C#, this operation is more commonly performed using the LINQ extension method .Select(). The .Select() method does the exact same thing but has the advantage of working on any collection that implements IEnumerable&lt;T&gt;, not just List&lt;T&gt;. Understanding ConvertAll is good, but for new code, .Select() is generally preferred for its versatility.</p>
+<p>In modern C#, this operation is more commonly performed using the <strong>LINQ extension method <code>.Select()</code></strong>. The <code>.Select()</code> method does the exact same thing but has the advantage of working on <strong>any collection that implements <code>IEnumerable&lt;T&gt;</code></strong>, not just <code>List&lt;T&gt;</code>. Understanding <code>ConvertAll</code> is good, but for new code, <code>.Select()</code> is generally preferred for its versatility.</p>
     <h3 id="sec-22-lec-10-convertall-example">Example</h3>
 <p>Let's convert a list of number strings into a list of actual integers.</p>
 
@@ -797,7 +853,7 @@ Console.WriteLine($&quot;\nThe index of Keyboard is: {keyboardIndex}&quot;); // 
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -806,7 +862,7 @@ Console.WriteLine($&quot;\nThe index of Keyboard is: {keyboardIndex}&quot;); // 
 List&lt;int&gt; integers = numberStrings.ConvertAll(s =&gt; int.Parse(s));
 // The 'integers' list is now a new List&lt;int&gt; { 10, 25, 50, 100 }.
 int sum = 0;
-foreach(int num in integers)
+foreach (int num in integers)
 {
     sum += num;
 }
@@ -816,27 +872,44 @@ Console.WriteLine($&quot;The sum is: {sum}&quot;); // Output: 185</code></pre>
 
     <h2 id="sec-22-lec-11-dictionary">Lecture 11: Dictionary</h2>
     <h3 id="sec-22-lec-11-dictionary-introduction">Introduction</h3>
-<p>A Dictionary is a collection of key-value pairs. Think of it like a real-world dictionary: you use a unique word (the key) to look up its definition (the value). In C#, every key in a Dictionary&lt;TKey, TValue&gt; must be unique, and it is used to store and retrieve its corresponding value. Dictionaries are incredibly powerful and are one ofthe most widely used collection types for high-speed data lookups.</p>
-    <h3 id="sec-22-lec-11-dictionary-how-it-works">How It Works</h3>
-<p>The Hash Table Internally, a Dictionary is implemented using a hash table. This is a critical concept for understanding its performance. When you add a key-value pair:</p>
+<p>A <strong><code>Dictionary</code></strong> is a collection of <strong>key-value pairs</strong>. Think of it like a real-world dictionary: you use a unique word (the <strong>key</strong>) to look up its definition (the <strong>value</strong>). In C#, every key in a <code>Dictionary&lt;TKey, TValue&gt;</code> <strong>must be unique</strong>, and it is used to store and retrieve its corresponding value. Dictionaries are incredibly powerful and are one of the most widely used collection types for <strong>high-speed data lookups</strong>.</p>
+    <h3 id="sec-22-lec-11-dictionary-how-it-works">How It Works: The Hash Table</h3>
+<p>Internally, a <code>Dictionary</code> is implemented using a <strong>hash table</strong>. This is a critical concept for understanding its performance. When you add a key-value pair:</p>
     <ol>
-      <li>The dictionary calls the key's GetHashCode() method to generate an integer hash code.</li>
-      <li>It uses this hash code to calculate an index, which points to a specific &quot;bucket&quot; in its internal array.</li>
-      <li>It stores the key-value pair in that bucket. When you want to retrieve a value using its key, the dictionary calculates the key's hash code again, goes directly to the correct bucket, and then uses the key's Equals() method to find the exact match among the few items in that bucket. This process is extremely fast, with additions, removals, and lookups all averaging O(1), or constant time, performance. Key Methods and Properties</li>
+      <li>The dictionary calls the key's <strong><code>GetHashCode()</code></strong> method to generate an integer hash code.</li>
+      <li>It uses this hash code to calculate an index, which points to a specific <strong>&quot;bucket&quot;</strong> in its internal array.</li>
+      <li>It stores the key-value pair in that bucket.</li>
     </ol>
+<p>When you want to retrieve a value using its key, the dictionary calculates the key's hash code again, goes directly to the correct bucket, and then uses the key's <code>Equals()</code> method to find the exact match among the few items in that bucket. This process is extremely fast, with additions, removals, and lookups all averaging <strong>O(1), or constant time, performance</strong>.</p>
+    <h4>Key Methods and Properties</h4>
     <ul>
-      <li>Adding Items:</li>
-      <li>myDict.Add(key, value): Adds a new pair. Throws an ArgumentException if the key already exists.</li>
-      <li>myDict[key] = value: The indexer syntax. If the key exists, it overwrites the existing value. If the key does not exist, it creates a new entry. This is often more convenient than Add.</li>
-      <li>Accessing Items:</li>
-      <li>value = myDict[key]: Retrieves the value for the given key. Throws a KeyNotFoundException if the key does not exist.</li>
-      <li>Safe Access and Checking:</li>
-      <li><strong>ContainsKey(key):</strong> Returns true if the key exists, false otherwise. This is the safe way to check before using the indexer.</li>
-      <li>bool success = TryGetValue(key, out TValue value): The preferred modern way. It tries to get the value. If successful, it returns true and puts the value in the out parameter. If not, it returns false and does not throw an exception.</li>
-      <li>Removing Items:</li>
-      <li><strong>Remove(key):</strong> Removes the key-value pair with the specified key.</li>
-      <li>Iterating:</li>
-      <li>You can iterate over myDict.Keys, myDict.Values, or the dictionary itself, which gives you KeyValuePair&lt;TKey, TValue&gt; objects.</li>
+      <li><strong>Adding Items:</strong>
+        <ul>
+          <li><code>myDict.Add(key, value)</code>: Adds a new pair. Throws an <strong><code>ArgumentException</code></strong> if the key already exists.</li>
+          <li><code>myDict[key] = value</code>: The indexer syntax. If the key exists, it <strong>overwrites the existing value</strong>. If the key does not exist, it creates a new entry. This is often more convenient than <code>Add</code>.</li>
+        </ul>
+      </li>
+      <li><strong>Accessing Items:</strong>
+        <ul>
+          <li><code>value = myDict[key]</code>: Retrieves the value for the given key. Throws a <strong><code>KeyNotFoundException</code></strong> if the key does not exist.</li>
+        </ul>
+      </li>
+      <li><strong>Safe Access and Checking:</strong>
+        <ul>
+          <li><strong><code>ContainsKey(key)</code>:</strong> Returns <code>true</code> if the key exists, <code>false</code> otherwise. This is the safe way to check before using the indexer.</li>
+          <li><strong><code>bool success = TryGetValue(key, out TValue value)</code>:</strong> The <strong>preferred modern way</strong>. It tries to get the value. If successful, it returns <code>true</code> and puts the value in the <code>out</code> parameter. If not, it returns <code>false</code> and does not throw an exception.</li>
+        </ul>
+      </li>
+      <li><strong>Removing Items:</strong>
+        <ul>
+          <li><strong><code>Remove(key)</code>:</strong> Removes the key-value pair with the specified key.</li>
+        </ul>
+      </li>
+      <li><strong>Iterating:</strong>
+        <ul>
+          <li>You can iterate over <code>myDict.Keys</code>, <code>myDict.Values</code>, or the dictionary itself, which gives you <strong><code>KeyValuePair&lt;TKey, TValue&gt;</code></strong> objects.</li>
+        </ul>
+      </li>
     </ul>
     <h3 id="sec-22-lec-11-dictionary-example">Example</h3>
 
@@ -844,7 +917,7 @@ Console.WriteLine($&quot;The sum is: {sum}&quot;); // Output: 185</code></pre>
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -877,29 +950,35 @@ foreach (KeyValuePair&lt;int, string&gt; student in studentRoster)
 
     <h2 id="sec-22-lec-12-sortedlist">Lecture 12: SortedList</h2>
     <h3 id="sec-22-lec-12-sortedlist-introduction">Introduction</h3>
-<p>A SortedList&lt;TKey, TValue&gt; is a collection of key-value pairs that maintains its elements sorted by the key. Whenever you add a new item, it is automatically inserted into the correct position to keep the entire collection sorted.</p>
+<p>A <strong><code>SortedList&lt;TKey, TValue&gt;</code></strong> is a collection of key-value pairs that maintains its elements <strong>sorted by the key</strong>. Whenever you add a new item, it is automatically inserted into the correct position to keep the entire collection sorted.</p>
     <h3 id="sec-22-lec-12-sortedlist-how-it-works">How It Works: Internal Arrays</h3>
-<p>Unlike a Dictionary's hash table, a SortedList internally uses two separate arrays: one to store the keys and one to store the values. It keeps these arrays synchronized and sorted at all times. Performance Trade-offs This internal structure leads to a very specific performance profile, which is a key interview topic.</p>
+<p>Unlike a <code>Dictionary</code>'s hash table, a <code>SortedList</code> internally uses <strong>two separate arrays</strong>: one to store the keys and one to store the values. It keeps these arrays synchronized and sorted at all times.</p>
+    <h4>Performance Trade-offs</h4>
+<p>This internal structure leads to a very specific performance profile, which is a key interview topic:</p>
     <ul>
-      <li><strong>Additions and Removals are SLOW (O(n)):</strong> To add a new item, the SortedList may have to shift a large number of elements in its internal arrays to make room in the correct sorted position.</li>
-      <li><strong>Lookups are FAST (O(log n)):</strong> Because the keys are always sorted, it can use a highly efficient binary search to find an item by its key. Why and When to Use It You should choose a SortedList over a Dictionary only in scenarios where:</li>
+      <li><strong>Additions and Removals are SLOW (<code>O(n)</code>):</strong> To add a new item, the <code>SortedList</code> may have to shift a large number of elements in its internal arrays to make room in the correct sorted position.</li>
+      <li><strong>Lookups are FAST (<code>O(log n)</code>):</strong> Because the keys are always sorted, it can use a highly efficient <strong>binary search</strong> to find an item by its key.</li>
     </ul>
+    <h4>Why and When to Use It</h4>
+<p>You should choose a <code>SortedList</code> over a <code>Dictionary</code> only in scenarios where:</p>
     <ol>
-      <li>You need your collection to always remain sorted by key.</li>
-      <li>Your usage pattern involves many more lookups than insertions or deletions. If you just need fast lookups and don't care about sort order, Dictionary&lt;TKey, TValue&gt; is almost always the better choice due to its faster add/remove performance.</li>
+      <li>You need your collection to <strong>always remain sorted by key</strong>.</li>
+      <li>Your usage pattern involves <strong>many more lookups than insertions or deletions</strong>.</li>
     </ol>
+<p>If you just need fast lookups and don't care about sort order, <strong><code>Dictionary&lt;TKey, TValue&gt;</code></strong> is almost always the better choice due to its faster add/remove performance.</p>
     <h3 id="sec-22-lec-12-sortedlist-example">Example</h3>
-<p>SortedList&lt;int, string&gt; appointmentSchedule = new SortedList&lt;int, string&gt;();</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
-      <pre><code class="language-csharp">// Items are added and automatically sorted by the key (the time).
+      <pre><code class="language-csharp">SortedList&lt;int, string&gt; appointmentSchedule =
+    new SortedList&lt;int, string&gt;();
+// Items are added and automatically sorted by the key (the time).
 appointmentSchedule.Add(1100, &quot;Meet with Bob&quot;);
 appointmentSchedule.Add(900, &quot;Team Standup&quot;);
 appointmentSchedule.Add(1400, &quot;Deploy to Production&quot;);
@@ -911,33 +990,64 @@ foreach (var appointment in appointmentSchedule)
     </div>
   
     <h3 id="sec-22-lec-12-sortedlist-output">Output</h3>
-<p>--- Today's Schedule (Sorted) --- 900: Team Standup 1100: Meet with Bob 1400: Deploy to Production</p>
+    <div class="code-block-container">
+      <div class="code-header">
+        <span class="code-lang-label">Output</span>
+      </div>
+      <pre><code class="language-plaintext">--- Today's Schedule (Sorted) ---
+900: Team Standup
+1100: Meet with Bob
+1400: Deploy to Production</code></pre>
+    </div>
 
     <h2 id="sec-22-lec-13-hashtable">Lecture 13: Hashtable</h2>
     <h3 id="sec-22-lec-13-hashtable-introduction">Introduction</h3>
-<p>A Hashtable is the non-generic, legacy version of Dictionary&lt;TKey, TValue&gt;. It comes from the System.Collections namespace and was heavily used before generics were introduced in C# 2.0.</p>
+<p>A <strong><code>Hashtable</code></strong> is the <strong>non-generic, legacy version</strong> of <code>Dictionary&lt;TKey, TValue&gt;</code>. It comes from the <code>System.Collections</code> namespace and was heavily used before generics were introduced in C# 2.0.</p>
     <h3 id="sec-22-lec-13-hashtable-how-it-works">How It Works</h3>
-<p>It functions similarly to a Dictionary, using a hash table for fast lookups. The crucial difference is that it stores both its keys and values as the object type. Disadvantages and Why Not to Use It You should avoid using Hashtable in all modern C# code. The generic Dictionary&lt;TKey, TValue&gt; is superior in every way.</p>
+<p>It functions similarly to a <code>Dictionary</code>, using a hash table for fast lookups. The crucial difference is that it stores both its keys and values as the <strong><code>object</code> type</strong>.</p>
+    <h4>Disadvantages and Why Not to Use It</h4>
+<p>You should <strong>avoid using <code>Hashtable</code></strong> in all modern C# code. The generic <code>Dictionary&lt;TKey, TValue&gt;</code> is superior in every way:</p>
     <ol>
-      <li>Not Type-Safe: You can add keys and values of any type to the same Hashtable, which can lead to logical errors. myHashtable.Add(1, &quot;Alice&quot;); // int key, string value myHashtable.Add(&quot;Bob&quot;, 2); // string key, int value</li>
-      <li><strong>Performance Issues (Boxing):</strong> If you use value types (like int) as keys or values, they must be boxed into an object to be stored. This causes performance degradation.</li>
-      <li><strong>Requires Casting:</strong> When you retrieve a value, it comes back as object. You must perform an explicit cast back to its original type, which is verbose and risks a run-time InvalidCastException. Interview Perspective</li>
+      <li><strong>Not Type-Safe:</strong> You can add keys and values of any type to the same <code>Hashtable</code>, which can lead to logical errors:
+        <div class="code-block-container">
+          <div class="code-header">
+            <span class="code-lang-label">C#</span>
+            <button class="copy-btn" aria-label="Copy code">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              Copy
+            </button>
+          </div>
+          <pre><code class="language-csharp">myHashtable.Add(1, &quot;Alice&quot;);   // int key, string value
+myHashtable.Add(&quot;Bob&quot;, 2);     // string key, int value</code></pre>
+        </div>
+      </li>
+      <li><strong>Performance Issues (Boxing):</strong> If you use value types (like <code>int</code>) as keys or values, they must be <strong>boxed</strong> into an <code>object</code> to be stored. This causes performance degradation.</li>
+      <li><strong>Requires Casting:</strong> When you retrieve a value, it comes back as <code>object</code>. You must perform an <strong>explicit cast</strong> back to its original type, which is verbose and risks a run-time <code>InvalidCastException</code>.</li>
     </ol>
-    <ul>
-      <li><strong>Question:</strong> &quot;What's the difference between a Dictionary and a Hashtable?&quot;</li>
-      <li><strong>Ideal Answer:</strong> &quot;A Hashtable is the older, non-generic collection, while Dictionary is the modern, generic equivalent. The main difference is that Dictionary is type-safe—it enforces that all keys and values are of the specified generic types at compile time. Hashtable stores everything as object, which requires casting on retrieval and causes performance issues due to boxing with value types. For these reasons, Dictionary&lt;TKey, TValue&gt; should always be preferred in modern code.&quot;</li>
-    </ul>
+    <div class="callout callout-tip">
+      <div class="callout-header">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5"></path></svg>
+        <span>Interview Perspective</span>
+      </div>
+      <div class="callout-content">
+        <ul>
+          <li><strong>Question:</strong> &quot;What's the difference between a <code>Dictionary</code> and a <code>Hashtable</code>?&quot;</li>
+          <li><strong>Ideal Answer:</strong> &quot;A <code>Hashtable</code> is the older, non-generic collection, while <strong><code>Dictionary</code></strong> is the modern, generic equivalent. The main difference is that <code>Dictionary</code> is <strong>type-safe</strong>&mdash;it enforces that all keys and values are of the specified generic types at compile time. <code>Hashtable</code> stores everything as <code>object</code>, which requires casting on retrieval and causes performance issues due to <strong>boxing</strong> with value types. For these reasons, <code>Dictionary&lt;TKey, TValue&gt;</code> should always be preferred in modern code.&quot;</li>
+        </ul>
+      </div>
+    </div>
 
     <h2 id="sec-22-lec-14-hashset">Lecture 14: HashSet</h2>
     <h3 id="sec-22-lec-14-hashset-introduction">Introduction</h3>
-<p>A HashSet&lt;T&gt; is a collection that contains unique elements in no particular order. It is designed for high-performance set operations and to enforce uniqueness among its items. Think of it as a bag where you can only have one of each specific item.</p>
-    <h3 id="sec-22-lec-14-hashset-how-it-works">How It Works</h3>
-<p>A Hash Table for Uniqueness Like a Dictionary, a HashSet&lt;T&gt; is based on a hash table internally. This allows it to perform additions, removals, and—most importantly—checks for containment at an extremely fast, average O(1) speed. Its key feature is that it automatically enforces uniqueness.</p>
-<p>If you try to add an item that, according to its Equals() method, already exists in the set, the Add method simply returns false and the collection remains unchanged. No exception is thrown. Why and When to Use It</p>
+<p>A <strong><code>HashSet&lt;T&gt;</code></strong> is a collection that contains <strong>unique elements</strong> in no particular order. It is designed for <strong>high-performance set operations</strong> and to enforce uniqueness among its items. Think of it as a bag where you can only have one of each specific item.</p>
+    <h3 id="sec-22-lec-14-hashset-how-it-works">How It Works: A Hash Table for Uniqueness</h3>
+<p>Like a <code>Dictionary</code>, a <code>HashSet&lt;T&gt;</code> is based on a <strong>hash table</strong> internally. This allows it to perform additions, removals, and&mdash;most importantly&mdash;checks for containment at an extremely fast, average <strong><code>O(1)</code> speed</strong>. Its key feature is that it <strong>automatically enforces uniqueness</strong>.</p>
+<p>If you try to add an item that, according to its <code>Equals()</code> method, already exists in the set, the <code>Add</code> method simply returns <strong><code>false</code></strong> and the collection remains unchanged. No exception is thrown.</p>
+    <h4>Why and When to Use It</h4>
     <ol>
       <li><strong>Maintaining Uniqueness:</strong> When you need a collection that guarantees all its items are unique. For example, keeping track of all the unique visitors to a website.</li>
-      <li>High-Speed Lookups: When your primary need is to quickly check if an item exists in a collection, without needing to store a &quot;value&quot; like in a Dictionary. myHashSet.Contains(item) is much faster than myList.Contains(item) for large collections.</li>
-      <li><strong>Set Operations:</strong> It provides efficient methods for mathematical set operations like UnionWith, IntersectWith, and ExceptWith.</li>
+      <li><strong>High-Speed Lookups:</strong> When your primary need is to quickly check if an item exists in a collection, without needing to store a &quot;value&quot; like in a <code>Dictionary</code>. <code>myHashSet.Contains(item)</code> is much faster than <code>myList.Contains(item)</code> for large collections.</li>
+      <li><strong>Set Operations:</strong> It provides efficient methods for mathematical set operations like <code>UnionWith</code>, <code>IntersectWith</code>, and <code>ExceptWith</code>.</li>
     </ol>
     <h3 id="sec-22-lec-14-hashset-example">Example</h3>
 
@@ -945,7 +1055,7 @@ foreach (var appointment in appointmentSchedule)
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -954,40 +1064,18 @@ HashSet&lt;string&gt; tags = new HashSet&lt;string&gt;();
 tags.Add(&quot;c#&quot;);
 tags.Add(&quot;programming&quot;);
 tags.Add(&quot;guide&quot;);
-// Try to add a duplicate item.</code></pre>
-    </div>
-  
-<p>bool wasAdded = tags.Add(&quot;c#&quot;); // The Add method returns false.</p>
-
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">Console.WriteLine($&quot;Was 'c#' added again? {wasAdded}&quot;);
-Console.WriteLine($&quot;Total unique tags: {tags.Count}&quot;); // The count is still
-3.
+// Try to add a duplicate item.
+bool wasAdded = tags.Add(&quot;c#&quot;); // The Add method returns false.
+Console.WriteLine($&quot;Was 'c#' added again? {wasAdded}&quot;);
+Console.WriteLine($&quot;Total unique tags: {tags.Count}&quot;); // The count is still 3.
 Console.WriteLine(&quot;\nFinal Tags:&quot;);
 foreach (string tag in tags)
 {
     Console.WriteLine($&quot;- {tag}&quot;);
 }
-// Check for existence - this is very fast.</code></pre>
-    </div>
-  
-
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
+// Check for existence - this is very fast.
+if (tags.Contains(&quot;guide&quot;))
+{
     Console.WriteLine(&quot;\nThe post is filed under 'guide'.&quot;);
 }</code></pre>
     </div>
@@ -995,42 +1083,53 @@ foreach (string tag in tags)
 
     <h2 id="sec-22-lec-15-arraylist">Lecture 15: ArrayList</h2>
     <h3 id="sec-22-lec-15-arraylist-introduction">Introduction</h3>
-<p>An ArrayList is the non-generic, legacy version of List&lt;T&gt;. It comes from the older System.Collections namespace and was the primary tool for creating dynamically-sized collections before generics were introduced in C# 2.0.</p>
+<p>An <strong><code>ArrayList</code></strong> is the <strong>non-generic, legacy version</strong> of <code>List&lt;T&gt;</code>. It comes from the older <code>System.Collections</code> namespace and was the primary tool for creating dynamically-sized collections before generics were introduced in C# 2.0.</p>
     <h3 id="sec-22-lec-15-arraylist-how-it-works">How It Works</h3>
-<p>It functions similarly to a List&lt;T&gt;, using a dynamic internal array that resizes itself as needed. The crucial difference is that it stores all of its elements as the base type object. Disadvantages and Why Not to Use It You should avoid using ArrayList in all modern C# code.</p>
-<p>The generic List&lt;T&gt; is superior in every way for these critical reasons: Not Type-Safe: You can add any type of data to the same ArrayList, which can lead to logical errors and messy code.</p>
-
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">ArrayList mixedList = new ArrayList();</code></pre>
-    </div>
-  
-<p>Add(new Product()); // A custom object Performance Issues (Boxing): If you add value types (like int, double, bool, or structs), they must be boxed into an object to be stored on the heap. This causes significant performance degradation. Requires Casting: When you retrieve an item, it comes back as object.</p>
-<p>You must perform an explicit cast back to its original type. This is verbose and risks a run-time InvalidCastException if you cast to the wrong type. int myNumber = (int)mixedList[0]; // Requires an explicit cast.</p>
+<p>It functions similarly to a <code>List&lt;T&gt;</code>, using a dynamic internal array that resizes itself as needed. The crucial difference is that it stores all of its elements as the base type <strong><code>object</code></strong>.</p>
+    <h4>Disadvantages and Why Not to Use It</h4>
+<p>You should <strong>avoid using <code>ArrayList</code></strong> in all modern C# code. The generic <code>List&lt;T&gt;</code> is superior in every way for these critical reasons:</p>
+    <ul>
+      <li><strong>Not Type-Safe:</strong> You can add any type of data to the same <code>ArrayList</code>, which can lead to logical errors and messy code:
+        <div class="code-block-container">
+          <div class="code-header">
+            <span class="code-lang-label">C#</span>
+            <button class="copy-btn" aria-label="Copy code">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              Copy
+            </button>
+          </div>
+          <pre><code class="language-csharp">ArrayList mixedList = new ArrayList();
+mixedList.Add(10);            // An integer
+mixedList.Add(&quot;Hello&quot;);       // A string
+mixedList.Add(new Product()); // A custom object</code></pre>
+        </div>
+      </li>
+      <li><strong>Performance Issues (Boxing):</strong> If you add value types (like <code>int</code>, <code>double</code>, <code>bool</code>, or structs), they must be <strong>boxed into an <code>object</code></strong> to be stored on the heap. This causes significant performance degradation.</li>
+      <li><strong>Requires Casting:</strong> When you retrieve an item, it comes back as <code>object</code>. You must perform an <strong>explicit cast</strong> back to its original type. This is verbose and risks a run-time <code>InvalidCastException</code> if you cast to the wrong type:
+        <div class="code-block-container">
+          <div class="code-header">
+            <span class="code-lang-label">C#</span>
+            <button class="copy-btn" aria-label="Copy code">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              Copy
+            </button>
+          </div>
+          <pre><code class="language-csharp">int myNumber = (int)mixedList[0]; // Requires an explicit cast.</code></pre>
+        </div>
+      </li>
+    </ul>
 
     <div class="callout callout-tip">
       <div class="callout-header">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5"></path></svg>
-        <span>Best Practice &amp; Architecture Tip</span>
+        <span>Interview Perspective</span>
         
       </div>
       <div class="callout-content">
         <ul>
-  <li>Question: &quot;What's the difference between an ArrayList and a List&lt;T&gt;?&quot;</li>
-  <li>Ideal Answer: &quot;An ArrayList is the older, non-generic collection, while</li>
+  <li><strong>Question:</strong> &quot;What's the difference between an <code>ArrayList</code> and a <code>List&lt;T&gt;</code>?&quot;</li>
+  <li><strong>Ideal Answer:</strong> &quot;An <code>ArrayList</code> is the older, non-generic collection, while <strong><code>List&lt;T&gt;</code></strong> is the modern, generic equivalent. The main difference is that <code>List&lt;T&gt;</code> is <strong>type-safe</strong>&mdash;it enforces that all elements are of type <code>T</code> at compile time. <code>ArrayList</code> stores everything as <code>object</code>, which requires casting on retrieval and causes significant performance issues due to <strong>boxing</strong> with value types. For these reasons, <code>List&lt;T&gt;</code> should always be preferred in modern code.&quot;</li>
 </ul>
-  <p>List&lt;T&gt; is the modern, generic equivalent. The main difference is that</p>
-  <p>List&lt;T&gt; is type-safe—it enforces that all elements are of type T at</p>
-  <p>compile time. ArrayList stores everything as object, which requires</p>
-  <p>casting on retrieval and causes significant performance issues due to</p>
-  <p>boxing with value types. For these reasons, List&lt;T&gt; should always be</p>
-  <p>preferred in modern code.&quot;</p>
 
       </div>
     </div>
@@ -1038,15 +1137,16 @@ foreach (string tag in tags)
 
     <h2 id="sec-22-lec-16-stack">Lecture 16: Stack</h2>
     <h3 id="sec-22-lec-16-stack-introduction">Introduction</h3>
-<p>A Stack&lt;T&gt; is a generic collection that operates on a LIFO (Last-In, First-Out) principle. You can visualize it as a stack of plates or a pile of books. You can only add a new item to the top, and you can only remove an item from the top. The last item you pushed onto the stack is the first item you can pop off. Key Methods</p>
+<p>A <strong><code>Stack&lt;T&gt;</code></strong> is a generic collection that operates on a <strong>LIFO (Last-In, First-Out)</strong> principle. You can visualize it as a stack of plates or a pile of books. You can only add a new item to the top, and you can only remove an item from the top. The last item you pushed onto the stack is the first item you can pop off.</p>
+    <h4>Key Methods</h4>
     <ul>
-      <li><strong>Push(T item):</strong> Adds an item to the top of the stack.</li>
-      <li><strong>Pop():</strong> Removes and returns the item at the top of the stack. If the stack is empty, this method will throw an InvalidOperationException.</li>
-      <li><strong>Peek():</strong> Returns the item at the top of the stack without removing it. This is useful for inspecting the next item without consuming it. It also throws an exception if the stack is empty.</li>
-      <li><strong>Count:</strong> A property that gets the number of items currently in the stack.</li>
+      <li><strong><code>Push(T item)</code>:</strong> Adds an item to the <strong>top</strong> of the stack.</li>
+      <li><strong><code>Pop()</code>:</strong> Removes and returns the item at the top of the stack. If the stack is empty, this method will throw an <code>InvalidOperationException</code>.</li>
+      <li><strong><code>Peek()</code>:</strong> Returns the item at the top of the stack <strong>without removing it</strong>. This is useful for inspecting the next item without consuming it. It also throws an exception if the stack is empty.</li>
+      <li><strong><code>Count</code>:</strong> A property that gets the number of items currently in the stack.</li>
     </ul>
     <h3 id="sec-22-lec-16-stack-when-to-use-it">When to Use It</h3>
-<p>Use a stack for any problem that requires LIFO logic.</p>
+<p>Use a <code>Stack&lt;T&gt;</code> for any problem that requires <strong>LIFO logic</strong>:</p>
     <ul>
       <li><strong>Undo Functionality:</strong> In a text editor, each action (typing, deleting) is pushed onto an &quot;undo&quot; stack. When the user hits &quot;Undo,&quot; you pop the last action off the stack and reverse it.</li>
       <li><strong>Expression Parsing:</strong> Compilers use stacks to evaluate mathematical expressions.</li>
@@ -1058,56 +1158,47 @@ foreach (string tag in tags)
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
       <pre><code class="language-csharp">Stack&lt;string&gt; browserHistory = new Stack&lt;string&gt;();
 // User navigates through pages.
-browserHistory.Push(&quot;google.com&quot;);</code></pre>
-    </div>
-  
-<p>browserHistory.Push(&quot;[google.com/search?q=csharp](https://google.com/ search?q=csharp)&quot;); browserHistory.Push(&quot;docs.microsoft.com&quot;);</p>
-
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">Console.WriteLine($&quot;Currently on page: {browserHistory.Peek()}&quot;);
+browserHistory.Push(&quot;google.com&quot;);
+browserHistory.Push(&quot;google.com/search?q=csharp&quot;);
+browserHistory.Push(&quot;docs.microsoft.com&quot;);
+Console.WriteLine($&quot;Currently on page: {browserHistory.Peek()}&quot;);
 // User clicks the &quot;Back&quot; button.
 string previousPage = browserHistory.Pop();
-Console.WriteLine($&quot;\nClicked Back. Left page: {previousPage}&quot;);Console.WriteLine($&quot;Now on page: {browserHistory.Peek()}&quot;);</code></pre>
+Console.WriteLine($&quot;\nClicked Back. Left page: {previousPage}&quot;);
+Console.WriteLine($&quot;Now on page: {browserHistory.Peek()}&quot;);</code></pre>
     </div>
   
 
     <h2 id="sec-22-lec-17-queue">Lecture 17: Queue</h2>
     <h3 id="sec-22-lec-17-queue-introduction">Introduction</h3>
-<p>A Queue&lt;T&gt; is a generic collection that operates on a FIFO (First-In, First- Out) principle. You can visualize it as a checkout line at a store or a queue for a rollercoaster. The first item that goes into the queue is the first item to come out. Key Methods</p>
+<p>A <strong><code>Queue&lt;T&gt;</code></strong> is a generic collection that operates on a <strong>FIFO (First-In, First-Out)</strong> principle. You can visualize it as a checkout line at a store or a queue for a rollercoaster. The first item that goes into the queue is the first item to come out.</p>
+    <h4>Key Methods</h4>
     <ul>
-      <li><strong>Enqueue(T item):</strong> Adds an item to the end (the &quot;back&quot;) of the queue.</li>
-      <li><strong>Dequeue():</strong> Removes and returns the item at the beginning (the &quot;front&quot;) of the queue. If the queue is empty, this method will throw an InvalidOperationException.</li>
-      <li><strong>Peek():</strong> Returns the item at the beginning of the queue without removing it. It also throws an exception if the queue is empty.</li>
-      <li><strong>Count:</strong> A property that gets the number of items currently in the queue.</li>
+      <li><strong><code>Enqueue(T item)</code>:</strong> Adds an item to the <strong>end (the &quot;back&quot;)</strong> of the queue.</li>
+      <li><strong><code>Dequeue()</code>:</strong> Removes and returns the item at the <strong>beginning (the &quot;front&quot;)</strong> of the queue. If the queue is empty, this method will throw an <code>InvalidOperationException</code>.</li>
+      <li><strong><code>Peek()</code>:</strong> Returns the item at the beginning of the queue <strong>without removing it</strong>. It also throws an exception if the queue is empty.</li>
+      <li><strong><code>Count</code>:</strong> A property that gets the number of items currently in the queue.</li>
     </ul>
     <h3 id="sec-22-lec-17-queue-when-to-use-it">When to Use It</h3>
-<p>Use a queue for any problem where items must be processed in the order they were received.</p>
+<p>Use a <code>Queue&lt;T&gt;</code> for any problem where items must be processed in the <strong>order they were received</strong>:</p>
     <ul>
       <li><strong>Task Scheduling:</strong> Processing print jobs, network requests, or messages in the order they arrive.</li>
       <li><strong>Customer Service:</strong> Handling support tickets in the order they were submitted.</li>
       <li><strong>Algorithms:</strong> Implementing a Breadth-First Search (BFS) on a tree or graph.</li>
     </ul>
-    <h3 id="sec-22-lec-17-queue-example">Example</h3>
-<p>A Print Job Queue</p>
+    <h3 id="sec-22-lec-17-queue-example">Example: A Print Job Queue</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -1129,17 +1220,17 @@ Console.WriteLine($&quot;Jobs in queue: {printQueue.Count}&quot;);</code></pre>
 
     <h2 id="sec-22-lec-18-collection-of-objects">Lecture 18: Collection of Objects</h2>
     <h3 id="sec-22-lec-18-collection-of-objects-introduction">Introduction</h3>
-<p>All the generic collections we have discussed (List&lt;T&gt;, Dictionary&lt;TKey, TValue&gt;, etc.) can, of course, hold objects of your own custom classes. This is one of their most powerful features, allowing you to create dynamic, type-safe collections of complex data.</p>
+<p>All the generic collections we have discussed (<code>List&lt;T&gt;</code>, <code>Dictionary&lt;TKey, TValue&gt;</code>, etc.) can, of course, hold objects of your own <strong>custom classes</strong>. This is one of their most powerful features, allowing you to create dynamic, type-safe collections of complex data.</p>
     <h3 id="sec-22-lec-18-collection-of-objects-how-it-works">How It Works: Storing References, Not Objects</h3>
-<p>This is a crucial clarification that builds on our understanding of reference types. When you create a collection of a class type, such as List&lt;Student&gt;, the list's internal array does not store the full Student objects themselves. Instead, it stores references (memory addresses) to the Student objects, which live separately on the heap.</p>
-<p>The Implication: If you retrieve an object from a list and modify it, you are modifying the original object. This is because both your local variable and the list's internal slot are pointing to the exact same object in memory.</p>
+<p>This is a crucial clarification that builds on our understanding of <strong>reference types</strong>. When you create a collection of a class type, such as <code>List&lt;Student&gt;</code>, the list's internal array does not store the full <code>Student</code> objects themselves. Instead, it stores <strong>references (memory addresses)</strong> to the <code>Student</code> objects, which live separately on the <strong>heap</strong>.</p>
+<p><strong>The Implication:</strong> If you retrieve an object from a list and modify it, you are <strong>modifying the original object</strong>. This is because both your local variable and the list's internal slot are pointing to the exact same object in memory.</p>
     <h3 id="sec-22-lec-18-collection-of-objects-example">Example</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -1158,27 +1249,28 @@ students.Add(s1);
 Student studentToUpdate = students[0];
 // Modify the object using the new reference.
 studentToUpdate.Major = &quot;Astrophysics&quot;;
-// The change is reflected in the original object because there is only one
-object.
-Console.WriteLine($&quot;Student s1's new major is: {s1.Major}&quot;); // Output:
-Astrophysics
+// The change is reflected in the original object because there is only one object.
+Console.WriteLine(
+    $&quot;Student s1's new major is: {s1.Major}&quot;); // Output: Astrophysics
 // The change is also visible when accessing it from the list again.
-Console.WriteLine($&quot;The major for student {students[0].Id} is now:{students[0].Major}&quot;);</code></pre>
+Console.WriteLine(
+    $&quot;The major for student {students[0].Id} is now: {students[0].Major}&quot;);</code></pre>
     </div>
   
 
     <h2 id="sec-22-lec-19-object-relations">Lecture 19: Object Relations</h2>
     <h3 id="sec-22-lec-19-object-relations-introduction">Introduction</h3>
-<p>A very common and important task in object-oriented design is modeling relationships between different types of objects. Collections are the primary tool for modeling &quot;one-to-many&quot; or &quot;has-a&quot; relationships. For example, a Team &quot;has a&quot; list of Players.</p>
-<p>An Author &quot;has a&quot; collection of Books. How to Implement You model this relationship by creating a class that contains a collection as one of its properties or fields. A Team class would have a List&lt;Player&gt; property.</p>
-<p>Best Practice: It is a strong best practice to initialize the collection property either at the point of declaration or in the constructor. This prevents the property from being null and saves you from NullReferenceException errors. It is also good practice to expose the collection as a read-only property ({ get; }) and provide public methods (AddPlayer, RemovePlayer) to manage it. This gives the containing class full control over its internal list, which is better for encapsulation.</p>
+<p>A very common and important task in <strong>object-oriented design</strong> is modeling relationships between different types of objects. Collections are the primary tool for modeling <strong>&quot;one-to-many&quot; or &quot;has-a&quot; relationships</strong>. For example, a <code>Team</code> &quot;has a&quot; list of <code>Players</code>. An <code>Author</code> &quot;has a&quot; collection of <code>Books</code>.</p>
+    <h4>How to Implement</h4>
+<p>You model this relationship by creating a class that contains a collection as one of its properties or fields. A <code>Team</code> class would have a <code>List&lt;Player&gt;</code> property.</p>
+<p><strong>Best Practice:</strong> It is a strong best practice to <strong>initialize the collection property</strong> either at the point of declaration or in the constructor. This prevents the property from being <code>null</code> and saves you from <code>NullReferenceException</code> errors. It is also good practice to expose the collection as a read-only property (<code>{ get; }</code> or <code>private set</code>) and provide public methods (<code>AddPlayer</code>, <code>RemovePlayer</code>) to manage it. This gives the containing class full control over its internal list, which is better for <strong>encapsulation</strong>.</p>
     <h3 id="sec-22-lec-19-object-relations-example">Example</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -1197,64 +1289,84 @@ public class Team
     {
         // We could add validation here, e.g., max number of players.
         this.Players.Add(player);
-        Console.WriteLine($&quot;{player.Name} has been added to{this.TeamName}.&quot;);
+        Console.WriteLine(
+            $&quot;{player.Name} has been added to {this.TeamName}.&quot;);
     }
 }
 // --- In your Main method ---
 Team myTeam = new Team { TeamName = &quot;Warriors&quot; };
 myTeam.AddPlayer(new Player { Name = &quot;Alice&quot; });
 myTeam.AddPlayer(new Player { Name = &quot;Bob&quot; });
-Console.WriteLine($&quot;\nThere are {myTeam.Players.Count} players on the{myTeam.TeamName}.&quot;);</code></pre>
+Console.WriteLine(
+    $&quot;\nThere are {myTeam.Players.Count} players on the {myTeam.TeamName}.&quot;);</code></pre>
     </div>
   
 
     <h2 id="sec-22-lec-20-built-in-collection-classes-and-interfaces-hi">Lecture 20: Built-in Collection Classes and Interfaces Hierarchy</h2>
     <h3 id="sec-22-lec-20-built-in-collection-classes-and-interfaces-hi-introduction">Introduction</h3>
-<p>The .NET collections are built on a rich hierarchy of interfaces that define common capabilities. Understanding this hierarchy allows you to write more flexible and polymorphic code by programming against an interface rather than a concrete class. The Key Interfaces</p>
+<p>The .NET collections are built on a rich <strong>hierarchy of interfaces</strong> that define common capabilities. Understanding this hierarchy allows you to write more <strong>flexible and polymorphic code</strong> by programming against an interface rather than a concrete class.</p>
+    <h4>The Key Interfaces</h4>
     <ul>
-      <li>IEnumerable&lt;T&gt; (The base of everything)</li>
-      <li><strong>Represents:</strong> Anything that can be iterated over. It is the most fundamental collection interface.</li>
-      <li><strong>Key Member:</strong> GetEnumerator(), which returns an IEnumerator&lt;T&gt;.</li>
-      <li><strong>Usage:</strong> The C# foreach loop works on any object that implements IEnumerable&lt;T&gt;.</li>
-      <li>ICollection&lt;T&gt;</li>
-      <li><strong>Inherits from:</strong> IEnumerable&lt;T&gt;.</li>
-      <li><strong>Represents:</strong> A generic collection that can be modified.</li>
-      <li><strong>Adds Members:</strong> Count, Add(), Remove(), Contains(), Clear().</li>
-      <li>IList&lt;T&gt;</li>
-      <li><strong>Inherits from:</strong> ICollection&lt;T&gt;.</li>
-      <li><strong>Represents:</strong> A collection whose elements can be accessed by a zero-based index.</li>
-      <li><strong>Adds Members:</strong> An indexer this[int index], IndexOf(), Insert(), RemoveAt().</li>
-      <li><strong>Primary Implementation:</strong> List&lt;T&gt;.</li>
-      <li>IDictionary&lt;TKey, TValue&gt;</li>
-      <li><strong>Inherits from:</strong> ICollection&lt;KeyValuePair&lt;TKey, TValue&gt;&gt;.</li>
-      <li><strong>Represents:</strong> A collection of key-value pairs.</li>
-      <li><strong>Adds Members:</strong> Keys, Values, and an indexer this[TKey key].</li>
-      <li><strong>Primary Implementation:</strong> Dictionary&lt;TKey, TValue&gt;.</li>
+      <li><strong><code>IEnumerable&lt;T&gt;</code> (The base of everything)</strong>
+        <ul>
+          <li><strong>Represents:</strong> Anything that can be iterated over. It is the most fundamental collection interface.</li>
+          <li><strong>Key Member:</strong> <code>GetEnumerator()</code>, which returns an <code>IEnumerator&lt;T&gt;</code>.</li>
+          <li><strong>Usage:</strong> The C# <code>foreach</code> loop works on any object that implements <code>IEnumerable&lt;T&gt;</code>.</li>
+        </ul>
+      </li>
+      <li><strong><code>ICollection&lt;T&gt;</code></strong>
+        <ul>
+          <li><strong>Inherits from:</strong> <code>IEnumerable&lt;T&gt;</code>.</li>
+          <li><strong>Represents:</strong> A generic collection that can be modified.</li>
+          <li><strong>Adds Members:</strong> <code>Count</code>, <code>Add()</code>, <code>Remove()</code>, <code>Contains()</code>, <code>Clear()</code>.</li>
+        </ul>
+      </li>
+      <li><strong><code>IList&lt;T&gt;</code></strong>
+        <ul>
+          <li><strong>Inherits from:</strong> <code>ICollection&lt;T&gt;</code>.</li>
+          <li><strong>Represents:</strong> A collection whose elements can be accessed by a <strong>zero-based index</strong>.</li>
+          <li><strong>Adds Members:</strong> An indexer <code>this[int index]</code>, <code>IndexOf()</code>, <code>Insert()</code>, <code>RemoveAt()</code>.</li>
+          <li><strong>Primary Implementation:</strong> <code>List&lt;T&gt;</code>.</li>
+        </ul>
+      </li>
+      <li><strong><code>IDictionary&lt;TKey, TValue&gt;</code></strong>
+        <ul>
+          <li><strong>Inherits from:</strong> <code>ICollection&lt;KeyValuePair&lt;TKey, TValue&gt;&gt;</code>.</li>
+          <li><strong>Represents:</strong> A collection of key-value pairs.</li>
+          <li><strong>Adds Members:</strong> <code>Keys</code>, <code>Values</code>, and an indexer <code>this[TKey key]</code>.</li>
+          <li><strong>Primary Implementation:</strong> <code>Dictionary&lt;TKey, TValue&gt;</code>.</li>
+        </ul>
+      </li>
     </ul>
     <h3 id="sec-22-lec-20-built-in-collection-classes-and-interfaces-hi-why-it-matters">Why It Matters</h3>
-<p>By writing a method that accepts an IEnumerable&lt;string&gt;, you can pass it a List&lt;string&gt;, a string[] array, or a Queue&lt;string&gt;, making your method incredibly versatile.</p>
+<p>By writing a method that accepts an <strong><code>IEnumerable&lt;string&gt;</code></strong>, you can pass it a <code>List&lt;string&gt;</code>, a <code>string[]</code> array, or a <code>Queue&lt;string&gt;</code>, making your method incredibly <strong>versatile</strong>.</p>
 
-    <h2 id="sec-22-lec-21-ienumerable-and-ienumerator-introduction">Lecture 21: IEnumerable and IEnumerator Introduction</h2>
-<p>NET. The IEnumerable&lt;T&gt; interface is the most basic collection interface. It represents a sequence of items that can be iterated over (or &quot;enumerated&quot;).</p>
-<p>Its single purpose is to provide a standard way to get an &quot;iterator&quot; for the sequence. &quot; The object that actually performs the iteration is called an enumerator, and it is defined by the IEnumerator&lt;T&gt; interface.</p>
-    <h3 id="sec-22-lec-21-ienumerable-and-ienumerator-introduction-how-it-works">How It Works</h3>
-<p>The Iterator Pattern The relationship between these two interfaces forms the Iterator Design Pattern:</p>
+    <h2 id="sec-22-lec-21-ienumerable-and-ienumerator-introduction">Lecture 21: IEnumerable and IEnumerator</h2>
+    <h3>Introduction</h3>
+<p>This is one of the most important and foundational topics for understanding how collections work in .NET. The <strong><code>IEnumerable&lt;T&gt;</code> interface</strong> is the most basic collection interface. It represents a sequence of items that can be iterated over (or &quot;enumerated&quot;). Its single purpose is to provide a standard way to get an <strong>&quot;iterator&quot;</strong> for the sequence. Any class that implements <code>IEnumerable&lt;T&gt;</code> is making a promise: &quot;You can loop through me with a <code>foreach</code> loop.&quot;</p>
+<p>The object that actually performs the iteration is called an <strong>enumerator</strong>, and it is defined by the <strong><code>IEnumerator&lt;T&gt;</code> interface</strong>.</p>
+    <h3 id="sec-22-lec-21-ienumerable-and-ienumerator-introduction-how-it-works">How It Works: The Iterator Pattern</h3>
+<p>The relationship between these two interfaces forms the <strong>Iterator Design Pattern</strong>:</p>
     <ol>
-      <li>The collection class (the Enumerable) implements IEnumerable&lt;T&gt;. Its only job is to have one method called GetEnumerator().</li>
-      <li>The GetEnumerator() method returns a new Enumerator object that implements IEnumerator&lt;T&gt;.</li>
-      <li>The Enumerator is a separate, stateful object that acts like a &quot;cursor&quot; or a &quot;pointer.&quot; It knows where it is in the sequence and how to get to the next item. The IEnumerator&lt;T&gt; Members An enumerator has three key members:</li>
+      <li>The collection class (the <strong>Enumerable</strong>) implements <code>IEnumerable&lt;T&gt;</code>. Its only job is to have one method called <code>GetEnumerator()</code>.</li>
+      <li>The <code>GetEnumerator()</code> method returns a new Enumerator object that implements <code>IEnumerator&lt;T&gt;</code>.</li>
+      <li>The <strong>Enumerator</strong> is a separate, stateful object that acts like a &quot;cursor&quot; or a &quot;pointer.&quot; It knows where it is in the sequence and how to get to the next item.</li>
     </ol>
+    <h4>The <code>IEnumerator&lt;T&gt;</code> Members</h4>
+<p>An enumerator has <strong>three key members</strong>:</p>
     <ul>
-      <li><strong>bool MoveNext():</strong> This is the engine of the iteration. It advances the cursor to the next element in the sequence. It returns true if it successfully moved to the next element, and false if it has passed the end of the collection.</li>
-      <li><strong>T Current:</strong> This is a read-only property that returns the element at the current position of the cursor.</li>
-      <li><strong>void Dispose():</strong> Releases any resources held by the iterator. The foreach Transformation (Critical Interview Topic) When you write a simple foreach loop, the C# compiler transforms it into more complex code that uses the enumerator directly. When you write this:</li>
+      <li><strong><code>bool MoveNext()</code>:</strong> This is the engine of the iteration. It advances the cursor to the next element in the sequence. It returns <code>true</code> if it successfully moved to the next element, and <code>false</code> if it has passed the end of the collection.</li>
+      <li><strong><code>T Current</code>:</strong> This is a read-only property that returns the element at the current position of the cursor.</li>
+      <li><strong><code>void Dispose()</code>:</strong> Releases any resources held by the iterator.</li>
     </ul>
+    <h4>The <code>foreach</code> Transformation (Critical Interview Topic)</h4>
+<p>When you write a simple <code>foreach</code> loop, the C# compiler transforms it into more complex code that uses the <strong>enumerator directly</strong>. When you write this:</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -1270,7 +1382,7 @@ Console.WriteLine($&quot;\nThere are {myTeam.Players.Count} players on the{myTea
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -1293,20 +1405,22 @@ finally
 }</code></pre>
     </div>
   
-<p>Why this design? Decoupling the collection (IEnumerable) from the iteration process (IEnumerator) allows multiple iterations to happen over the same collection simultaneously and independently. Two different foreach loops on the same list will each get their own separate enumerator object, so they won't interfere with each other.</p>
+<p><strong>Why this design?</strong> Decoupling the collection (<code>IEnumerable</code>) from the iteration process (<code>IEnumerator</code>) allows <strong>multiple iterations to happen over the same collection simultaneously and independently</strong>. Two different <code>foreach</code> loops on the same list will each get their own separate enumerator object, so they won't interfere with each other.</p>
 
     <h2 id="sec-22-lec-22-iterator-and-yield-return">Lecture 22: Iterator and Yield Return</h2>
     <h3 id="sec-22-lec-22-iterator-and-yield-return-introduction">Introduction</h3>
-<p>While you can manually create a class that implements IEnumerable&lt;T&gt; and IEnumerator&lt;T&gt;, it is complex and tedious. To simplify this, C# provides a powerful language feature called an iterator. An iterator is a special kind of method that uses the yield return keyword to implement an IEnumerable&lt;T&gt; sequence easily.</p>
+<p>While you can manually create a class that implements <code>IEnumerable&lt;T&gt;</code> and <code>IEnumerator&lt;T&gt;</code>, it is complex and tedious. To simplify this, C# provides a powerful language feature called an <strong>iterator</strong>. An iterator is a special kind of method that uses the <strong><code>yield return</code> keyword</strong> to implement an <code>IEnumerable&lt;T&gt;</code> sequence easily.</p>
     <h3 id="sec-22-lec-22-iterator-and-yield-return-how-it-works">How It Works: Compiler Magic and State Machines</h3>
-<p>When the compiler sees a method with a yield return statement, it does something amazing. It automatically generates a hidden state machine class behind the scenes. This generated class implements both IEnumerable&lt;T&gt; and IEnumerator&lt;T&gt; for you.</p>
+<p>When the compiler sees a method with a <code>yield return</code> statement, it automatically generates a <strong>hidden state machine class</strong> behind the scenes. This generated class implements both <code>IEnumerable&lt;T&gt;</code> and <code>IEnumerator&lt;T&gt;</code> for you:</p>
     <ul>
       <li>When you first call the iterator method, it doesn't run any code. It just returns the new enumerator object.</li>
-      <li>The first time MoveNext() is called on the enumerator (e.g., by a foreach loop), your code runs until it hits the first yield return statement.</li>
-      <li>It then &quot;yields&quot; that value back to the caller and pauses its execution, preserving its current state (like the values of its local variables).</li>
-      <li>The next time MoveNext() is called, your method resumes execution right where it left off, and continues until it hits the next yield return.</li>
-      <li>This continues until the method finishes, at which point MoveNext() will return false. Deferred Execution A key benefit of this is deferred execution. The code in your iterator method does not run until you actually start iterating over it. This is extremely efficient, especially for large or infinite sequences, as you only generate the items as they are needed.</li>
+      <li>The first time <code>MoveNext()</code> is called on the enumerator (e.g., by a <code>foreach</code> loop), your code runs until it hits the first <code>yield return</code> statement.</li>
+      <li>It then <strong>&quot;yields&quot; that value</strong> back to the caller and pauses its execution, preserving its current state (like the values of its local variables).</li>
+      <li>The next time <code>MoveNext()</code> is called, your method resumes execution right where it left off, and continues until it hits the next <code>yield return</code>.</li>
+      <li>This continues until the method finishes, at which point <code>MoveNext()</code> will return <code>false</code>.</li>
     </ul>
+    <h4>Deferred Execution</h4>
+<p>A key benefit of this is <strong>deferred execution</strong>. The code in your iterator method does not run until you actually start iterating over it. This is extremely efficient, especially for large or infinite sequences, as you only generate the items as they are needed.</p>
     <h3 id="sec-22-lec-22-iterator-and-yield-return-example">Example</h3>
 <p>Let's create a method that generates all even numbers up to a maximum, without having to create a big list in memory first.</p>
 
@@ -1314,7 +1428,7 @@ finally
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -1329,22 +1443,10 @@ public IEnumerable&lt;int&gt; GetEvenNumbers(int maxNumber)
     }
     Console.WriteLine(&quot;--- Iterator method finished ---&quot;);
 }
-// --- In your Main method ---</code></pre>
-    </div>
-  
-<p>IEnumerable&lt;int&gt; evenNumbers = GetEvenNumbers(10); // The method has NOT run yet!</p>
-
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">Console.WriteLine(&quot;About to start foreach loop...&quot;);
-// The code inside GetEvenNumbers will only execute as the loop asks for
-items.
+// --- In your Main method ---
+IEnumerable&lt;int&gt; evenNumbers = GetEvenNumbers(10); // The method has NOT run yet!
+Console.WriteLine(&quot;About to start foreach loop...&quot;);
+// The code inside GetEvenNumbers will only execute as the loop asks for items.
 foreach (int number in evenNumbers)
 {
     Console.WriteLine($&quot; Received {number} in the loop.&quot;);
@@ -1352,21 +1454,37 @@ foreach (int number in evenNumbers)
     </div>
   
     <h3 id="sec-22-lec-22-iterator-and-yield-return-output">Output</h3>
-<p>About to start foreach loop... --- Iterator method started --- Yielding 2 Received 2 in the loop. Yielding 4 Received 4 in the loop. Yielding 6 Received 6 in the loop. Yielding 8 Received 8 in the loop. Yielding 10 Received 10 in the loop. --- Iterator method finished ---</p>
+    <div class="code-block-container">
+      <div class="code-header">
+        <span class="code-lang-label">Output</span>
+      </div>
+      <pre><code class="language-plaintext">About to start foreach loop...
+--- Iterator method started ---
+Yielding 2
+ Received 2 in the loop.
+Yielding 4
+ Received 4 in the loop.
+Yielding 6
+ Received 6 in the loop.
+Yielding 8
+ Received 8 in the loop.
+Yielding 10
+ Received 10 in the loop.
+--- Iterator method finished ---</code></pre>
+    </div>
 
     <h2 id="sec-22-lec-23-custom-collections">Lecture 23: Custom Collections</h2>
     <h3 id="sec-22-lec-23-custom-collections-introduction">Introduction</h3>
-<p>By implementing the IEnumerable&lt;T&gt; interface, you can make your own custom classes compatible with the foreach loop and LINQ, allowing them to be treated like standard collections.</p>
+<p>By implementing the <strong><code>IEnumerable&lt;T&gt;</code> interface</strong>, you can make your own custom classes compatible with the <strong><code>foreach</code> loop and LINQ</strong>, allowing them to be treated like standard collections.</p>
     <h3 id="sec-22-lec-23-custom-collections-how-it-works">How It Works</h3>
-<p>The simplest way to implement IEnumerable&lt;T&gt; on a custom class that already uses an internal collection (like a List&lt;T&gt;) is to simply &quot;pass through&quot; the request. Your class's GetEnumerator() method can just return the result of calling GetEnumerator() on the internal list. You will also need to implement the non-generic IEnumerable.GetEnumerator() as well, which can just call the generic version.</p>
-    <h3 id="sec-22-lec-23-custom-collections-example">Example</h3>
-<p>A Custom Playlist Class</p>
+<p>The simplest way to implement <code>IEnumerable&lt;T&gt;</code> on a custom class that already uses an internal collection (like a <code>List&lt;T&gt;</code>) is to simply <strong>&quot;pass through&quot;</strong> the request. Your class's <code>GetEnumerator()</code> method can just return the result of calling <code>GetEnumerator()</code> on the internal list. You will also need to implement the <strong>non-generic <code>IEnumerable.GetEnumerator()</code></strong> as well, which can just call the generic version.</p>
+    <h3 id="sec-22-lec-23-custom-collections-example">Example: A Custom Playlist Class</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -1374,19 +1492,9 @@ foreach (int number in evenNumbers)
 {
     public string Title { get; set; }
 }
-// This class implements IEnumerable&lt;Song&gt; to be foreach-compatible.</code></pre>
-    </div>
-  
-
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
+// This class implements IEnumerable&lt;Song&gt; to be foreach-compatible.
+public class Playlist : IEnumerable&lt;Song&gt;
+{
     private List&lt;Song&gt; _songs = new List&lt;Song&gt;();
     public void AddSong(Song song)
     {
@@ -1397,7 +1505,9 @@ foreach (int number in evenNumbers)
     {
         return _songs.GetEnumerator();
     }
-    // Explicit implementation for the non-generic legacy interface System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator()
+    // Explicit implementation for the non-generic legacy interface
+    System.Collections.IEnumerator
+        System.Collections.IEnumerable.GetEnumerator()
     {
         return this.GetEnumerator();
     }
@@ -1416,36 +1526,41 @@ foreach (Song song in myPlaylist)
 
     <h2 id="sec-22-lec-24-custom-collection-with-ilist">Lecture 24: Custom Collection with IList</h2>
     <h3 id="sec-22-lec-24-custom-collection-with-ilist-introduction">Introduction</h3>
-<p>If you want your custom collection to have full list-like capabilities, including indexed access (myCollection[i]), you would implement the IList&lt;T&gt; interface.</p>
+<p>If you want your custom collection to have full list-like capabilities, including <strong>indexed access (<code>myCollection[i]</code>)</strong>, you would implement the <strong><code>IList&lt;T&gt;</code> interface</strong>.</p>
     <h3 id="sec-22-lec-24-custom-collection-with-ilist-how-it-works">How It Works</h3>
-<p>This is a much more advanced task because IList&lt;T&gt; inherits from ICollection&lt;T&gt; and IEnumerable&lt;T&gt;. This means you must provide an implementation for all of their members, including Count, Add, Remove, Clear, IndexOf, the indexer this[int], and more. For most real-world scenarios, it is far simpler and more effective to use a List&lt;T&gt; as a private backing field and expose the functionality you need through your own public methods, rather than re-implementing the entire IList&lt;T&gt; interface from scratch.</p>
+<p>This is a much more advanced task because <code>IList&lt;T&gt;</code> inherits from <code>ICollection&lt;T&gt;</code> and <code>IEnumerable&lt;T&gt;</code>. This means you must provide an implementation for all of their members, including <code>Count</code>, <code>Add</code>, <code>Remove</code>, <code>Clear</code>, <code>IndexOf</code>, the indexer <code>this[int]</code>, and more.</p>
+<p>For most real-world scenarios, it is far simpler and more effective to <strong>use a <code>List&lt;T&gt;</code> as a private backing field</strong> and expose the functionality you need through your own public methods, rather than re-implementing the entire <code>IList&lt;T&gt;</code> interface from scratch.</p>
 
     <h2 id="sec-22-lec-25-custom-collection-with-idictionary">Lecture 25: Custom Collection with IDictionary</h2>
     <h3 id="sec-22-lec-25-custom-collection-with-idictionary-introduction">Introduction</h3>
-<p>Similarly, if you want to create a custom key-value collection, you would implement the IDictionary&lt;TKey, TValue&gt; interface.</p>
+<p>Similarly, if you want to create a custom key-value collection, you would implement the <strong><code>IDictionary&lt;TKey, TValue&gt;</code> interface</strong>.</p>
     <h3 id="sec-22-lec-25-custom-collection-with-idictionary-how-it-works">How It Works</h3>
-<p>Like IList&lt;T&gt;, this is a complex interface that requires you to implement all the functionality of a dictionary, including an indexer for keys, Add, Remove, ContainsKey, and properties like Keys and Values. Again, this is rarely necessary. The built-in Dictionary&lt;TKey, TValue&gt; is highly optimized and sufficient for almost all use cases. It is generally better to use a Dictionary internally and expose its functionality in a controlled way.</p>
+<p>Like <code>IList&lt;T&gt;</code>, this is a complex interface that requires you to implement all the functionality of a dictionary, including an indexer for keys, <code>Add</code>, <code>Remove</code>, <code>ContainsKey</code>, and properties like <code>Keys</code> and <code>Values</code>.</p>
+<p>Again, this is rarely necessary. The built-in <strong><code>Dictionary&lt;TKey, TValue&gt;</code></strong> is highly optimized and sufficient for almost all use cases. It is generally better to use a <code>Dictionary</code> internally and expose its functionality in a controlled way.</p>
 
     <h2 id="sec-22-lec-26-iequatable">Lecture 26: IEquatable</h2>
     <h3 id="sec-22-lec-26-iequatable-introduction">Introduction</h3>
-<p>The IEquatable&lt;T&gt; interface provides a type-safe method for determining value equality. While all objects inherit the Equals(object obj) method from System.Object, implementing the generic IEquatable&lt;T&gt; interface is a best practice that offers better performance and type safety.</p>
+<p>The <strong><code>IEquatable&lt;T&gt;</code> interface</strong> provides a <strong>type-safe method for determining value equality</strong>. While all objects inherit the <code>Equals(object obj)</code> method from <code>System.Object</code>, implementing the generic <code>IEquatable&lt;T&gt;</code> interface is a best practice that offers <strong>better performance and type safety</strong>.</p>
     <h3 id="sec-22-lec-26-iequatable-how-it-works">How It Works</h3>
-<p>This interface defines a single method: bool Equals(T other). The benefits of implementing this are:</p>
+<p>This interface defines a single method: <code>bool Equals(T other)</code>. The benefits of implementing this are:</p>
     <ol>
-      <li><strong>Type Safety:</strong> The other parameter is strongly typed to your class or struct (T). This means you do not need to perform a type check or cast other from object, making your code cleaner and safer.</li>
-      <li><strong>Performance for Value Types:</strong> When a value type (a struct) is passed to the object.Equals(object obj) method, it must be boxed, which hurts performance. The IEquatable&lt;T&gt;.Equals(T other) method takes the struct directly as a value type, completely avoiding the boxing penalty. Many collection methods, like List&lt;T&gt;.Contains(), are optimized to use this interface if it's available. Best Practice The standard best practice is to have your type implement both IEquatable&lt;T&gt; and override object.Equals. Your overridden object.Equals should simply call your type-safe IEquatable&lt;T&gt;.Equals implementation. And remember the golden rule: If you implement equality, you must also override GetHashCode().</li>
+      <li><strong>Type Safety:</strong> The <code>other</code> parameter is strongly typed to your class or struct (<code>T</code>). This means you do not need to perform a type check or cast <code>other</code> from <code>object</code>, making your code cleaner and safer.</li>
+      <li><strong>Performance for Value Types:</strong> When a value type (a <code>struct</code>) is passed to the <code>object.Equals(object obj)</code> method, it must be <strong>boxed</strong>, which hurts performance. The <code>IEquatable&lt;T&gt;.Equals(T other)</code> method takes the struct directly as a value type, <strong>completely avoiding the boxing penalty</strong>. Many collection methods, like <code>List&lt;T&gt;.Contains()</code>, are optimized to use this interface if it's available.</li>
     </ol>
+    <h4>Best Practice</h4>
+<p>The standard best practice is to have your type implement both <strong><code>IEquatable&lt;T&gt;</code></strong> and override <code>object.Equals</code>. Your overridden <code>object.Equals</code> should simply call your type-safe <code>IEquatable&lt;T&gt;.Equals</code> implementation. And remember the golden rule: if you implement equality, you <strong>must also override <code>GetHashCode()</code></strong>.</p>
     <h3 id="sec-22-lec-26-iequatable-example">Example</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
-      <pre><code class="language-csharp">{
+      <pre><code class="language-csharp">public struct Point : IEquatable&lt;Point&gt;
+{
     public int X { get; set; }
     public int Y { get; set; }
     // Implementation of the IEquatable&lt;T&gt; interface
@@ -1474,28 +1589,29 @@ foreach (Song song in myPlaylist)
 
     <h2 id="sec-22-lec-27-icomparable">Lecture 27: IComparable</h2>
     <h3 id="sec-22-lec-27-icomparable-introduction">Introduction</h3>
-<p>The IComparable&lt;T&gt; interface allows you to define a type's natural sort order. By implementing this interface, you are telling the .NET framework how instances of your type should be compared to one another to determine which one comes &quot;first&quot; in a sorted list.</p>
+<p>The <strong><code>IComparable&lt;T&gt;</code> interface</strong> allows you to define a type's <strong>natural sort order</strong>. By implementing this interface, you are telling the .NET framework how instances of your type should be compared to one another to determine which one comes &quot;first&quot; in a sorted list.</p>
     <h3 id="sec-22-lec-27-icomparable-how-it-works">How It Works</h3>
-<p>This interface defines a single method: int CompareTo(T other). The integer value that this method returns has a specific meaning:</p>
+<p>This interface defines a single method: <code>int CompareTo(T other)</code>. The integer value that this method returns has a specific meaning:</p>
     <ul>
-      <li><strong>Less than 0:</strong> The current instance comes before the other instance in the sort order.</li>
-      <li><strong>Zero:</strong> The instances are considered equal in sort order.</li>
-      <li><strong>Greater than 0:</strong> The current instance comes after the other instance in the sort order.</li>
+      <li><strong>Less than 0:</strong> The current instance comes <strong>before</strong> the other instance in the sort order.</li>
+      <li><strong>Zero:</strong> The instances are considered <strong>equal</strong> in sort order.</li>
+      <li><strong>Greater than 0:</strong> The current instance comes <strong>after</strong> the other instance in the sort order.</li>
     </ul>
     <h3 id="sec-22-lec-27-icomparable-when-to-use-it">When to Use It</h3>
-<p>You should implement IComparable&lt;T&gt; on your custom objects when you want built-in methods like List&lt;T&gt;.Sort() or Array.Sort() to work &quot;out of the box&quot; without needing to provide any extra sorting logic. It defines the default, most logical way to order your objects.</p>
+<p>You should implement <strong><code>IComparable&lt;T&gt;</code></strong> on your custom objects when you want built-in methods like <code>List&lt;T&gt;.Sort()</code> or <code>Array.Sort()</code> to work &quot;out of the box&quot; without needing to provide any extra sorting logic. It defines the <strong>default, most logical way</strong> to order your objects.</p>
     <h3 id="sec-22-lec-27-icomparable-example">Example</h3>
-<p>Let's make our Product class sortable by its Price by default.</p>
+<p>Let's make our <code>Product</code> class sortable by its <code>Price</code> by default.</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
-      <pre><code class="language-csharp">{
+      <pre><code class="language-csharp">public class Product : IComparable&lt;Product&gt;
+{
     public string Name { get; set; }
     public decimal Price { get; set; }
     // Implement the CompareTo method to define the natural sort order.
@@ -1517,74 +1633,64 @@ List&lt;Product&gt; products = new List&lt;Product&gt;
 };
 // Because Product implements IComparable, we can just call Sort().
 products.Sort();
-Console.WriteLine(&quot;Products sorted by price:&quot;);products.ForEach(p =&gt; Console.WriteLine(p));</code></pre>
+Console.WriteLine(&quot;Products sorted by price:&quot;);
+products.ForEach(p =&gt; Console.WriteLine(p));</code></pre>
     </div>
   
 
     <h2 id="sec-22-lec-28-icomparer">Lecture 28: IComparer</h2>
     <h3 id="sec-22-lec-28-icomparer-introduction">Introduction</h3>
-<p>The IComparer&lt;T&gt; interface is used to create an external helper class that provides a custom or secondary sort order. This decouples the sorting logic from the object itself, allowing you to sort the same collection of objects in many different ways.</p>
+<p>The <strong><code>IComparer&lt;T&gt;</code> interface</strong> is used to create an <strong>external helper class</strong> that provides a <strong>custom or secondary sort order</strong>. This decouples the sorting logic from the object itself, allowing you to sort the same collection of objects in many different ways.</p>
     <h3 id="sec-22-lec-28-icomparer-how-it-works">How It Works</h3>
-<p>This interface defines a single method: int Compare(T x, T y). The return value has the same meaning as in IComparable: return &lt; 0 if x comes before y, 0 if they are equal, and &gt; 0 if x comes after y.</p>
+<p>This interface defines a single method: <code>int Compare(T x, T y)</code>. The return value has the same meaning as in <code>IComparable</code>: return <code>&lt; 0</code> if <code>x</code> comes before <code>y</code>, <code>0</code> if they are equal, and <code>&gt; 0</code> if <code>x</code> comes after <code>y</code>.</p>
     <h3 id="sec-22-lec-28-icomparer-when-to-use-it">When to Use It</h3>
     <ol>
-      <li>When the class you want to sort does not implement IComparable&lt;T&gt;, and you cannot modify its source code (e.g., it's from a third-party library).</li>
-      <li>When you want to sort the same collection of objects in multiple different ways. For example, you might want to sort a list of Product objects sometimes by price, sometimes by name, and sometimes by stock level.</li>
+      <li>When the class you want to sort does not implement <code>IComparable&lt;T&gt;</code>, and you cannot modify its source code (e.g., it's from a third-party library).</li>
+      <li>When you want to sort the same collection of objects in <strong>multiple different ways</strong>. For example, you might want to sort a list of <code>Product</code> objects sometimes by price, sometimes by name, and sometimes by stock level.</li>
     </ol>
     <h3 id="sec-22-lec-28-icomparer-example">Example</h3>
-<p>Let's create a custom comparer to sort our Product objects by name, ignoring their natural sort order (which is by price).</p>
+<p>Let's create a custom comparer to sort our <code>Product</code> objects by name, ignoring their natural sort order (which is by price).</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
-      <pre><code class="language-csharp">// 1. Create a separate class that implements IComparer&lt;T&gt;.</code></pre>
-    </div>
-  
-
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
+      <pre><code class="language-csharp">// 1. Create a separate class that implements IComparer&lt;T&gt;.
+public class ProductNameComparer : IComparer&lt;Product&gt;
+{
     public int Compare(Product x, Product y)
     {
-        // Use the string's built-in CompareTo method for alphabetical
-        sorting.
+        // Use the string's built-in CompareTo method for alphabetical sorting.
         return x.Name.CompareTo(y.Name);
     }
 }
 // --- In your Main method, using the same products list ---
 // 2. Create an instance of our custom comparer.
-ProductNameComparer nameComparer = new
-ProductNameComparer();
+ProductNameComparer nameComparer = new ProductNameComparer();
 // 3. Pass the comparer instance to the Sort() method.
 products.Sort(nameComparer);
-Console.WriteLine(&quot;\nProducts sorted by name:&quot;);products.ForEach(p =&gt; Console.WriteLine(p));</code></pre>
+Console.WriteLine(&quot;\nProducts sorted by name:&quot;);
+products.ForEach(p =&gt; Console.WriteLine(p));</code></pre>
     </div>
   
 
     <h2 id="sec-22-lec-29-covariance">Lecture 29: Covariance</h2>
     <h3 id="sec-22-lec-29-covariance-introduction">Introduction</h3>
-<p>Covariance is an advanced generics concept that provides more flexibility in assignments. It allows you to use a more derived type than specified by the generic parameter. Covariance applies to &quot;output&quot; scenarios, like method return types.</p>
-<p>The core idea is based on the &quot;is-a&quot; relationship: a string is an object, so a sequence of strings should be usable where a sequence of objects is expected.</p>
-    <h3 id="sec-22-lec-29-covariance-how-it-works">How It Works</h3>
-<p>The out Generic Modifier For an interface or delegate to be covariant, its generic type parameter T must be marked with the out keyword (IEnumerable&lt;out T&gt;). This signals to the compiler that the type T is only ever used in output positions (e.g., as a return value of a method) and never as an input parameter. The IEnumerable&lt;T&gt; interface is the classic example of a covariant interface.</p>
+<p><strong>Covariance</strong> is an advanced generics concept that provides more flexibility in assignments. It allows you to use a <strong>more derived type</strong> than specified by the generic parameter. Covariance applies to <strong>&quot;output&quot; scenarios</strong>, like method return types.</p>
+<p>The core idea is based on the &quot;is-a&quot; relationship: a <code>string</code> is an <code>object</code>, so a sequence of strings should be usable where a sequence of objects is expected.</p>
+    <h3 id="sec-22-lec-29-covariance-how-it-works">How It Works: The <code>out</code> Generic Modifier</h3>
+<p>For an interface or delegate to be covariant, its generic type parameter <code>T</code> must be marked with the <strong><code>out</code> keyword</strong> (<code>IEnumerable&lt;out T&gt;</code>). This signals to the compiler that the type <code>T</code> is <strong>only ever used in output positions</strong> (e.g., as a return value of a method) and never as an input parameter. The <code>IEnumerable&lt;T&gt;</code> interface is the classic example of a covariant interface.</p>
     <h3 id="sec-22-lec-29-covariance-example">Example</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -1599,36 +1705,33 @@ foreach (object obj in objects)
 {
     Console.WriteLine(obj);
 }
-// IMPORTANT: This would NOT work with List&lt;T&gt;, because List&lt;T&gt; is not
-covariant.
+// IMPORTANT: This would NOT work with List&lt;T&gt;, because List&lt;T&gt; is not covariant.
 // List&lt;object&gt; objectList = new List&lt;string&gt;(); // COMPILE ERROR!
-// This is because List&lt;T&gt; has an Add(T item) method, which uses T as an
-input.</code></pre>
+// This is because List&lt;T&gt; has an Add(T item) method, which uses T as an input.</code></pre>
     </div>
   
 
     <h2 id="sec-22-lec-30-contravariance">Lecture 30: Contravariance</h2>
     <h3 id="sec-22-lec-30-contravariance-introduction">Introduction</h3>
-<p>Contravariance is the logical opposite of covariance. It allows you to use a less derived (more general) type than specified by the generic parameter. Contravariance applies to &quot;input&quot; scenarios, like method parameters.</p>
-    <h3 id="sec-22-lec-30-contravariance-how-it-works">How It Works</h3>
-<p>The in Generic Modifier For an interface or delegate to be contravariant, its generic type parameter T must be marked with the in keyword (Action&lt;in T&gt;). This signals that the type T is only ever used in input positions (as a parameter to a method). &quot; If you need a method that takes a Giraffe, it is perfectly safe to provide a method that can take any Animal, because a Giraffe &quot;is an&quot; Animal. The Action&lt;T&gt; delegate is the classic example of a contravariant delegate.</p>
+<p><strong>Contravariance</strong> is the logical opposite of covariance. It allows you to use a <strong>less derived (more general) type</strong> than specified by the generic parameter. Contravariance applies to <strong>&quot;input&quot; scenarios</strong>, like method parameters.</p>
+    <h3 id="sec-22-lec-30-contravariance-how-it-works">How It Works: The <code>in</code> Generic Modifier</h3>
+<p>For an interface or delegate to be contravariant, its generic type parameter <code>T</code> must be marked with the <strong><code>in</code> keyword</strong> (<code>Action&lt;in T&gt;</code>). This signals that the type <code>T</code> is <strong>only ever used in input positions</strong> (as a parameter to a method).</p>
+    <h4>The Analogy</h4>
+<p>&quot;A method that can handle any <code>Animal</code> is also a method that can handle a <code>Giraffe</code>.&quot; If you need a method that takes a <code>Giraffe</code>, it is perfectly safe to provide a method that can take any <code>Animal</code>, because a <code>Giraffe</code> &quot;is an&quot; <code>Animal</code>. The <code>Action&lt;T&gt;</code> delegate is the classic example of a <strong>contravariant delegate</strong>.</p>
     <h3 id="sec-22-lec-30-contravariance-example">Example</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
-      <pre><code class="language-csharp">// 1. Create an Action that can work on any object (the more general
-type).
-Action&lt;object&gt; printObject = obj =&gt;
-Console.WriteLine(obj.GetHashCode());
+      <pre><code class="language-csharp">// 1. Create an Action that can work on any object (the more general type).
+Action&lt;object&gt; printObject = obj =&gt; Console.WriteLine(obj.GetHashCode());
 // 2. We need an Action that works on strings (the more derived type).
-// It is safe to assign the more general action to the more specific
-delegate variable.
+// It is safe to assign the more general action to the more specific delegate variable.
 Action&lt;string&gt; printString = printObject;
 // 3. We can now call printString with a string.
 // It will execute the logic from printObject.
@@ -1646,22 +1749,31 @@ printString(&quot;Hello, World!&quot;);</code></pre>
       </div>
       <div class="callout-content">
         <ul>
-      <li><strong>Always Prefer Generic Collections:</strong> List&lt;T&gt; and Dictionary&lt;TKey, TValue&gt; should always be used over their legacy, non-generic counterparts (ArrayList, Hashtable) for type safety and performance.</li>
-      <li>Choose the Right Collection for the Job:</li>
-      <li>List&lt;T&gt;: For a general-purpose, dynamically-sized list of items.</li>
-      <li>Dictionary&lt;TKey, TValue&gt;: For extremely fast lookups based on a unique key.</li>
-      <li>HashSet&lt;T&gt;: To guarantee all items are unique or to perform set operations.</li>
-      <li>Stack&lt;T&gt;: For Last-In, First-Out (LIFO) logic.</li>
-      <li>Queue&lt;T&gt;: For First-In, First-Out (FIFO) logic.</li>
-      <li>IEnumerable&lt;T&gt; is the Foundation: The foreach loop and all of LINQ operate on this fundamental interface. Understanding the iterator pattern (GetEnumerator, MoveNext, Current) is key to understanding how iteration works in .NET.</li>
-      <li><strong>Use yield return for Custom Iterators:</strong> yield return is the modern, simple way to implement IEnumerable&lt;T&gt;. It allows you to create sequences on-the-fly without allocating a full list in memory, which is known as deferred execution.</li>
-      <li>Comparison Interfaces Make Your Objects Smarter:</li>
-      <li>Implement IEquatable&lt;T&gt; for type-safe value equality.</li>
-      <li>Implement IComparable&lt;T&gt; to define a type's natural sort order for List&lt;T&gt;.Sort().</li>
-      <li>Use IComparer&lt;T&gt; to provide multiple, custom ways to sort objects.</li>
-      <li><strong>Variance Enables Greater Flexibility:</strong> Remember the core ideas:</li>
-      <li><strong>Covariance (out):</strong> A list of strings can be treated as a list of objects.</li>
-      <li><strong>Contravariance (in):</strong> An action that works on an object can be used as an action that works on a string.</li>
+      <li><strong>Always Prefer Generic Collections:</strong> <code>List&lt;T&gt;</code> and <code>Dictionary&lt;TKey, TValue&gt;</code> should always be used over their legacy, non-generic counterparts (<code>ArrayList</code>, <code>Hashtable</code>) for <strong>type safety and performance</strong>.</li>
+      <li><strong>Choose the Right Collection for the Job:</strong>
+        <ul>
+          <li><strong><code>List&lt;T&gt;</code>:</strong> For a general-purpose, dynamically-sized list of items.</li>
+          <li><strong><code>Dictionary&lt;TKey, TValue&gt;</code>:</strong> For extremely fast lookups based on a unique key.</li>
+          <li><strong><code>HashSet&lt;T&gt;</code>:</strong> To guarantee all items are unique or to perform set operations.</li>
+          <li><strong><code>Stack&lt;T&gt;</code>:</strong> For Last-In, First-Out (LIFO) logic.</li>
+          <li><strong><code>Queue&lt;T&gt;</code>:</strong> For First-In, First-Out (FIFO) logic.</li>
+        </ul>
+      </li>
+      <li><strong><code>IEnumerable&lt;T&gt;</code> is the Foundation:</strong> The <code>foreach</code> loop and all of LINQ operate on this fundamental interface. Understanding the <strong>iterator pattern</strong> (<code>GetEnumerator</code>, <code>MoveNext</code>, <code>Current</code>) is key to understanding how iteration works in .NET.</li>
+      <li><strong>Use <code>yield return</code> for Custom Iterators:</strong> <code>yield return</code> is the modern, simple way to implement <code>IEnumerable&lt;T&gt;</code>. It allows you to create sequences on-the-fly without allocating a full list in memory, which is known as <strong>deferred execution</strong>.</li>
+      <li><strong>Comparison Interfaces Make Your Objects Smarter:</strong>
+        <ul>
+          <li>Implement <strong><code>IEquatable&lt;T&gt;</code></strong> for type-safe value equality.</li>
+          <li>Implement <strong><code>IComparable&lt;T&gt;</code></strong> to define a type's natural sort order for <code>List&lt;T&gt;.Sort()</code>.</li>
+          <li>Use <strong><code>IComparer&lt;T&gt;</code></strong> to provide multiple, custom ways to sort objects.</li>
+        </ul>
+      </li>
+      <li><strong>Variance Enables Greater Flexibility:</strong> Remember the core ideas:
+        <ul>
+          <li><strong>Covariance (<code>out</code>):</strong> A list of strings can be treated as a list of objects.</li>
+          <li><strong>Contravariance (<code>in</code>):</strong> An action that works on an object can be used as an action that works on a string.</li>
+        </ul>
+      </li>
     </ul>
 
       </div>
@@ -1682,7 +1794,7 @@ printString(&quot;Hello, World!&quot;);</code></pre>
       </div>
 
       <!-- Bottom Navigation Prev / Next -->
-      <nav class="bottom-nav">
+      <nav class="bottom-nav" aria-label="Section navigation">
         
     <a href="section-21.html" class="nav-card prev">
       <span class="nav-direction">&larr; Previous Section</span>
@@ -1705,7 +1817,7 @@ printString(&quot;Hello, World!&quot;);</code></pre>
     </main>
 
     <!-- Right Table of Contents (TOC) -->
-    <aside class="docs-toc">
+    <aside class="docs-toc" aria-label="On This Page">
       <div class="toc-title">On This Page</div>
       <ul class="toc-list">
         
@@ -1790,11 +1902,11 @@ printString(&quot;Hello, World!&quot;);</code></pre>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-22-lec-7-sort-and-reverse-example" class="toc-link">example</a>
+        <a href="#sec-22-lec-7-sort-and-reverse-example" class="toc-link">Reverse()</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-22-lec-7-sort-and-reverse-example" class="toc-link">Example</a>
+        <a href="#sec-22-lec-7-sort-and-reverse-example-2" class="toc-link">Example</a>
       </li>
     
       <li class="toc-item toc-sub-item">
@@ -1838,7 +1950,7 @@ printString(&quot;Hello, World!&quot;);</code></pre>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-22-lec-10-convertall-when-to-use-it" class="toc-link">When to Use It</a>
+        <a href="#sec-22-lec-10-convertall-when-to-use-it" class="toc-link">When to Use It &amp; LINQ Select</a>
       </li>
     
       <li class="toc-item toc-sub-item">
@@ -1998,7 +2110,7 @@ printString(&quot;Hello, World!&quot;);</code></pre>
       </li>
     
       <li class="toc-item ">
-        <a href="#sec-22-lec-21-ienumerable-and-ienumerator-introduction" class="toc-link">Lecture 21: IEnumerable and IEnumerator Introduc</a>
+        <a href="#sec-22-lec-21-ienumerable-and-ienumerator-introduction" class="toc-link">Lecture 21: IEnumerable and IEnumerator</a>
       </li>
     
       <li class="toc-item toc-sub-item">

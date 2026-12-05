@@ -18,8 +18,8 @@
       <div class="search-modal-backdrop" id="searchModalBackdrop" role="dialog" aria-modal="true" aria-label="Search Documentation">
         <div class="search-modal">
           <div class="search-modal-header">
-            <span class="search-input-icon">🔍</span>
-            <input type="text" class="search-modal-input" id="searchModalInput" placeholder="Search topics, syntax, concepts, keywords... (e.g. 'lock', 'linq', 'struct', 'yield')" autocomplete="off" spellcheck="false" />
+            <span class="search-input-icon" aria-hidden="true">🔍</span>
+            <input type="text" class="search-modal-input" id="searchModalInput" aria-label="Search course documentation" placeholder="Search topics, syntax, concepts, keywords... (e.g. 'lock', 'linq', 'struct', 'yield')" autocomplete="off" spellcheck="false" />
             <button class="search-close-btn" id="searchCloseBtn" aria-label="Close search">ESC</button>
           </div>
           <div class="search-modal-results" id="searchResultsContainer">

@@ -19,7 +19,7 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
       </button>
       <button class="sidebar-toggle-btn" id="sidebarToggleBtn" title="Toggle Sidebar (Collapse/Expand)" aria-label="Toggle Sidebar" aria-expanded="true">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
         <span class="sidebar-toggle-text">&laquo; Collapse</span>
       </button>
       <a href="../index.html" class="brand-link">
@@ -42,7 +42,7 @@
       </button>
 
       <button class="theme-toggle-btn" aria-label="Toggle dark/light theme">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg>
       </button>
     </div>
   </header>
@@ -57,7 +57,7 @@
       <div class="sidebar-top-bar">
         <span class="sidebar-top-title">Course Outline</span>
         <button class="sidebar-close-btn mobile-only-btn" id="sidebarCloseBtn" title="Close Sidebar" aria-label="Close navigation sidebar">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
           <span>Close</span>
         </button>
       </div>
@@ -417,7 +417,7 @@
 
       <!-- Floating Expand Button when Sidebar is Collapsed -->
       <button class="expand-sidebar-pill" id="expandSidebarPill" title="Expand Sidebar">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
         <span>&raquo; Expand Sidebar</span>
       </button>
 
@@ -450,22 +450,20 @@
 
       <!-- Body Content -->
       <article class="docs-content">
-        
-    <h2 id="sec-12-lec-1-intro-to-namespaces">Lecture 1: Intro to Namespaces</h2>
+<h2 id="sec-12-lec-1-intro-to-namespaces">Lecture 1: Intro to Namespaces</h2>
     <h3 id="sec-12-lec-1-intro-to-namespaces-introduction">Introduction</h3>
-<p>A namespace is a fundamental organizational mechanism in C# used to group related types (like classes, interfaces, and structs) under a single, hierarchical name. Its primary purposes are to manage complexity in large applications and, most importantly, to prevent naming conflicts.</p>
-<p>Think of namespaces like a folder system on your computer. txt). Logger).</p>
-<p>Without namespaces, it would be impossible to combine code from different teams or libraries without the risk of class names clashing.</p>
+<p>A <strong>namespace</strong> is a fundamental organizational mechanism in C# used to <strong>group related types</strong> (classes, interfaces, structs) under a single, hierarchical name. Its primary purposes are to <strong>manage complexity</strong> in large applications and, most importantly, to <strong>prevent naming conflicts</strong>.</p>
+<p>Think of namespaces like a folder system on your computer. You can have two different files named <code>Report.txt</code> without any issues as long as they reside in different folders (e.g., <code>C:\Work\Report.txt</code> and <code>C:\Home\Report.txt</code>). Similarly, in C#, you can have two different classes named <code>Logger</code> as long as they are in different namespaces (e.g., <code>MyCompany.Logging.Logger</code> and <code>ThirdParty.Analytics.Logger</code>). Without namespaces, combining code from different teams or libraries would constantly risk class name collisions.</p>
     <h3 id="sec-12-lec-1-intro-to-namespaces-how-it-works">How It Works: Fully Qualified Names</h3>
-<p>NET ecosystem has a fully qualified name, which includes its full namespace path followed by the type name. String. When you are working within a specific namespace, you can access other types in that same namespace directly. However, to access a type located in a different namespace, you must use its fully qualified name.</p>
-    <h3 id="sec-12-lec-1-intro-to-namespaces-example">Example</h3>
-<p>Let's create two separate namespaces in the same project to see how this works. C#</p>
+<p>Every type in the <strong>.NET ecosystem</strong> has a <strong>fully qualified name</strong>, which includes its full namespace path followed by the type name. For example, the <code>string</code> keyword we use is actually a shorthand for its fully qualified name: <strong><code>System.String</code></strong>.</p>
+<p>When working within a specific namespace, you can access other types in that same namespace directly. To access a type located in a different namespace (without importing it), you must use its <strong>fully qualified name</strong>.</p>
+    <h3 id="sec-12-lec-1-intro-to-namespaces-example">Example: Fully Qualified Names Across Namespaces</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -476,12 +474,12 @@ namespace MyProject.Utilities
     {
         public void SayHello()
         {
-            // We can use 'Console' directly here because its fully qualified
-            // name, System.Console, is globally available.
+            // Using System.Console via its fully qualified name:
             System.Console.WriteLine(&quot;Hello from the TextHelper!&quot;);
         }
     }
 }
+
 // --- File 2: The main program, in a different namespace ---
 namespace MyProject.MainApplication
 {
@@ -489,31 +487,28 @@ namespace MyProject.MainApplication
     {
         static void Main(string[] args)
         {
-            // To use the TextHelper class, which is in a different namespace,
-            // we MUST use its fully qualified name.
-            MyProject.Utilities.TextHelper helper = new
-            MyProject.Utilities.TextHelper();
+            // To use TextHelper from another namespace without 'using',
+            // we MUST use its fully qualified name:
+            MyProject.Utilities.TextHelper helper =
+                new MyProject.Utilities.TextHelper();
             helper.SayHello();
         }
     }
 }</code></pre>
     </div>
-  
 
     <h2 id="sec-12-lec-2-nested-namespaces">Lecture 2: Nested Namespaces</h2>
     <h3 id="sec-12-lec-2-nested-namespaces-introduction">Introduction</h3>
-<p>To create an even more granular and logical organization, namespaces can be nested inside other namespaces. This allows you to create a clear hierarchy that mirrors the structure of your application or company.</p>
+<p>To create an even more granular and logical organization, namespaces can be <strong>nested inside other namespaces</strong>, creating a clear hierarchy that mirrors the structure of your application or company.</p>
     <h3 id="sec-12-lec-2-nested-namespaces-how-it-works">How It Works</h3>
-<p>You create a nested namespace using the dot (.) notation. For example, the</p>
-<p>of the Billing system, which belongs to MyCompany. This is just like having a folder named Invoicing inside a folder named Billing. This deep organization is essential for very large enterprise applications where thousands of classes must be managed.</p>
-    <h3 id="sec-12-lec-2-nested-namespaces-example">Example</h3>
-<p>Let's expand on our previous example with a nested namespace structure. C#</p>
+<p>You create a nested namespace using <strong>dot (<code>.</code>) notation</strong>. For example, the namespace <code>MyCompany.Billing.Invoicing</code> implies a hierarchy: <code>Invoicing</code> is part of the <code>Billing</code> system, which belongs to <code>MyCompany</code>—just like having a folder named <code>Invoicing</code> inside a folder named <code>Billing</code>. This deep organization is essential for large enterprise applications.</p>
+    <h3 id="sec-12-lec-2-nested-namespaces-example">Example: Nested Namespace Hierarchy</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -528,69 +523,70 @@ namespace MyProject.MainApplication
         }
     }
 }
+
 namespace MyCompany.MainApp
 {
     class Program
     {
         static void Main(string[] args)
         {
-            // To access the class in the nested namespace, we must provide
-            the
-            // entire path from the top-level namespace down.
+            // To access the class in the nested namespace without 'using',
+            // we provide the entire path from the top-level namespace down:
             MyCompany.BusinessLogic.Billing.InvoiceGenerator generator =
-            new MyCompany.BusinessLogic.Billing.InvoiceGenerator();
+                new MyCompany.BusinessLogic.Billing.InvoiceGenerator();
             generator.CreateInvoice();
         }
     }
 }</code></pre>
     </div>
-  
 
     <h2 id="sec-12-lec-3-importing-namespaces">Lecture 3: Importing Namespaces</h2>
     <h3 id="sec-12-lec-3-importing-namespaces-introduction">Introduction</h3>
-<p>Typing the fully qualified name for every class you use is tedious and makes code difficult to read. The using directive is the C# feature that solves this problem. By placing a using directive at the top of your code file, you are telling the compiler, &quot;For this file, I will be frequently using types from the specified namespace, so please recognize them by their short names.&quot;</p>
+<p>Typing the fully qualified name for every class is tedious and makes code hard to read. The <strong><code>using</code> directive</strong> solves this problem: placing a <code>using</code> directive at the top of your code file tells the compiler to recognize types from the specified namespace by their <strong>short names</strong>.</p>
     <h3 id="sec-12-lec-3-importing-namespaces-how-it-works">How It Works</h3>
-<p>When the compiler encounters a type name in your code (like List or Logger), it first checks if that type is defined in the current namespace. If not, it then searches through all the namespaces that you have imported with using directives at the top of the file. As soon as it finds a match, it resolves the type. This removes the need for you to write the fully qualified name everywhere.</p>
-    <h3 id="sec-12-lec-3-importing-namespaces-example">Example</h3>
-<p>Let's refactor our previous example to be much cleaner using the using directive. C#</p>
+<p>When the compiler encounters a type name (like <code>List</code> or <code>Logger</code>), it first checks the current namespace. If not found, it searches through all namespaces imported via <strong><code>using</code> directives</strong> at the top of the file and resolves the match.</p>
+    <h3 id="sec-12-lec-3-importing-namespaces-example">Example: Clean Code with using Directives</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
-      <pre><code class="language-csharp">// --- The other class files remain the same ---
-// --- In our main program file ---
-// We import the namespaces at the top of the file.
+      <pre><code class="language-csharp">// We import the namespaces at the top of the file.
 using System;
 using MyProject.Utilities;
 using MyCompany.BusinessLogic.Billing;
+
 namespace MyProject.MainApplication
 {
     class Program
     {
         static void Main(string[] args)
         {
-            // Now the code is much cleaner. The compiler knows where to find
-            // these types because of the 'using' directives above.
-            Console.WriteLine(&quot;Application starting...&quot;);TextHelper helper = new TextHelper();helper.SayHello();InvoiceGenerator generator = new InvoiceGenerator();generator.CreateInvoice();
+            // Now the code is much cleaner. The compiler resolves these
+            // short names via the 'using' directives above.
+            Console.WriteLine(&quot;Application starting...&quot;);
+            TextHelper helper = new TextHelper();
+            helper.SayHello();
+
+            InvoiceGenerator generator = new InvoiceGenerator();
+            generator.CreateInvoice();
         }
     }
 }</code></pre>
     </div>
-  
-<p>Best Practice: Always place your using directives at the very top of your .cs file,</p>
-<p>before the namespace declaration.</p>
+<p><strong>Best Practice:</strong> Always place your <code>using</code> directives at the very top of your <code>.cs</code> file, <strong>before the <code>namespace</code> declaration</strong>.</p>
 
     <h2 id="sec-12-lec-4-using-alias">Lecture 4: Using Alias</h2>
     <h3 id="sec-12-lec-4-using-alias-introduction">Introduction</h3>
-<p>A using alias is a special form of the using directive that creates a new, often shorter, name for a specific type. It does not import an entire namespace, but instead creates an alias for a single class, struct, or other type. Why and When to Use It</p>
+<p>A <strong><code>using</code> alias</strong> is a special form of the <code>using</code> directive that creates a new, often shorter, name for a <strong>specific type</strong> rather than importing an entire namespace.</p>
+<p><strong>Why and When to Use It:</strong></p>
     <ol>
-      <li>To Resolve Naming Conflicts (Primary Use Case): This is the most important reason. If you import two different namespaces that both contain a class with the same name, the compiler won't know which one you mean. This ambiguity results in a compile-time error. An alias allows you to create a unique name for one or both of the conflicting types.</li>
-      <li><strong>To Shorten Long Generic Type Names:</strong> If you frequently use a very long and complex generic type, you can create a simple alias for it to make your code much more readable.</li>
+      <li><strong>To Resolve Naming Conflicts (Primary Use Case):</strong> If you import two namespaces that both define a class with the same name, the compiler reports an ambiguity error. A <code>using</code> alias gives a unique name to one or both conflicting types.</li>
+      <li><strong>To Shorten Long Generic Type Names:</strong> Creates a concise, readable alias for complex generic types.</li>
     </ol>
     <h3 id="sec-12-lec-4-using-alias-syntax">Syntax</h3>
 
@@ -598,27 +594,27 @@ namespace MyProject.MainApplication
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
       <pre><code class="language-csharp">using AliasName = Fully.Qualified.Namespace.TypeName;</code></pre>
     </div>
-  
-    <h3 id="sec-12-lec-4-using-alias-example">Example</h3>
-<p>Resolving a Naming Conflict The .NET framework has two different Timer classes in two different namespaces. Let's see how to use both in the same file without conflict. C#</p>
+    <h3 id="sec-12-lec-4-using-alias-example">Example: Resolving a Naming Conflict</h3>
+<p>The .NET framework has two different <code>Timer</code> classes in two different namespaces. Here is how to use both in the same file without conflict:</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
       <pre><code class="language-csharp">// Create an alias for each Timer class to resolve the name clash.
 using SystemTimersTimer = System.Timers.Timer;
 using SystemThreadingTimer = System.Threading.Timer;
+
 public class TimerManager
 {
     public void StartTimers()
@@ -627,50 +623,54 @@ public class TimerManager
         SystemTimersTimer myServiceTimer = new SystemTimersTimer(1000);
         myServiceTimer.Start();
         Console.WriteLine(&quot;System.Timers.Timer started.&quot;);
+
         // The 'state' and 'dueTime' parameters are just for the example.
-        SystemThreadingTimer myThreadingTimer = new
-        SystemThreadingTimer(_ =&gt; {}, null, 0, 2000);
+        SystemThreadingTimer myThreadingTimer =
+            new SystemThreadingTimer(_ =&gt; {}, null, 0, 2000);
         Console.WriteLine(&quot;System.Threading.Timer started.&quot;);
     }
 }</code></pre>
     </div>
-  
 
     <h2 id="sec-12-lec-5-using-static">Lecture 5: using static</h2>
     <h3 id="sec-12-lec-5-using-static-introduction">Introduction</h3>
-<p>The using static directive is a feature that allows you to import the static members (methods, properties, and fields) of a single class directly into the current scope. This allows you to call those static methods without having to prefix them with the class name.</p>
+<p>The <strong><code>using static</code> directive</strong> imports the <strong>static members</strong> (methods, properties, and fields) of a single class directly into the current scope, allowing you to call them without prefixing the class name.</p>
     <h3 id="sec-12-lec-5-using-static-how-it-works">How It Works</h3>
-<p>When you write using static System.Math; at the top of your file, the compiler becomes aware of all the public static members of the Math class. When it later sees a method call like Sqrt(25), it will search the imported static classes and find that Sqrt is a static method of Math, resolving the call correctly. Why and When to Use It Use this feature sparingly to improve readability when you are making frequent calls to the static members of a single class within a file.</p>
+<p>When you write <code>using static System.Math;</code> at the top of your file, calling <code>Sqrt(25)</code> resolves directly to <code>Math.Sqrt(25)</code>.</p>
+<p><strong>Why and When to Use It:</strong> Use sparingly to improve readability when making frequent calls to a single static class:</p>
     <ul>
-      <li><strong>Good Candidates:</strong> System.Math in a class with heavy calculations, System.Console in a simple console application, or a custom Constants class you've written.</li>
-      <li><strong>Caution:</strong> Overusing using static can sometimes make code less clear, as it might not be immediately obvious where a method like Log() or Calculate() is coming from if its class name is omitted.</li>
+      <li><strong>Good Candidates:</strong> <code>System.Math</code> in calculation-heavy files, <code>System.Console</code> in simple console apps, or a custom <code>Constants</code> class.</li>
+      <li><strong>Caution:</strong> Overusing <code>using static</code> can obscure where methods like <code>Log()</code> or <code>Calculate()</code> originate.</li>
     </ul>
-    <h3 id="sec-12-lec-5-using-static-example">Example</h3>
+    <h3 id="sec-12-lec-5-using-static-example">Example: using static with Console and Math</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
       <pre><code class="language-csharp">// Import all static members from the Console and Math classes.
 using static System.Console;
 using static System.Math;
+
 class Program
 {
     static void Main(string[] args)
     {
-        // We can now call WriteLine, PI, and Sqrt directly
+        // We can now call WriteLine, PI, Pow, and Sqrt directly
         // without prefixing them with Console or Math.
         double radius = 10;
         double area = PI * Pow(radius, 2); // Pow is also from System.Math
-        WriteLine($&quot;The area of a circle with radius {radius} is {area:F2}.&quot;);double root = Sqrt(144);WriteLine($&quot;The square root of 144 is {root}.&quot;);
+        WriteLine($&quot;The area of a circle with radius {radius} is {area:F2}.&quot;);
+
+        double root = Sqrt(144);
+        WriteLine($&quot;The square root of 144 is {root}.&quot;);
     }
 }</code></pre>
     </div>
-  
 
     <h2 id="sec-12-lec-6-imp-points-to-remember">Lecture 6: IMP Points to Remember</h2>
 
@@ -678,22 +678,22 @@ class Program
       <div class="callout-header">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5"></path></svg>
         <span>Best Practice &amp; Architecture Tip</span>
-        
       </div>
       <div class="callout-content">
         <ul>
-      <li><strong>Primary Purpose:</strong> Organization and Conflict Avoidance: This is the core takeaway. Namespaces are C#'s primary tool for keeping large projects organized and for preventing class name collisions when you use multiple libraries.</li>
-      <li>Every .NET Type Lives in a Namespace: Remember that nothing exists in a &quot;global&quot; space. Even the simplest string is just a C# alias for the System.String class. int is an alias for System.Int32. Understanding this helps you see the .NET framework as one giant, well-organized library.</li>
-      <li>using Directive vs. using Alias:</li>
-      <li>A using directive (using System.Collections.Generic;) imports all types from a namespace, allowing you to use them by their short names.</li>
-      <li>A using alias (using UserList = System.Collections.Generic.List&lt;MyApp.User&gt;;) creates a new, convenient name for a single, specific type. Use it to resolve conflicts or simplify long type names.</li>
-      <li>File-Scoped Namespaces (Modern C#): In C# 10 and later, you can declare a namespace for an entire file without curly braces: namespace MyCompany.MyProject;. This reduces nesting and cleans up your files.</li>
-      <li>global using (Modern C#): Also introduced in C# 10, the global using directive allows you to define a using statement in one file (often a dedicated GlobalUsings.cs file) that applies to your entire project. This is extremely useful for importing commonly used namespaces like System, System.Linq, or System.Collections.Generic across all your files without having to repeat the directives in every single file.</li>
-    </ul>
-
+    <li><strong>Primary Purpose: Organization and Conflict Avoidance:</strong> Namespaces are C#'s primary tool for keeping large projects structured and preventing class name collisions across libraries.</li>
+    <li><strong>Every .NET Type Lives in a Namespace:</strong> Even built-in keywords like <code>string</code> and <code>int</code> are aliases for <code>System.String</code> and <code>System.Int32</code>.</li>
+    <li><strong><code>using</code> Directive vs. <code>using</code> Alias:</strong>
+      <ul>
+        <li>A <strong><code>using</code> directive</strong> (<code>using System.Collections.Generic;</code>) imports all types from a namespace.</li>
+        <li>A <strong><code>using</code> alias</strong> (<code>using UserList = System.Collections.Generic.List&lt;MyApp.User&gt;;</code>) creates a convenient name for a single specific type to resolve conflicts or shorten long generics.</li>
+      </ul>
+    </li>
+    <li><strong>File-Scoped Namespaces (C# 10+):</strong> Declare a namespace for an entire file without curly braces: <code>namespace MyCompany.MyProject;</code>, reducing indentation and clutter.</li>
+    <li><strong><code>global using</code> (C# 10+):</strong> Define a <code>global using</code> directive once (often in <code>GlobalUsings.cs</code>) to apply across your entire project without repeating imports in every file.</li>
+  </ul>
       </div>
     </div>
-  
       </article>
 
       <!-- Section Completion Tracker -->
@@ -709,7 +709,7 @@ class Program
       </div>
 
       <!-- Bottom Navigation Prev / Next -->
-      <nav class="bottom-nav">
+      <nav class="bottom-nav" aria-label="Section navigation">
         
     <a href="section-11.html" class="nav-card prev">
       <span class="nav-direction">&larr; Previous Section</span>
@@ -732,94 +732,92 @@ class Program
     </main>
 
     <!-- Right Table of Contents (TOC) -->
-    <aside class="docs-toc">
+    <aside class="docs-toc" aria-label="On This Page">
       <div class="toc-title">On This Page</div>
       <ul class="toc-list">
-        
       <li class="toc-item ">
         <a href="#sec-12-lec-1-intro-to-namespaces" class="toc-link">Lecture 1: Intro to Namespaces</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-12-lec-1-intro-to-namespaces-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-12-lec-1-intro-to-namespaces-how-it-works" class="toc-link">How It Works: Fully Qualified Names</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-12-lec-1-intro-to-namespaces-example" class="toc-link">Example</a>
+        <a href="#sec-12-lec-1-intro-to-namespaces-example" class="toc-link">Example: Fully Qualified Names Across Namespaces</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-12-lec-2-nested-namespaces" class="toc-link">Lecture 2: Nested Namespaces</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-12-lec-2-nested-namespaces-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-12-lec-2-nested-namespaces-how-it-works" class="toc-link">How It Works</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-12-lec-2-nested-namespaces-example" class="toc-link">Example</a>
+        <a href="#sec-12-lec-2-nested-namespaces-example" class="toc-link">Example: Nested Namespace Hierarchy</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-12-lec-3-importing-namespaces" class="toc-link">Lecture 3: Importing Namespaces</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-12-lec-3-importing-namespaces-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-12-lec-3-importing-namespaces-how-it-works" class="toc-link">How It Works</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-12-lec-3-importing-namespaces-example" class="toc-link">Example</a>
+        <a href="#sec-12-lec-3-importing-namespaces-example" class="toc-link">Example: Clean Code with using Directives</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-12-lec-4-using-alias" class="toc-link">Lecture 4: Using Alias</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-12-lec-4-using-alias-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-12-lec-4-using-alias-syntax" class="toc-link">Syntax</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-12-lec-4-using-alias-example" class="toc-link">Example</a>
+        <a href="#sec-12-lec-4-using-alias-example" class="toc-link">Example: Resolving a Naming Conflict</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-12-lec-5-using-static" class="toc-link">Lecture 5: using static</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-12-lec-5-using-static-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-12-lec-5-using-static-how-it-works" class="toc-link">How It Works</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-12-lec-5-using-static-example" class="toc-link">Example</a>
+        <a href="#sec-12-lec-5-using-static-example" class="toc-link">Example: using static with Console and Math</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-12-lec-6-imp-points-to-remember" class="toc-link">Lecture 6: IMP Points to Remember</a>
       </li>
-    
       </ul>
     </aside>
 

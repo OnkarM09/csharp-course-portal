@@ -19,7 +19,7 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
       </button>
       <button class="sidebar-toggle-btn" id="sidebarToggleBtn" title="Toggle Sidebar (Collapse/Expand)" aria-label="Toggle Sidebar" aria-expanded="true">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
         <span class="sidebar-toggle-text">&laquo; Collapse</span>
       </button>
       <a href="../index.html" class="brand-link">
@@ -42,7 +42,7 @@
       </button>
 
       <button class="theme-toggle-btn" aria-label="Toggle dark/light theme">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg>
       </button>
     </div>
   </header>
@@ -57,7 +57,7 @@
       <div class="sidebar-top-bar">
         <span class="sidebar-top-title">Course Outline</span>
         <button class="sidebar-close-btn mobile-only-btn" id="sidebarCloseBtn" title="Close Sidebar" aria-label="Close navigation sidebar">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
           <span>Close</span>
         </button>
       </div>
@@ -417,7 +417,7 @@
 
       <!-- Floating Expand Button when Sidebar is Collapsed -->
       <button class="expand-sidebar-pill" id="expandSidebarPill" title="Expand Sidebar">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
         <span>&raquo; Expand Sidebar</span>
       </button>
 
@@ -450,29 +450,30 @@
 
       <!-- Body Content -->
       <article class="docs-content">
-        
-    <h2 id="sec-8-lec-1-instance-constructors">Lecture 1: Instance Constructors</h2>
+<h2 id="sec-8-lec-1-instance-constructors">Lecture 1: Instance Constructors</h2>
     <h3 id="sec-8-lec-1-instance-constructors-introduction">Introduction</h3>
-<p>An instance constructor is a special method within a class that is automatically called whenever an object of that class is created using the new keyword. Its primary and most critical purpose is to initialize the object's fields and put the object into a valid, consistent, and usable initial state.</p>
-<p>A constructor ensures that no object starts its life with random or null data where a specific value is required. It's the first piece of code that runs for a new object instance.</p>
+<p>An <strong>instance constructor</strong> is a special method within a class that is <strong>automatically called</strong> whenever an object of that class is created using the <code>new</code> keyword. Its primary purpose is to <strong>initialize the object's fields</strong> and put the object into a <strong>valid, consistent, and usable initial state</strong>—it is the first piece of code that runs for a new object instance.</p>
     <h3 id="sec-8-lec-1-instance-constructors-how-it-works">How It Works: Syntax and Execution Flow</h3>
-<p>A constructor is defined like a method but with two strict rules:</p>
+<p>A constructor is defined like a method, but with <strong>two strict rules</strong>:</p>
     <ol>
-      <li>It must have the exact same name as the class.</li>
-      <li>It must not have a return type, not even void. The process when new MyClass() is called is as follows:</li>
-      <li>The .NET runtime allocates a block of memory on the heap for the new object. All fields in this block are initially set to their default values (0 for numbers, false for bools, null for reference types).</li>
-      <li>The appropriate instance constructor is called.</li>
-      <li>The code inside the constructor executes, typically assigning initial values to the instance fields.</li>
-      <li>After the constructor completes, the reference to the newly created and initialized object is returned. The Default Constructor This is a critical concept often tested in interviews. If you do not define any constructor in your class, the C# compiler will automatically provide one for you behind the scenes. This is called the default constructor. It is always public and has no parameters. Its only job is to create the object and leave the fields with their default values. However, the moment you define any constructor yourself (e.g., a constructor that takes parameters), the compiler no longer provides the automatic default constructor. If you still need a parameterless constructor in that case, you must write one explicitly.</li>
+      <li>It must have the <strong>exact same name as the class</strong>.</li>
+      <li>It must <strong>not have a return type</strong>, not even <code>void</code>.</li>
     </ol>
-    <h3 id="sec-8-lec-1-instance-constructors-example">Example</h3>
-<p>A Class With a Parameterized Constructor C#</p>
+<p>When <code>new MyClass()</code> is called, the runtime executes four steps:</p>
+    <ol>
+      <li>The .NET runtime allocates a block of memory on the <strong>heap</strong> for the new object, initializing all fields to their default values (<code>0</code>, <code>false</code>, <code>null</code>).</li>
+      <li>The appropriate <strong>instance constructor</strong> is called.</li>
+      <li>The code inside the constructor executes, assigning initial values to the instance fields.</li>
+      <li>After the constructor completes, the <strong>reference to the initialized object</strong> is returned.</li>
+    </ol>
+<p><strong>The Default Constructor:</strong> If you do not define <em>any</em> constructor in your class, the C# compiler automatically provides a <strong>public, parameterless default constructor</strong> behind the scenes. However, the moment you define <strong>even one constructor yourself</strong> (such as a parameterized constructor), the compiler <strong>no longer provides the automatic default constructor</strong>. If you still need a parameterless constructor, you must write one explicitly.</p>
+    <h3 id="sec-8-lec-1-instance-constructors-example">Example: Parameterized Constructor</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -482,9 +483,9 @@
     private string _model;
     private string _color;
     private int _year;
+
     // This is a public, parameterized instance constructor.
-    // Its job is to force every new Car object to have a model, color, and
-    year.
+    // Its job is to force every new Car object to have a model, color, and year.
     public Car(string model, string color, int year)
     {
         Console.WriteLine(&quot;Car object is being created...&quot;);
@@ -493,55 +494,43 @@
         this._color = color;
         this._year = year;
     }
+
     public void DisplayInfo()
     {
         Console.WriteLine($&quot;Car Info: {_year} {_color} {_model}&quot;);
     }
 }
+
 // --- In your Main method ---
-// Create an object using the constructor. We MUST provide the required
-arguments.
-Car myCar = new Car(&quot;Ford Mustang&quot;, &quot;Red&quot;, 2023);</code></pre>
+// Create an object using the constructor. We MUST provide the required arguments.
+Car myCar = new Car(&quot;Ford Mustang&quot;, &quot;Red&quot;, 2023);
+myCar.DisplayInfo(); // Output: Car Info: 2023 Red Ford Mustang
+
+// The following line would now cause a compiler error because the default
+// parameterless constructor is no longer available:
+// Car anotherCar = new Car(); // ERROR! No constructor takes 0 arguments.</code></pre>
     </div>
-  
-<p>myCar.DisplayInfo(); // Output: Car Info: 2023 Red Ford Mustang</p>
+
+    <h2 id="sec-8-lec-2-static-constructor-introduction">Lecture 2: Static Constructor</h2>
+<p>A <strong><code>static</code> constructor</strong> is a special constructor used to <strong>initialize static members of a class</strong> or perform a <strong>one-time action</strong> required for the class itself, before any instances are created or any static members are accessed.</p>
+    <h3 id="sec-8-lec-2-static-constructor-introduction-how-it-works">How It Works &amp; Rules</h3>
+    <ul>
+      <li><strong>Syntax:</strong> Declared with the <code>static</code> keyword, has the same name as the class, has <strong>no access modifiers</strong> (effectively private), and <strong>cannot take any parameters</strong>.</li>
+      <li><strong>Execution:</strong> Called <strong>automatically by the .NET runtime</strong>—you cannot call it directly from your code.</li>
+      <li><strong>Timing:</strong> Guaranteed to be called <strong>only once</strong> during the lifetime of your application, strictly <strong>before first use</strong> (before the first instance is created or any static member is referenced).</li>
+    </ul>
+    <h3 id="sec-8-lec-2-static-constructor-introduction-when-to-use">When to Use &amp; Real-World Examples</h3>
+    <ul>
+      <li><strong>Initializing Complex Static Fields:</strong> Reading initial configuration from a file or the operating system.</li>
+      <li><strong>Setting up Singleton Instances:</strong> Creating a single, shared instance of a class.</li>
+    </ul>
+    <h3 id="sec-8-lec-2-static-constructor-introduction-example">Example: Static Constructor</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">// The following line would now cause a compiler error because the default
-// parameterless constructor is no longer available.
-// Car anotherCar = new Car(); // ERROR! No constructor takes 0
-arguments.</code></pre>
-    </div>
-  
-
-    <h2 id="sec-8-lec-2-static-constructor-introduction">Lecture 2: Static Constructor Introduction</h2>
-<p>A static constructor is a special constructor used to initialize static members of a class or to perform a one-time action required for the class itself, before any instances are created or any other static members are accessed.</p>
-    <h3 id="sec-8-lec-2-static-constructor-introduction-how-it-works">How It Works: &amp; Rules</h3>
-<p>The behavior of a static constructor is very specific and is a common source of interview questions.</p>
-    <ul>
-      <li><strong>Syntax:</strong> It is declared with the static keyword, has the same name as the class, has no access modifiers (it's effectively private), and cannot have any parameters.</li>
-      <li><strong>Execution:</strong> It is called automatically by the .NET runtime. You cannot call it directly from your code.</li>
-      <li><strong>Timing:</strong> It is guaranteed to be called only once during the lifetime of your application. This call happens at some point before the first instance of the class is created or before any static members (fields or methods) of the class are referenced. The exact timing is determined by the runtime, but the &quot;before first use&quot; guarantee is what matters.</li>
-    </ul>
-    <h3 id="sec-8-lec-2-static-constructor-introduction-when-to-use">When to Use: &amp; Real-World Examples</h3>
-    <ul>
-      <li><strong>Initializing Complex Static Fields:</strong> If a static field needs some logic to get its initial value (e.g., reading from a configuration file, getting a value from the operating system), you do this in the static constructor.</li>
-      <li><strong>Setting up Singleton Instances:</strong> In the Singleton design pattern, the static constructor is the perfect place to create the single, shared instance of the class.</li>
-    </ul>
-    <h3 id="sec-8-lec-2-static-constructor-introduction-example">Example</h3>
-
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -549,108 +538,112 @@ arguments.</code></pre>
 {
     // A static field to hold a configuration value.
     public static readonly string LogFilePath;
+
     // A static constructor to initialize the static field.
     static AppConfig()
     {
         // This code runs only ONCE in the entire application.
-        Console.WriteLine(&quot;--- Static Constructor Called: Initializing AppSettings ---&quot;);
+        Console.WriteLine(&quot;--- Static Constructor Called: Initializing App Settings ---&quot;);
         // In a real app, this might read from a file or the environment.
         LogFilePath = &quot;C:\\logs\\application.log&quot;;
     }
+
     public static void LogMessage(string message)
     {
         Console.WriteLine($&quot;Logging to {LogFilePath}: {message}&quot;);
     }
 }
+
 // --- In your Main method ---
-Console.WriteLine(&quot;Program starting...&quot;);</code></pre>
+Console.WriteLine(&quot;Program starting...&quot;);
+AppConfig.LogMessage(&quot;First log message.&quot;);  // Static constructor runs automatically first.
+AppConfig.LogMessage(&quot;Second log message.&quot;); // Static constructor is NOT called again.
+Console.WriteLine(&quot;Program finished.&quot;);</code></pre>
     </div>
-  
-<p>AppConfig.LogMessage(&quot;First log message.&quot;); // The static constructor is called automatically before this line. AppConfig.LogMessage(&quot;Second log message.&quot;); // The static constructor is NOT called again.</p>
-
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">Console.WriteLine(&quot;Program finished.&quot;);</code></pre>
-    </div>
-  
     <h3 id="sec-8-lec-2-static-constructor-introduction-output">Output</h3>
-<p>Program starting... --- Static Constructor Called: Initializing App Settings --- Logging to C:\logs\application.log: First log message. Logging to C:\logs\application.log: Second log message. Program finished.</p>
+<p><code>Program starting...</code><br><code>--- Static Constructor Called: Initializing App Settings ---</code><br><code>Logging to C:logsapplication.log: First log message.</code><br><code>Logging to C:logsapplication.log: Second log message.</code><br><code>Program finished.</code></p>
 
-    <h2 id="sec-8-lec-3-types-of-constructor-introduction">Lecture 3: Types of Constructor Introduction</h2>
-<p>While we've seen instance and static constructors, it's useful to categorize the different forms and patterns of constructors you will encounter and write.</p>
+    <h2 id="sec-8-lec-3-types-of-constructor-introduction">Lecture 3: Types of Constructor</h2>
+<p>While we've seen instance and static constructors, it's useful to categorize the <strong>different forms and patterns of constructors</strong> you will encounter:</p>
     <ul>
-      <li>Default Constructor</li>
-      <li><strong>What it is:</strong> The parameterless constructor that the C# compiler automatically generates for a class if and only if you do not declare any other constructors.</li>
-      <li><strong>Its Job:</strong> To initialize all instance fields to their default system values (0, false, null, etc.).</li>
-      <li><strong>Key Point:</strong> As soon as you write even one constructor, the automatic default constructor is gone.</li>
-      <li>Parameterless Constructor</li>
-      <li><strong>What it is:</strong> A constructor that you explicitly write yourself which takes no parameters.</li>
-      <li><strong>When to Use:</strong> When you want to allow the creation of an object in a default, empty, or pre-defined state. If you have other parameterized constructors but still want to allow new MyClass(), you must provide an explicit public parameterless constructor.</li>
-      <li>Parameterized Constructor</li>
-      <li><strong>What it is:</strong> A constructor that accepts one or more parameters.</li>
-      <li><strong>When to Use:</strong> This is the most common and useful type of constructor. It allows you to enforce that an object is created with all the necessary data to be in a valid state right from the beginning.</li>
-      <li>Copy Constructor</li>
-      <li><strong>What it is:</strong> This is a common programming pattern, not a special C# feature. It's a parameterized constructor that takes another object of the same class as its parameter.</li>
-      <li><strong>Its Job:</strong> To create a new object by copying the values from the existing object, creating a duplicate.</li>
+      <li><strong>Default Constructor:</strong>
+        <ul>
+          <li><strong>What it is:</strong> The parameterless constructor that the C# compiler automatically generates if and only if you do not declare any other constructors.</li>
+          <li><strong>Its Job:</strong> Initializes all instance fields to their default system values (<code>0</code>, <code>false</code>, <code>null</code>).</li>
+          <li><strong>Key Point:</strong> As soon as you write even one constructor, the automatic default constructor disappears.</li>
+        </ul>
+      </li>
+      <li><strong>Parameterless Constructor:</strong>
+        <ul>
+          <li><strong>What it is:</strong> A constructor you explicitly write yourself that takes no parameters.</li>
+          <li><strong>When to Use:</strong> When you have parameterized constructors but still want to allow <code>new MyClass()</code>.</li>
+        </ul>
+      </li>
+      <li><strong>Parameterized Constructor:</strong>
+        <ul>
+          <li><strong>What it is:</strong> A constructor that accepts one or more parameters.</li>
+          <li><strong>When to Use:</strong> The most common type—enforces that an object is created with all required data to be in a <strong>valid state immediately</strong>.</li>
+        </ul>
+      </li>
+      <li><strong>Copy Constructor:</strong>
+        <ul>
+          <li><strong>What it is:</strong> A programming pattern (not a special keyword) where a parameterized constructor takes <strong>another object of the same class</strong> as its parameter.</li>
+          <li><strong>Its Job:</strong> Creates a new object by copying values from an existing object.</li>
+        </ul>
+      </li>
     </ul>
-    <h3 id="sec-8-lec-3-types-of-constructor-introduction-example">Example</h3>
+    <h3 id="sec-8-lec-3-types-of-constructor-introduction-example">Example: Copy Constructor</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
       <pre><code class="language-csharp">public class Car
 {
     public string Model;
-    // ... other fields
+
     // Parameterized constructor
-    public Car(string model) { this.Model = model; }
+    public Car(string model)
+    {
+        this.Model = model;
+    }
+
     // Copy Constructor
     public Car(Car otherCar)
     {
         this.Model = otherCar.Model;
     }
 }
-Car originalCar = new Car(&quot;Mustang&quot;);</code></pre>
+
+Car originalCar = new Car(&quot;Mustang&quot;);
+Car copiedCar = new Car(originalCar); // Creates a new object with the same data.</code></pre>
     </div>
-  
-<p>Car copiedCar = new Car(originalCar); // Creates a new object with the same data.</p>
     <ul>
-      <li>Static Constructor</li>
-      <li><strong>What it is:</strong> A special constructor used for one-time initialization of a class's static members. It's parameterless, has no access modifier, and is called automatically by the runtime.</li>
-      <li>Private Constructor</li>
-      <li><strong>What it is:</strong> A constructor declared with the private access modifier.</li>
-      <li><strong>Its Job:</strong> Making the constructor private prevents anyone outside the class from creating an instance of it using the new keyword.</li>
-      <li><strong>When to Use:</strong> Primarily used in specific design patterns, most notably the Singleton Pattern (where you want to ensure only one instance of a class ever exists) or in utility classes that only contain static members (like System.Math) to prevent them from being instantiated.</li>
+      <li><strong>Static Constructor:</strong> Used for one-time initialization of static members; parameterless, no access modifier, called automatically by the runtime.</li>
+      <li><strong>Private Constructor:</strong>
+        <ul>
+          <li><strong>What it is:</strong> A constructor declared with the <code>private</code> access modifier, preventing anyone outside the class from instantiating it with <code>new</code>.</li>
+          <li><strong>When to Use:</strong> Used in the <strong>Singleton Pattern</strong> or in <strong>utility classes</strong> that only contain static members (like <code>System.Math</code>).</li>
+        </ul>
+      </li>
     </ul>
 
     <h2 id="sec-8-lec-4-constructor-overloading">Lecture 4: Constructor Overloading</h2>
     <h3 id="sec-8-lec-4-constructor-overloading-introduction">Introduction</h3>
-<p>, a different number or type of parameters). This provides flexibility, allowing an object to be created in several different ways depending on the information the caller has available. Why and When to Use It Use constructor overloading to provide convenient ways to create an object. For</p>
-    <h3 id="sec-8-lec-4-constructor-overloading-example">example</h3>
-<p>, you might create a User object:</p>
-    <ul>
-      <li>With just an email address (and generate a default username).</li>
-      <li>With an email and a username.</li>
-      <li>With an email, username, and a specific ID. Instead of forcing the user to pass null or default values, you provide a dedicated constructor for each common scenario. Constructor Chaining with : this(...) A critical best practice when overloading constructors is to avoid duplicating initialization logic. If you have three constructors that all set the name field, and you later need to change how name is processed, you'd have to update three places. To solve this, you use constructor chaining. The : this(...) syntax allows one constructor to call another constructor in the same class. The best practice is to have one &quot;master&quot; constructor that does all the real work, and have the simpler constructors call it, providing default values for the parameters they don't have.</li>
-    </ul>
-    <h3 id="sec-8-lec-4-constructor-overloading-example">Example</h3>
+<p><strong>Constructor overloading</strong> is the practice of having <strong>multiple constructors in the same class</strong>, each with a different signature (a different number or type of parameters). This provides flexibility, allowing an object to be created in several different ways depending on the information available to the caller.</p>
+<p><strong>Why and When to Use It:</strong> For example, you might create a <code>User</code> object with just an email address (generating a default username), with an email and username, or with an email, username, and specific ID—avoiding forcing callers to pass <code>null</code> or dummy values.</p>
+<p><strong>Constructor Chaining with <code>: this(...)</code>:</strong> A critical best practice when overloading constructors is to avoid duplicating initialization logic. The <strong><code>: this(...)</code> syntax</strong> allows one constructor to call another constructor in the same class. The best practice is to have one <strong>&quot;master&quot; constructor</strong> that does the core initialization, while simpler overloads chain to it with default values.</p>
+    <h3 id="sec-8-lec-4-constructor-overloading-example-2">Example: Constructor Chaining</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -659,16 +652,16 @@ Car originalCar = new Car(&quot;Mustang&quot;);</code></pre>
     private string _username;
     private string _email;
     private bool _isActive;
+
     // 1. The simplest constructor.
-    // It provides a default value for 'isActive' and calls the next constructor.
+    // Provides a default value for 'isActive' and chains to the master constructor.
     public User(string username, string email) : this(username, email, true)
     {
-        // This body is empty because the work is done by the constructor it
-        calls.
+        // This body runs AFTER the master constructor it calls.
         Console.WriteLine(&quot;Two-parameter constructor called.&quot;);
     }
-    // 2. The &quot;master&quot; constructor. This is where all the initialization logic
-    lives.
+
+    // 2. The &quot;master&quot; constructor. All core initialization logic lives here.
     public User(string username, string email, bool isActive)
     {
         // This is the single point of logic.
@@ -678,33 +671,46 @@ Car originalCar = new Car(&quot;Mustang&quot;);</code></pre>
         this._isActive = isActive;
     }
 }
+
 // --- In your Main method ---
-// This call matches the first constructor. It will execute, then immediately
-// chain to the master constructor before its own body runs.
+// Matches the first constructor, chains to the master constructor first,
+// then runs its own body.
 User user1 = new User(&quot;alice&quot;, &quot;alice@example.com&quot;);</code></pre>
     </div>
-  
     <h3 id="sec-8-lec-4-constructor-overloading-output">Output</h3>
-<p>Master three-parameter constructor called. Two-parameter constructor called.</p>
+<p><code>Master three-parameter constructor called.</code><br><code>Two-parameter constructor called.</code></p>
 
     <h2 id="sec-8-lec-5-object-initializer">Lecture 5: Object Initializer</h2>
     <h3 id="sec-8-lec-5-object-initializer-introduction">Introduction</h3>
-<p>Object initializers are a feature introduced in C# 3.0 that provides a concise, readable, and flexible syntax for creating an object and setting its public properties or fields at the same time.</p>
+<p><strong>Object initializers</strong> (introduced in C# 3.0) provide a concise, readable, and flexible syntax for <strong>creating an object and setting its public properties or fields</strong> at the same time.</p>
     <h3 id="sec-8-lec-5-object-initializer-how-it-works">How It Works: Syntactic Sugar</h3>
-<p>The object initializer syntax is syntactic sugar. This means it doesn't introduce new functionality but provides a cleaner way to write code. R.</p>
-<p>Tolkien&quot; }; The C# compiler translates this behind the scenes into the following equivalent code: C# Book myBook = new Book(); // 1. First, the parameterless constructor is called. Title = &quot;The Hobbit&quot;; // 2.</p>
-<p>Then, a separate assignment for each property. R. Tolkien&quot;; Because the compiler must call the parameterless constructor first, a class must have an accessible parameterless constructor (either the automatic default one or one you've written explicitly) to be used with object initializer syntax. Why and When to Use It</p>
-    <ul>
-      <li><strong>Flexibility:</strong> It's perfect for creating objects when you don't want to create a specific constructor for every possible combination of properties you might want to set.</li>
-      <li><strong>Readability:</strong> It creates highly readable, declarative code, especially when creating Data Transfer Objects (DTOs) or model objects.</li>
-    </ul>
-    <h3 id="sec-8-lec-5-object-initializer-example">Example</h3>
+<p>Object initializer syntax is <strong>syntactic sugar</strong>. When you write <code>Book myBook = new Book { Title = &quot;The Hobbit&quot;, Author = &quot;J.R.R. Tolkien&quot; };</code>, the C# compiler translates it behind the scenes into:</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code class="language-csharp">Book myBook = new Book();          // 1. First, the parameterless constructor is called.
+myBook.Title = &quot;The Hobbit&quot;;       // 2. Then, a separate assignment for each property.
+myBook.Author = &quot;J.R.R. Tolkien&quot;;</code></pre>
+    </div>
+<p>Because the compiler must call the parameterless constructor first, a class <strong>must have an accessible parameterless constructor</strong> (either the automatic default one or an explicit one) to be used with object initializer syntax.</p>
+<p><strong>Why and When to Use It:</strong></p>
+    <ul>
+      <li><strong>Flexibility:</strong> Avoids writing constructors for every possible combination of properties.</li>
+      <li><strong>Readability:</strong> Creates declarative code ideal for <strong>Data Transfer Objects (DTOs)</strong> and model classes.</li>
+    </ul>
+    <h3 id="sec-8-lec-5-object-initializer-example">Example: Object Initializer Syntax</h3>
+
+    <div class="code-block-container">
+      <div class="code-header">
+        <span class="code-lang-label">C#</span>
+        <button class="copy-btn" aria-label="Copy code">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -714,12 +720,14 @@ User user1 = new User(&quot;alice&quot;, &quot;alice@example.com&quot;);</code><
     public string Author { get; set; }
     public int PublicationYear { get; set; }
 }
+
 // --- In your Main method ---
 // The &quot;old&quot; way without object initializers
 Book book1 = new Book();
 book1.Title = &quot;1984&quot;;
 book1.Author = &quot;George Orwell&quot;;
 book1.PublicationYear = 1949;
+
 // The modern, clean way with an object initializer
 Book book2 = new Book
 {
@@ -728,7 +736,6 @@ Book book2 = new Book
     PublicationYear = 1949
 };</code></pre>
     </div>
-  
 
     <h2 id="sec-8-lec-6-imp-points-to-remember">Lecture 6: IMP Points to Remember</h2>
 
@@ -736,38 +743,22 @@ Book book2 = new Book
       <div class="callout-header">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5"></path></svg>
         <span>Best Practice &amp; Architecture Tip</span>
-        
       </div>
       <div class="callout-content">
         <ul>
-      <li><strong>Primary Role of Constructors:</strong> The main purpose of a constructor is to enforce invariants and ensure an object is created in a valid initial state. A well-designed constructor guarantees that the object is usable immediately after it's created.</li>
-      <li><strong>The Default Constructor Gotcha:</strong> This is a frequent source of bugs for beginners and a good interview topic. The C# compiler only provides a public, parameterless default constructor if you have written no other constructors. As soon as you define even one constructor, the automatic one disappears.</li>
-      <li>Use Constructor Chaining for Maintainability: Always use : this(...) to chain overloaded constructors. This avoids duplicating initialization logic, reduces the chance of bugs, and makes your code easier to maintain by creating a single &quot;master&quot; constructor responsible for the core logic.</li>
-      <li>Static vs. Instance Constructors:</li>
-      <li><strong>Instance Constructor:</strong> Runs for every new object created with new. Used to initialize instance fields.</li>
-      <li><strong>Static Constructor:</strong> Runs only once for the entire application lifetime,</li>
-    </ul>
-
+    <li><strong>Primary Role of Constructors:</strong> The main purpose of a constructor is to <strong>enforce invariants</strong> and ensure an object is created in a <strong>valid initial state</strong>, usable immediately after creation.</li>
+    <li><strong>The Default Constructor Gotcha:</strong> The C# compiler only provides a public, parameterless default constructor if you have written <strong>no other constructors</strong>. As soon as you define even one constructor, the automatic one disappears.</li>
+    <li><strong>Use Constructor Chaining for Maintainability:</strong> Always use <code>: this(...)</code> to chain overloaded constructors to a single <strong>&quot;master&quot; constructor</strong>, avoiding duplicated initialization logic.</li>
+    <li><strong>Static vs. Instance Constructors:</strong>
+      <ul>
+        <li><strong>Instance Constructor:</strong> Runs for <strong>every new object</strong> created with <code>new</code> to initialize instance fields.</li>
+        <li><strong>Static Constructor:</strong> Runs <strong>only once</strong> for the entire application lifetime, before the class is first used, to initialize static fields.</li>
+      </ul>
+    </li>
+    <li><strong>Object Initializers Require a Parameterless Constructor:</strong> Remember that object initializer syntax (<code>new Book { ... }</code>) first calls the <strong>parameterless constructor</strong> and then sets the properties. Without an accessible parameterless constructor, you cannot use this syntax.</li>
+  </ul>
       </div>
     </div>
-  <p>before the class is first used. Used to initialize static fields.</p>
-
-    <div class="callout callout-tip">
-      <div class="callout-header">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5"></path></svg>
-        <span>Best Practice &amp; Architecture Tip</span>
-        
-      </div>
-      <div class="callout-content">
-        <ul>
-      <li>Object Initializers Require a Parameterless Constructor: Remember that object initializer syntax (new Book { ... }) is syntactic sugar that first calls the parameterless constructor and then sets the properties. If your class does not have an accessible parameterless constructor, you cannot use this</li>
-    </ul>
-
-      </div>
-    </div>
-      <h3 id="sec-8-lec-6-imp-points-to-remember-syntax">syntax</h3>
-<p>.</p>
-
       </article>
 
       <!-- Section Completion Tracker -->
@@ -783,7 +774,7 @@ Book book2 = new Book
       </div>
 
       <!-- Bottom Navigation Prev / Next -->
-      <nav class="bottom-nav">
+      <nav class="bottom-nav" aria-label="Section navigation">
         
     <a href="section-07.html" class="nav-card prev">
       <span class="nav-direction">&larr; Previous Section</span>
@@ -806,98 +797,88 @@ Book book2 = new Book
     </main>
 
     <!-- Right Table of Contents (TOC) -->
-    <aside class="docs-toc">
+    <aside class="docs-toc" aria-label="On This Page">
       <div class="toc-title">On This Page</div>
       <ul class="toc-list">
-        
       <li class="toc-item ">
         <a href="#sec-8-lec-1-instance-constructors" class="toc-link">Lecture 1: Instance Constructors</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-8-lec-1-instance-constructors-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-8-lec-1-instance-constructors-how-it-works" class="toc-link">How It Works: Syntax and Execution </a>
+        <a href="#sec-8-lec-1-instance-constructors-how-it-works" class="toc-link">How It Works: Syntax and Execution Flow</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-8-lec-1-instance-constructors-example" class="toc-link">Example</a>
+        <a href="#sec-8-lec-1-instance-constructors-example" class="toc-link">Example: Parameterized Constructor</a>
       </li>
-    
+
       <li class="toc-item ">
-        <a href="#sec-8-lec-2-static-constructor-introduction" class="toc-link">Lecture 2: Static Constructor Introduction</a>
+        <a href="#sec-8-lec-2-static-constructor-introduction" class="toc-link">Lecture 2: Static Constructor</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-8-lec-2-static-constructor-introduction-how-it-works" class="toc-link">How It Works: &amp; Rules</a>
+        <a href="#sec-8-lec-2-static-constructor-introduction-how-it-works" class="toc-link">How It Works &amp; Rules</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-8-lec-2-static-constructor-introduction-when-to-use" class="toc-link">When to Use: &amp; Real-World Examples</a>
+        <a href="#sec-8-lec-2-static-constructor-introduction-when-to-use" class="toc-link">When to Use &amp; Real-World Examples</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-8-lec-2-static-constructor-introduction-example" class="toc-link">Example</a>
+        <a href="#sec-8-lec-2-static-constructor-introduction-example" class="toc-link">Example: Static Constructor</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-8-lec-2-static-constructor-introduction-output" class="toc-link">Output</a>
       </li>
-    
+
       <li class="toc-item ">
-        <a href="#sec-8-lec-3-types-of-constructor-introduction" class="toc-link">Lecture 3: Types of Constructor Introduction</a>
+        <a href="#sec-8-lec-3-types-of-constructor-introduction" class="toc-link">Lecture 3: Types of Constructor</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-8-lec-3-types-of-constructor-introduction-example" class="toc-link">Example</a>
+        <a href="#sec-8-lec-3-types-of-constructor-introduction-example" class="toc-link">Example: Copy Constructor</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-8-lec-4-constructor-overloading" class="toc-link">Lecture 4: Constructor Overloading</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-8-lec-4-constructor-overloading-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-8-lec-4-constructor-overloading-example" class="toc-link">example</a>
+        <a href="#sec-8-lec-4-constructor-overloading-example-2" class="toc-link">Example: Constructor Chaining</a>
       </li>
-    
-      <li class="toc-item toc-sub-item">
-        <a href="#sec-8-lec-4-constructor-overloading-example" class="toc-link">Example</a>
-      </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-8-lec-4-constructor-overloading-output" class="toc-link">Output</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-8-lec-5-object-initializer" class="toc-link">Lecture 5: Object Initializer</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-8-lec-5-object-initializer-introduction" class="toc-link">Introduction</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
         <a href="#sec-8-lec-5-object-initializer-how-it-works" class="toc-link">How It Works: Syntactic Sugar</a>
       </li>
-    
+
       <li class="toc-item toc-sub-item">
-        <a href="#sec-8-lec-5-object-initializer-example" class="toc-link">Example</a>
+        <a href="#sec-8-lec-5-object-initializer-example" class="toc-link">Example: Object Initializer Syntax</a>
       </li>
-    
+
       <li class="toc-item ">
         <a href="#sec-8-lec-6-imp-points-to-remember" class="toc-link">Lecture 6: IMP Points to Remember</a>
       </li>
-    
-      <li class="toc-item toc-sub-item">
-        <a href="#sec-8-lec-6-imp-points-to-remember-syntax" class="toc-link">syntax</a>
-      </li>
-    
       </ul>
     </aside>
 

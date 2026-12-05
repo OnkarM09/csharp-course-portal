@@ -19,7 +19,7 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
       </button>
       <button class="sidebar-toggle-btn" id="sidebarToggleBtn" title="Toggle Sidebar (Collapse/Expand)" aria-label="Toggle Sidebar" aria-expanded="true">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
         <span class="sidebar-toggle-text">&laquo; Collapse</span>
       </button>
       <a href="../index.html" class="brand-link">
@@ -42,7 +42,7 @@
       </button>
 
       <button class="theme-toggle-btn" aria-label="Toggle dark/light theme">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg>
       </button>
     </div>
   </header>
@@ -57,7 +57,7 @@
       <div class="sidebar-top-bar">
         <span class="sidebar-top-title">Course Outline</span>
         <button class="sidebar-close-btn mobile-only-btn" id="sidebarCloseBtn" title="Close Sidebar" aria-label="Close navigation sidebar">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
           <span>Close</span>
         </button>
       </div>
@@ -417,7 +417,7 @@
 
       <!-- Floating Expand Button when Sidebar is Collapsed -->
       <button class="expand-sidebar-pill" id="expandSidebarPill" title="Expand Sidebar">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
         <span>&raquo; Expand Sidebar</span>
       </button>
 
@@ -452,202 +452,175 @@
       <article class="docs-content">
         
     <h2 id="sec-34-lec-1-overview-of-c-11">1. Overview of C# 11</h2>
-<p>C# 11, released as part of .NET 7, brings a host of new features designed to improve developer productivity, enhance code clarity, and enable new programming patterns. While some features are minor quality-of-life improvements, others introduce significant capabilities, particularly around string manipulation, pattern matching, and type definitions. The primary goals behind the C# 11 features include:</p>
+<p>C# 11, released as part of .NET 7, brings a host of new features designed to improve developer productivity, enhance code clarity, and enable new programming patterns. While some features are minor quality-of-life improvements, others introduce significant capabilities, particularly around string manipulation, <strong>pattern matching</strong>, and type definitions. The primary goals behind the C# 11 features include:</p>
     <ul>
       <li><strong>Simplifying Code:</strong> Making common tasks easier to write and read, reducing boilerplate.</li>
-      <li><strong>Enhancing Pattern Matching:</strong> Expanding the power and expressiveness of pattern matching for more robust data analysis.</li>
+      <li><strong>Enhancing Pattern Matching:</strong> Expanding the power and expressiveness of <strong>pattern matching</strong> for more robust data analysis.</li>
       <li><strong>Improving Performance:</strong> Introducing features that can lead to more efficient code, especially around memory management and struct usage.</li>
       <li><strong>Enabling Future Features:</strong> Laying groundwork for potential future C# and .NET capabilities. Many of these features build upon existing C# constructs, extending their utility rather than introducing entirely new concepts from scratch. This allows developers to gradually adopt them and integrate them into their existing codebase. Here's a brief look at some of the key areas C# 11 focuses on:</li>
       <li><strong>Raw String Literals:</strong> A highly anticipated feature that simplifies working with strings containing multiple lines, special characters, or embedded code (like JSON, XML, or SQL queries).</li>
-      <li><strong>List Patterns:</strong> Extends C#'s powerful pattern matching to work with sequences (arrays, lists), allowing for more declarative and readable checks against data structures.</li>
-      <li>File-Local Types: A new access modifier that helps reduce naming conflicts and improve code organization within a single source file.</li>
+      <li><strong>List Patterns:</strong> Extends C#'s powerful <strong>pattern matching</strong> to work with sequences (arrays, lists), allowing for more declarative and readable checks against data structures.</li>
+      <li><strong>File-Local Types</strong>: A new <strong>access modifier</strong> that helps reduce naming conflicts and improve code organization within a single source file.</li>
       <li><strong>Required Members:</strong> A mechanism to enforce that certain properties or fields of a class or struct must be initialized during object creation, improving type safety and reducing potential null reference exceptions.</li>
-      <li>Auto-Default Structs: Simplifies the initialization of struct fields by automatically zero-initializing them if not explicitly set.</li>
-      <li><strong>Ref Fields:</strong> Allows fields within ref struct types to be references (ref) to other locations in memory, enabling more control over memory layouts and potentially higher performance in advanced scenarios. These features collectively aim to make C# an even more expressive, productive, and robust language for building a wide range of applications, from high- performance systems to everyday business logic.</li>
+      <li><strong>Auto-Default Structs</strong>: Simplifies the initialization of struct fields by automatically zero-initializing them if not explicitly set.</li>
+      <li><strong>Ref Fields:</strong> Allows fields within <strong>ref struct</strong> types to be references (ref) to other locations in memory, enabling more control over memory layouts and potentially higher performance in advanced scenarios. These features collectively aim to make C# an even more expressive, productive, and robust language for building a wide range of applications, from high- performance systems to everyday business logic.</li>
     </ul>
 
     <h2 id="sec-34-lec-2-raw-string-literals">2. Raw String Literals</h2>
-<p>Raw string literals are a new string literal format introduced in C# 11 that significantly simplifies working with strings containing special characters, multiple lines, or embedded code (like JSON, XML, or regular expressions). They eliminate the need for cumbersome escape sequences, making the string content much more readable and closer to its intended literal form. Problem Solved:</p>
+<p><strong>Raw string literals</strong> are a new string literal format introduced in C# 11 that significantly simplifies working with strings containing special characters, multiple lines, or embedded code (like JSON, XML, or regular expressions). They eliminate the need for cumbersome <strong>escape sequences</strong>, making the string content much more readable and closer to its intended literal form.</p>
     <h3 id="sec-34-lec-2-raw-string-literals-before-c-11">Before C# 11</h3>
-<p>, if you wanted to include special characters like backslashes (\), quotes (&quot;), or newlines (\n) directly in a string, you had to use escape sequences. For multi-line strings, you often had to concatenate multiple lines or use @ verbatim string literals, which still required escaping double quotes.</p>
-    <h3 id="sec-34-lec-2-raw-string-literals-example">Example</h3>
-<p>of old way: string json1 = &quot;{\n \&quot;name\&quot;: \&quot;Alice\&quot;,\n \&quot;age\&quot;: 30\n}&quot;; // Requires escaping newlines and quotes</p>
+<p>Before C# 11, if you wanted to include special characters like backslashes (<code>\</code>), quotes (<code>&quot;</code>), or newlines (<code>\n</code>) directly in a string, you had to use <strong>escape sequences</strong>. For multi-line strings, you often had to concatenate multiple lines or use <code>@</code> <strong>verbatim string literals</strong>, which still required escaping double quotes.</p>
+    <h3 id="sec-34-lec-2-raw-string-literals-example">Example: Legacy Approach</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
-      <pre><code class="language-csharp">string json2 = @&quot;{
-    &quot;&quot;name&quot;&quot;: &quot;&quot;Bob&quot;&quot;,&quot;&quot;age&quot;&quot;: 25
+      <pre><code class="language-csharp">// Requires escaping newlines and quotes
+string json1 = &quot;{\n  \&quot;name\&quot;: \&quot;Alice\&quot;,\n  \&quot;age\&quot;: 30\n}&quot;;
+
+string json2 = @&quot;{
+    &quot;&quot;name&quot;&quot;: &quot;&quot;Bob&quot;&quot;,
+    &quot;&quot;age&quot;&quot;: 25
 }&quot;; // Requires doubling internal quotes</code></pre>
     </div>
   
 <p>This becomes very unreadable with complex JSON, XML, SQL queries, or regular expressions.</p>
-    <h3 id="sec-34-lec-2-raw-string-literals-syntax">Syntax</h3>
-<p>of Raw String Literals: Raw string literals start and end with at least three double-quote characters (&quot;&quot;&quot;).</p>
+    <h3 id="sec-34-lec-2-raw-string-literals-syntax">Syntax of Raw String Literals</h3>
+<p><strong>Raw string literals</strong> start and end with at least three double-quote characters (&quot;&quot;&quot;).</p>
     <ul>
       <li><strong>No Escaping:</strong> Inside the delimiters, all characters (including newlines and double quotes) are interpreted literally. You don't need \ or &quot;&quot; for escaping.</li>
-      <li><strong>Indentation:</strong> The content's indentation relative to the closing delimiter is removed. This allows you to indent your raw string literal cleanly within your code without that indentation being part of the string itself.</li>
+      <li><strong>Indentation:</strong> The content's indentation relative to the closing delimiter is removed. This allows you to indent your <strong>raw string literal</strong> cleanly within your code without that indentation being part of the string itself.</li>
       <li><strong>Delimiter Length:</strong> If your string content contains &quot;&quot;&quot;, you can use more than three double quotes as delimiters (e.g., &quot;&quot;&quot;&quot; or &quot;&quot;&quot;&quot;&quot;). The closing delimiter must match the opening delimiter's length.</li>
-      <li><strong>Interpolation:</strong> Raw string literals fully support string interpolation. If your string contains curly braces ({ or }), and you intend them to be literal, you can use more $ signs than the number of curly braces used for interpolation. For example, if you use two $ ($$), then {...} will be literal and {{...}} will be interpolated. Basic Example:</li>
+      <li><strong>Interpolation:</strong> <strong>Raw string literals</strong> fully support <strong>string interpolation</strong>. If your string contains curly braces (<code>{</code> or <code>}</code>), and you intend them to be literal, you can use more <code>$</code> signs than the number of curly braces used for interpolation. For example, if you use two <code>$</code> (<code>$$</code>), then <code>{...}</code> will be literal and <code>{{...}}</code> will be interpolated.</li>
     </ul>
+<p><strong>Basic Example:</strong></p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
-      <pre><code class="language-csharp">// Simple multi-line string</code></pre>
-    </div>
-  
-<p>This is the first line. This is the second line. And a third line. &quot;&quot;&quot;;</p>
+      <pre><code class="language-csharp">// Simple multi-line string
+string multiLineString = &quot;&quot;&quot;
+    This is the first line.
+    This is the second line.
+    And a third line.
+    &quot;&quot;&quot;;
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">Console.WriteLine(multiLineString);
+Console.WriteLine(multiLineString);
 // Output will be:
 // This is the first line.
 // This is the second line.
 // And a third line.</code></pre>
     </div>
   
-<p>Notice how the leading whitespace before &quot;This is&quot; is automatically removed because it aligns with the closing &quot;&quot;&quot;.</p>
-    <h3 id="sec-34-lec-2-raw-string-literals-example">Example</h3>
-<p>with Embedded Quotes:</p>
+<p>Notice how the leading whitespace before &quot;This is&quot; is automatically removed because it aligns with the closing <code>&quot;&quot;&quot;</code>.</p>
+    <h3 id="sec-34-lec-2-raw-string-literals-example-2">Example with Embedded Quotes</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
-      <pre><code class="language-csharp">{
-    &quot;name&quot;: &quot;Charlie&quot;,&quot;occupation&quot;: &quot;Developer&quot;,&quot;details&quot;: {
-        &quot;level&quot;: &quot;Senior&quot;,&quot;technologies&quot;: [&quot;C#&quot;, &quot;Azure&quot;, &quot;SQL&quot;]
+      <pre><code class="language-csharp">string json = &quot;&quot;&quot;
+{
+    &quot;name&quot;: &quot;Charlie&quot;,
+    &quot;occupation&quot;: &quot;Developer&quot;,
+    &quot;details&quot;: {
+        &quot;level&quot;: &quot;Senior&quot;,
+        &quot;technologies&quot;: [&quot;C#&quot;, &quot;Azure&quot;, &quot;SQL&quot;]
     }
 }
 &quot;&quot;&quot;;
+
 Console.WriteLine(json);
 // Output is exactly the JSON as written, no escapes needed.</code></pre>
     </div>
   
-    <h3 id="sec-34-lec-2-raw-string-literals-example">Example</h3>
-<p>with Interpolation and Literal Curly Braces: If your string contains curly braces that are not for interpolation, or if you need to use specific interpolation formatting:</p>
+    <h3 id="sec-34-lec-2-raw-string-literals-example-3">Example with Interpolation and Literal Curly Braces</h3>
+<p>If your string contains curly braces that are not for interpolation, or if you need to use specific interpolation formatting:</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
       <pre><code class="language-csharp">string name = &quot;Alice&quot;;
 int age = 30;
-// Default interpolation: {name} interpolates, literal curly braces need to be
-doubled {{ and }}</code></pre>
-    </div>
-  
-<p>Hello, my name is {{name}}. I am {{age}} years old. Here is a literal curly brace: { &quot;&quot;&quot;;</p>
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">Console.WriteLine(&quot;\n--- Interpolation 1 ---&quot;);Console.WriteLine(greeting1);
-// Using more '$' to indicate more braces for interpolation
-// If you use $$$&quot;&quot;, then {expr} is literal, {{expr}} interpolates, {{{expr}}} literal
-// This example uses two $, so {{name}} is interpolated.</code></pre>
-    </div>
-  
+// Using $$&quot;&quot;&quot;: single { is literal, double {{expr}} interpolates
+string greeting1 = $$&quot;&quot;&quot;
+    Hello, my name is {{name}}.
+    I am {{age}} years old.
+    Here is a literal curly brace: {
+    &quot;&quot;&quot;;
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
-    &quot;UserName&quot;: &quot;{{name}}&quot;,&quot;UserAge&quot;: {{age}},&quot;CreatedAt&quot;: &quot;{{DateTime.UtcNow:yyyy-MM-ddTHH:mm:ssZ}}&quot;
+Console.WriteLine(&quot;\n--- Interpolation 1 ---&quot;);
+Console.WriteLine(greeting1);
+
+// Using more '$' to indicate more braces for interpolation:
+// e.g., $$$&quot;&quot;&quot; makes {expr} literal, {{{expr}}} interpolated.
+// This example uses two $, so {{name}} is interpolated.
+string template = $$&quot;&quot;&quot;
+{
+    &quot;UserName&quot;: &quot;{{name}}&quot;,
+    &quot;UserAge&quot;: {{age}},
+    &quot;CreatedAt&quot;: &quot;{{DateTime.UtcNow:yyyy-MM-ddTHH:mm:ssZ}}&quot;
 }
 &quot;&quot;&quot;;
-Console.WriteLine(&quot;\n--- Interpolation 2 ---&quot;);Console.WriteLine(template);</code></pre>
+
+Console.WriteLine(&quot;\n--- Interpolation 2 ---&quot;);
+Console.WriteLine(template);</code></pre>
     </div>
   
-    <h3 id="sec-34-lec-2-raw-string-literals-example">Example</h3>
-<p>with Delimiter Length Adjustment: If your string content itself contains &quot;&quot;&quot;, you need to use a longer delimiter:</p>
+    <h3 id="sec-34-lec-2-raw-string-literals-example-4">Example with Delimiter Length Adjustment</h3>
+<p>If your string content itself contains <code>&quot;&quot;&quot;</code>, you need to use a longer delimiter:</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
-      <pre><code class="language-csharp">// This is a C# code snippet</code></pre>
-    </div>
-  
-<p>string message = &quot;&quot;&quot;Hello, World!&quot;&quot;&quot;; // This string contains triple quotes</p>
+      <pre><code class="language-csharp">string codeSnippet = &quot;&quot;&quot;&quot;&quot;
+    // This is a C# code snippet
+    string message = &quot;&quot;&quot;Hello, World!&quot;&quot;&quot;; // This string contains triple quotes
+    Console.WriteLine(message);
+    &quot;&quot;&quot;&quot;&quot;; // Five quotes to match the start
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">Console.WriteLine(message);</code></pre>
-    </div>
-  
-<p>&quot;&quot;&quot;&quot;&quot;; // Five quotes to match the start</p>
-
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">Console.WriteLine(&quot;\n--- Delimiter Length Adjustment ---&quot;);Console.WriteLine(codeSnippet);</code></pre>
+Console.WriteLine(&quot;\n--- Delimiter Length Adjustment ---&quot;);
+Console.WriteLine(codeSnippet);</code></pre>
     </div>
   
 <p>Benefits:</p>
     <ul>
       <li><strong>Readability:</strong> Code containing complex string formats (like JSON, XML, SQL, regex) becomes much cleaner and easier to read and verify.</li>
       <li><strong>Maintainability:</strong> Less prone to errors when copying and pasting content from other sources (e.g., a JSON file).</li>
-      <li><strong>Simplicity:</strong> Reduces the mental overhead of tracking escape sequences. Raw string literals are a significant quality-of-life improvement for C# developers working with structured text.</li>
+      <li><strong>Simplicity:</strong> Reduces the mental overhead of tracking <strong>escape sequences</strong>. <strong>Raw string literals</strong> are a significant quality-of-life improvement for C# developers working with structured text.</li>
     </ul>
 
     <h2 id="sec-34-lec-3-list-pattern">3. List Pattern</h2>
-<p>C# 11 introduces List Patterns, which extend the capabilities of pattern matching to allow you to match against elements in a list, array, or any type that implements IEnumerable. This feature provides a concise and expressive way to inspect the structure and contents of sequences, making code that deals with collections more readable and less error-prone. Problem Solved:</p>
+<p>C# 11 introduces <strong>List Patterns</strong>, which extend the capabilities of <strong>pattern matching</strong> to allow you to match against elements in a list, array, or any type that implements IEnumerable. This feature provides a concise and expressive way to inspect the structure and contents of sequences, making code that deals with collections more readable and less error-prone. Problem Solved:</p>
     <h3 id="sec-34-lec-3-list-pattern-before-c-11">Before C# 11</h3>
-<p>, checking the structure of a list often involved multiple conditional statements (if checks) for Count and individual element access (e.g., list[0], list[1]), followed by more checks on the elements themselves. This could quickly become verbose and difficult to read for complex scenarios.</p>
-    <h3 id="sec-34-lec-3-list-pattern-syntax">Syntax: and Features:</h3>
-<p>List patterns use square brackets [] to enclose the patterns for the elements you want to match.</p>
+<p>Before C# 11, checking the structure of a list often involved multiple conditional statements (<code>if</code> checks) for <code>Count</code> and individual element access (e.g., <code>list[0]</code>, <code>list[1]</code>), followed by more checks on the elements themselves. This could quickly become verbose and difficult to read for complex scenarios.</p>
+    <h3 id="sec-34-lec-3-list-pattern-syntax">Syntax and Features</h3>
+<p><strong>List patterns</strong> use square brackets <code>[]</code> to enclose the patterns for the elements you want to match.</p>
     <ul>
       <li><strong>Matching Specific Elements:</strong> You can specify literal values or declaration patterns for elements at specific positions.</li>
     </ul>
@@ -656,158 +629,112 @@ Console.WriteLine(&quot;\n--- Interpolation 2 ---&quot;);Console.WriteLine(templ
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
-      <pre><code class="language-csharp">int[] numbers = { 1, 2, 3 };</code></pre>
-    </div>
-  
-
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
+      <pre><code class="language-csharp">int[] numbers = { 1, 2, 3 };
+if (numbers is [1, 2, 3])
+{
     Console.WriteLine(&quot;Matches [1, 2, 3]&quot;);
 }</code></pre>
     </div>
   
     <ul>
-      <li>Discard Pattern (_): Use _ to match any single element at a specific position without binding it to a variable.</li>
+      <li><strong>Discard Pattern (<code>_</code>):</strong> Use <code>_</code> to match any single element at a specific position without binding it to a variable.</li>
     </ul>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
-      <pre><code class="language-csharp">int[] numbers = { 10, 20, 30 };</code></pre>
-    </div>
-  
-<p>if (numbers is [10, _, 30]) // Matches if first is 10, second is anything, third is 30</p>
-
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
+      <pre><code class="language-csharp">int[] numbers = { 10, 20, 30 };
+// Matches if first is 10, second is anything, third is 30
+if (numbers is [10, _, 30])
+{
     Console.WriteLine(&quot;Matches [10, _, 30]&quot;);
 }</code></pre>
     </div>
   
     <ul>
-      <li>Range Pattern (.. - slice pattern): This powerful feature, often used within list patterns, allows you to match zero or more elements. It's known as a &quot;slice pattern.&quot; (We'll cover Slice Pattern in detail next, but it's essential for List Patterns).</li>
+      <li><strong>Range Pattern (<code>..</code> - slice pattern):</strong> This powerful feature, often used within <strong>list patterns</strong>, allows you to match zero or more elements. It's known as a &quot;<strong>slice pattern</strong>.&quot; (We'll cover Slice Pattern in detail next, but it's essential for List Patterns).</li>
     </ul>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
-      <pre><code class="language-csharp">int[] data = { 1, 2, 3, 4, 5 };</code></pre>
-    </div>
-  
-<p>if (data is [1, .., 5]) // Matches if it starts with 1, ends with 5, and has any number of elements in between</p>
-
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
+      <pre><code class="language-csharp">int[] data = { 1, 2, 3, 4, 5 };
+// Matches if it starts with 1, ends with 5, with any elements in between
+if (data is [1, .., 5])
+{
     Console.WriteLine(&quot;Matches [1, .., 5]&quot;);
 }</code></pre>
     </div>
   
     <ul>
-      <li>You can use only one .. in a list pattern.</li>
-      <li>The .. pattern can optionally be followed by a variable to capture the matched sub-sequence (e.g., [1, ..var middle, 5]).</li>
-      <li><strong>Nested Patterns:</strong> List patterns can be nested within other patterns (e.g., property patterns, var patterns).</li>
+      <li>You can use only one <code>..</code> in a <strong>list pattern</strong>.</li>
+      <li>The <code>..</code> pattern can optionally be followed by a variable to capture the matched sub-sequence (e.g., <code>[1, .. var middle, 5]</code>).</li>
+      <li><strong>Nested Patterns:</strong> <strong>List patterns</strong> can be nested within other patterns (e.g., <strong>property patterns</strong>, <code>var</code> patterns).</li>
     </ul>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
       <pre><code class="language-csharp">record Point(int X, int Y);
 record Shape(string Type, Point[] Vertices);
-Shape square = new(&quot;Square&quot;, new Point[] { new(0,0), new(1,0),new(1,1), new(0,1) });</code></pre>
-    </div>
-  
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
+Shape square = new(
+    &quot;Square&quot;,
+    new Point[] { new(0, 0), new(1, 0), new(1, 1), new(0, 1) }
+);
+
+if (square is { Type: &quot;Square&quot;, Vertices: [_, _, { X: 1, Y: 1 }, _] })
+{
     Console.WriteLine(&quot;It's a square and has a vertex at (1,1)&quot;);
 }</code></pre>
     </div>
   
     <ul>
-      <li><strong>Length Check:</strong> The pattern inherently checks the length of the sequence based on the number of elements specified in the pattern (unless .. is used).</li>
+      <li><strong>Length Check:</strong> The pattern inherently checks the length of the sequence based on the number of elements specified in the pattern (unless <code>..</code> is used).</li>
     </ul>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
-      <pre><code class="language-csharp">int[] numbers = { 1, 2 };</code></pre>
-    </div>
-  
-<p>if (numbers is [1, 2, 3]) // False, length mismatch</p>
-
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
+      <pre><code class="language-csharp">int[] numbers = { 1, 2 };
+if (numbers is [1, 2, 3]) // False, length mismatch
+{
     // This won't execute
 }</code></pre>
     </div>
   
     <h3 id="sec-34-lec-3-list-pattern-real-world-examples">Real-World Examples</h3>
-    <h3 id="sec-34-lec-3-list-pattern-example">Example: 1: Checking Command Line Arguments</h3>
+    <h3 id="sec-34-lec-3-list-pattern-example">Example 1: Checking Command Line Arguments</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -847,14 +774,14 @@ Shape square = new(&quot;Square&quot;, new Point[] { new(0,0), new(1,0),new(1,1)
 // ProcessArguments(new string[] { &quot;unknown&quot;, &quot;arg1&quot;, &quot;arg2&quot; });</code></pre>
     </div>
   
-    <h3 id="sec-34-lec-3-list-pattern-example">Example: 2: Analyzing Log Entries</h3>
+    <h3 id="sec-34-lec-3-list-pattern-example-2">Example 2: Analyzing Log Entries</h3>
 <p>Assume LogEntry is a string array where [0] is timestamp, [1] is level, [2] is message.</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -879,34 +806,33 @@ Shape square = new(&quot;Square&quot;, new Point[] { new(0,0), new(1,0),new(1,1)
     }
 }
 // Usage:
-// AnalyzeLogEntry(new string[] { &quot;2023-01-01T10:00:00&quot;, &quot;ERROR&quot;, &quot;Disk
-full&quot; });
-// AnalyzeLogEntry(new string[] { &quot;2023-01-01T10:05:00&quot;, &quot;WARN&quot;, &quot;Low
-memory&quot;, &quot;details&quot; });
-// AnalyzeLogEntry(new string[] { &quot;2023-01-01T10:10:00&quot;, &quot;INFO&quot;,&quot;Application started&quot; });
-// AnalyzeLogEntry(new string[] { &quot;2023-01-01T10:15:00&quot;, &quot;DEBUG&quot;, &quot;Debug
-message&quot; });</code></pre>
+// AnalyzeLogEntry(new string[] { &quot;2023-01-01T10:00:00&quot;, &quot;ERROR&quot;, &quot;Disk full&quot; });
+// AnalyzeLogEntry(new string[] { &quot;2023-01-01T10:05:00&quot;, &quot;WARN&quot;, &quot;Low memory&quot;, &quot;details&quot; });
+// AnalyzeLogEntry(new string[] { &quot;2023-01-01T10:10:00&quot;, &quot;INFO&quot;, &quot;Application started&quot; });
+// AnalyzeLogEntry(new string[] { &quot;2023-01-01T10:15:00&quot;, &quot;DEBUG&quot;, &quot;Debug message&quot; });</code></pre>
     </div>
   
-    <h3 id="sec-34-lec-3-list-pattern-example">Example</h3>
-<p>3: Processing Data Streams / Protocols Imagine a simple byte array representing a network packet header.</p>
+    <h3 id="sec-34-lec-3-list-pattern-example-3">Example 3: Processing Data Streams / Protocols</h3>
+<p>Imagine a simple byte array representing a network packet header.</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
       <pre><code class="language-csharp">public static void ProcessPacketHeader(byte[] header)
 {
     Console.WriteLine($&quot;\nProcessing packet header: [{string.Join(&quot;, &quot;,header)}]&quot;);
-    // Packet starts with 0xAA, followed by 0xBB, then payload length, then
-    data...
+    // Packet starts with 0xAA, followed by 0xBB, then payload length, then data...
     if (header is [0xAA, 0xBB, var payloadLength, .. var payload])
     {
-        Console.WriteLine($&quot;Valid packet! Payload Length: {payloadLength},Payload Data: [{string.Join(&quot;, &quot;, payload)}]&quot;);
+        string payloadStr = string.Join(&quot;, &quot;, payload);
+        Console.WriteLine(
+            $&quot;Valid packet! Payload Length: {payloadLength}, Payload Data: [{payloadStr}]&quot;
+        );
         // Further processing of payload...
     }
     else if (header is [0xAA, 0xBB, ..] &amp;&amp; header.Length &lt; 3)
@@ -919,213 +845,126 @@ message&quot; });</code></pre>
     }
 }
 // Usage:
-// ProcessPacketHeader(new byte[] { 0xAA, 0xBB, 0x05, 0x01, 0x02, 0x03,0x04, 0x05 });
-// ProcessPacketHeader(new byte[] { 0xAA, 0xBB, 0x02 }); // Incomplete
-header
+// ProcessPacketHeader(new byte[] { 0xAA, 0xBB, 0x05, 0x01, 0x02, 0x03, 0x04, 0x05 });
+// ProcessPacketHeader(new byte[] { 0xAA, 0xBB, 0x02 }); // Incomplete header
 // ProcessPacketHeader(new byte[] { 0x11, 0x22, 0x33 }); // Invalid start</code></pre>
     </div>
   
-<p>List patterns significantly enhance C#'s pattern matching capabilities, making code that analyzes and reacts to sequence data more declarative, concise, and easier to understand. They promote a functional style of data decomposition.</p>
+<p><strong>List patterns</strong> significantly enhance C#'s <strong>pattern matching</strong> capabilities, making code that analyzes and reacts to sequence data more declarative, concise, and easier to understand. They promote a functional style of data decomposition.</p>
 
     <h2 id="sec-34-lec-4-slice-pattern">4. Slice Pattern</h2>
-<p>The Slice Pattern (..) is a powerful component primarily used within List Patterns (as discussed in the previous section). It allows you to match zero or more elements at a specific position within a sequence (like an array, list, or ReadOnlySpan&lt;T&gt;), effectively &quot;slicing&quot; out a portion of the input. Purpose:</p>
+<p>The <strong>Slice Pattern</strong> (..) is a powerful component primarily used within <strong>List Patterns</strong> (as discussed in the previous section). It allows you to match zero or more elements at a specific position within a sequence (like an array, list, or <strong>ReadOnlySpan</strong>&lt;T&gt;), effectively &quot;slicing&quot; out a portion of the input. Purpose:</p>
     <ul>
       <li>To capture a sub-sequence of elements from the input collection.</li>
       <li>To ignore an arbitrary number of elements within a pattern match.</li>
     </ul>
-    <h3 id="sec-34-lec-4-slice-pattern-syntax">Syntax: and Behavior:</h3>
-<p>The slice pattern is denoted by two dots: ..</p>
+    <h3 id="sec-34-lec-4-slice-pattern-syntax">Syntax and Behavior</h3>
+<p>The <strong>slice pattern</strong> is denoted by two dots: ..</p>
     <ul>
       <li>Matching Zero or More Elements:</li>
       <li>When .. appears by itself (e.g., [1, .., 5]), it matches any number of elements (zero or more) at that position. It's a way to say &quot;anything here, and any amount of it.&quot;</li>
       <li>Capturing a Sub-sequence (.. varName):</li>
-      <li>You can combine .. with a var pattern (e.g., [1, .. var middle, 5]). In this case, middle will capture a T[] (for arrays) or List&lt;T&gt; (for lists) containing the elements matched by the slice pattern. If the slice matches no elements, middle will be an empty array or list.</li>
+      <li>You can combine .. with a <strong>var pattern</strong> (e.g., [1, .. var middle, 5]). In this case, middle will capture a T[] (for arrays) or List&lt;T&gt; (for lists) containing the elements matched by the <strong>slice pattern</strong>. If the slice matches no elements, middle will be an empty array or list.</li>
       <li>The type of varName will be inferred based on the context of the collection type.</li>
-      <li><strong>Placement:</strong> A list pattern can contain at most one slice pattern (..). You cannot have [.., _, ..] because it would be ambiguous.</li>
-      <li><strong>Supported Types:</strong> Slice patterns work with types that can be &quot;sliced&quot; in a meaningful way, primarily Array, List&lt;T&gt;, Span&lt;T&gt;, ReadOnlySpan&lt;T&gt;, and types that are &quot;sliceable&quot; by convention for pattern matching. Illustrative Examples:</li>
+      <li><strong>Placement:</strong> A <strong>list pattern</strong> can contain at most one <strong>slice pattern</strong> (..). You cannot have [.., _, ..] because it would be ambiguous.</li>
+      <li><strong>Supported Types:</strong> Slice patterns work with types that can be &quot;sliced&quot; in a meaningful way, primarily Array, List&lt;T&gt;, <strong>Span</strong>&lt;T&gt;, <strong>ReadOnlySpan</strong>&lt;T&gt;, and types that are &quot;sliceable&quot; by convention for <strong>pattern matching</strong>. Illustrative Examples:</li>
     </ul>
-    <h3 id="sec-34-lec-4-slice-pattern-example">Example</h3>
-<p>1: Basic Slice Pattern (Ignoring Middle Elements)</p>
+    <h3 id="sec-34-lec-4-slice-pattern-example">Example 1: Basic Slice Pattern (Ignoring Middle Elements)</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
       <pre><code class="language-csharp">int[] numbers = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
-// Match sequences that start with 1, end with 10, and have anything in
-between.</code></pre>
-    </div>
-  
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
-    Console.WriteLine(&quot;[1, .., 10] matches: Array starts with 1 and ends with10.&quot;);
+// Match sequences that start with 1, end with 10, and have anything in between.
+if (numbers is [1, .., 10])
+{
+    Console.WriteLine(&quot;[1, .., 10] matches: Array starts with 1 and ends with 10.&quot;);
 }
-// Match sequences that start with 1 and 2, and have anything afterwards.</code></pre>
-    </div>
-  
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
+// Match sequences that start with 1 and 2, and have anything afterwards.
+if (numbers is [1, 2, ..])
+{
     Console.WriteLine(&quot;[1, 2, ..] matches: Array starts with 1 and 2.&quot;);
 }
-// Match sequences that end with 9 and 10, and have anything before
-them.</code></pre>
-    </div>
-  
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
+// Match sequences that end with 9 and 10, and have anything before them.
+if (numbers is [.., 9, 10])
+{
     Console.WriteLine(&quot;[.., 9, 10] matches: Array ends with 9 and 10.&quot;);
 }
+
 // Match an empty array
-int[] empty = { };</code></pre>
-    </div>
-  
-
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
+int[] empty = { };
+if (empty is [])
+{
     Console.WriteLine(&quot;[] matches: Empty array.&quot;);
-}</code></pre>
-    </div>
-  
-<p>if (empty is [..]) // This also matches an empty array</p>
-
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
-    Console.WriteLine(&quot;[..] also matches: Empty array (zero elements inslice).&quot;);
 }
-// Example with a short array that still matches a slice
-int[] shortNumbers = { 5, 6 };</code></pre>
-    </div>
-  
+if (empty is [..]) // This also matches an empty array
+{
+    Console.WriteLine(&quot;[..] also matches: Empty array (zero elements in slice).&quot;);
+}
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
-    Console.WriteLine(&quot;[5, .., 6] matches: Short array 5, 6.&quot;); // The '..' matches
-    zero elements here
+// Example with a short array that still matches a slice
+int[] shortNumbers = { 5, 6 };
+if (shortNumbers is [5, .., 6])
+{
+    // The '..' matches zero elements here
+    Console.WriteLine(&quot;[5, .., 6] matches: Short array 5, 6.&quot;);
 }</code></pre>
     </div>
   
-    <h3 id="sec-34-lec-4-slice-pattern-example">Example</h3>
-<p>2: Capturing a Slice</p>
+    <h3 id="sec-34-lec-4-slice-pattern-example-2">Example 2: Capturing a Slice</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
       <pre><code class="language-csharp">string[] pathSegments = { &quot;user&quot;, &quot;documents&quot;, &quot;reports&quot;, &quot;Q3&quot;, &quot;sales.pdf&quot; };
-// Capture the intermediate segments of a path</code></pre>
-    </div>
-  
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
-    Console.WriteLine($&quot;\nPath breakdown:&quot;);Console.WriteLine($&quot; Root: user&quot;);Console.WriteLine($&quot; User Path Segments: [{string.Join(&quot;, &quot;, userPath)}]&quot;);Console.WriteLine($&quot; File Name: {fileName}&quot;);
+// Capture the intermediate segments of a path
+if (pathSegments is [&quot;user&quot;, .. var userPath, var fileName])
+{
+    Console.WriteLine(&quot;\nPath breakdown:&quot;);
+    Console.WriteLine(&quot;  Root: user&quot;);
+    Console.WriteLine($&quot;  User Path Segments: [{string.Join(&quot;, &quot;, userPath)}]&quot;);
+    Console.WriteLine($&quot;  File Name: {fileName}&quot;);
 }
-// For pathSegments: userPath will be {&quot;documents&quot;, &quot;reports&quot;, &quot;Q3&quot;} and</code></pre>
-    </div>
-  
-<p>fileName will be &quot;sales.pdf&quot;</p>
+// For pathSegments: userPath will be {&quot;documents&quot;, &quot;reports&quot;, &quot;Q3&quot;}
+// and fileName will be &quot;sales.pdf&quot;
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">string[] justUser = { &quot;user&quot;, &quot;profile.txt&quot; };</code></pre>
-    </div>
-  
-
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
-    Console.WriteLine($&quot;\nPath breakdown (just user):&quot;);Console.WriteLine($&quot; Root: user&quot;);Console.WriteLine($&quot; User Path Segments: [{string.Join(&quot;, &quot;, userPath)}]&quot;);
+string[] justUser = { &quot;user&quot;, &quot;profile.txt&quot; };
+if (justUser is [&quot;user&quot;, .. var userPath, var fileName])
+{
+    Console.WriteLine(&quot;\nPath breakdown (just user):&quot;);
+    Console.WriteLine(&quot;  Root: user&quot;);
     // userPath will be empty array here
-    Console.WriteLine($&quot; File Name: {fileName}&quot;);
+    Console.WriteLine($&quot;  User Path Segments: [{string.Join(&quot;, &quot;, userPath)}]&quot;);
+    Console.WriteLine($&quot;  File Name: {fileName}&quot;);
 }
-// Example: Capturing leading and trailing elements, and a middle slice
-string[] logLine = { &quot;INFO&quot;, &quot;2023-01-01&quot;, &quot;10:00:00&quot;, &quot;User&quot;, &quot;logged&quot;, &quot;in&quot;,&quot;from&quot;, &quot;192.168.1.1&quot; };</code></pre>
-    </div>
-  
-<p>if (logLine is [var level, var date, var time, .. var messageParts, var ipAddress])</p>
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
-    Console.WriteLine($&quot;\nLog Entry:&quot;);Console.WriteLine($&quot; Level: {level}&quot;);Console.WriteLine($&quot; Date: {date}&quot;);Console.WriteLine($&quot; Time: {time}&quot;);Console.WriteLine($&quot; Message: {string.Join(&quot; &quot;, messageParts)}&quot;);Console.WriteLine($&quot; IP Address: {ipAddress}&quot;);
+// Example: Capturing leading and trailing elements, and a middle slice
+string[] logLine = {
+    &quot;INFO&quot;, &quot;2023-01-01&quot;, &quot;10:00:00&quot;,
+    &quot;User&quot;, &quot;logged&quot;, &quot;in&quot;, &quot;from&quot;, &quot;192.168.1.1&quot;
+};
+if (logLine is [var level, var date, var time, .. var messageParts, var ipAddress])
+{
+    Console.WriteLine(&quot;\nLog Entry:&quot;);
+    Console.WriteLine($&quot;  Level: {level}&quot;);
+    Console.WriteLine($&quot;  Date: {date}&quot;);
+    Console.WriteLine($&quot;  Time: {time}&quot;);
+    Console.WriteLine($&quot;  Message: {string.Join(&quot; &quot;, messageParts)}&quot;);
+    Console.WriteLine($&quot;  IP Address: {ipAddress}&quot;);
 }</code></pre>
     </div>
   
@@ -1134,98 +973,68 @@ string[] logLine = { &quot;INFO&quot;, &quot;2023-01-01&quot;, &quot;10:00:00&qu
       <li><strong>Conciseness:</strong> Allows you to express complex sequence matching logic in a single, readable line, avoiding multiple if statements and index checks.</li>
       <li><strong>Clarity:</strong> The .. syntax clearly indicates that an arbitrary number of elements are being ignored or captured.</li>
       <li><strong>Robustness:</strong> Automatically handles edge cases like empty sequences or specific lengths that might be missed with manual indexing.</li>
-      <li><strong>Readability:</strong> Contributes to more declarative code, where the intent of the pattern match is immediately clear. The slice pattern, combined with list patterns, significantly enhances the capabilities of pattern matching in C#, making it a more versatile tool for data analysis and decomposition.</li>
+      <li><strong>Readability:</strong> Contributes to more declarative code, where the intent of the pattern match is immediately clear. The <strong>slice pattern</strong>, combined with <strong>list patterns</strong>, significantly enhances the capabilities of <strong>pattern matching</strong> in C#, making it a more versatile tool for data analysis and decomposition.</li>
     </ul>
 
     <h2 id="sec-34-lec-5-var-pattern">5. Var Pattern</h2>
-<p>The var pattern is a relatively small but useful enhancement in C# 11 that allows you to use the var keyword in a pattern matching context where it was previously not permitted, specifically within a property pattern. Problem Solved / Enhancement: Prior to C# 11, if you wanted to deconstruct an object using a property pattern and assign a property's value to a new variable, you had to explicitly state the type of the property, even if that type was obvious or you didn't strictly need to specify it.</p>
-    <h3 id="sec-34-lec-5-var-pattern-example">Example</h3>
-<p>of old way (pre C# 11):</p>
+<p>The <strong>var pattern</strong> is a relatively small but useful enhancement in C# 11 that allows you to use the var keyword in a <strong>pattern matching</strong> context where it was previously not permitted, specifically within a <strong>property pattern</strong>. Problem Solved / Enhancement: Prior to C# 11, if you wanted to deconstruct an object using a property pattern and assign a property's value to a new variable, you had to explicitly state the type of the property, even if that type was obvious or you didn't strictly need to specify it.</p>
+    <h3 id="sec-34-lec-5-var-pattern-example">Example: Legacy Approach</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
       <pre><code class="language-csharp">record Product(string Name, decimal Price);
-Product p = new(&quot;Laptop&quot;, 1200.50m);
-// Old way: Must specify 'string name' and 'decimal price'</code></pre>
-    </div>
-  
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
+Product p = new(&quot;Laptop&quot;, 1200.50m);
+// Old way: Must specify 'string name' and 'decimal price'
+if (p is { Name: string name, Price: decimal price })
+{
     Console.WriteLine($&quot;Product: {name}, Price: {price}&quot;);
 }</code></pre>
     </div>
   
 <p>This was verbose, especially if the property types were long or generic.</p>
-    <h3 id="sec-34-lec-5-var-pattern-syntax">Syntax: and Behavior:</h3>
-<p>In C# 11, you can now use var within property patterns. The var pattern infers the type of the matched expression (the property's type) and assigns its value to a new variable.</p>
+    <h3 id="sec-34-lec-5-var-pattern-syntax">Syntax and Behavior</h3>
+<p>In C# 11, you can now use <code>var</code> within <strong>property patterns</strong>. The <code>var</code> pattern infers the type of the matched expression (the property's type) and assigns its value to a new variable.</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
       <pre><code class="language-csharp">record Product(string Name, decimal Price);
-Product p = new(&quot;Laptop&quot;, 1200.50m);
-// C# 11 new way: Using 'var' in property patterns</code></pre>
-    </div>
-  
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
+Product p = new(&quot;Laptop&quot;, 1200.50m);
+// C# 11 new way: Using 'var' in property patterns
+if (p is { Name: var name, Price: var price })
+{
     Console.WriteLine($&quot;Product: {name}, Price: {price}&quot;);
 }
-// More concise with positionals for records:</code></pre>
-    </div>
-  
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
+// More concise with positionals for records:
+if (p is (var n, var pr))
+{
     Console.WriteLine($&quot;Product (positional): {n}, Price: {pr}&quot;);
 }</code></pre>
     </div>
   
-<p>What the var pattern really does (in broader pattern matching context): The var pattern, when used in general pattern matching (not just property patterns), is an unconditional pattern. It always succeeds and captures the value of the matched expression into a new local variable.</p>
-<p>Its type is implicitly the type of the expression being matched. It's equivalent to a declaration pattern (Type variableName) where Type is var.</p>
-    <h3 id="sec-34-lec-5-var-pattern-example">Example: s:</h3>
-    <h3 id="sec-34-lec-5-var-pattern-example">Example</h3>
-<p>1: Using var in Property Patterns</p>
+<p>What the <strong>var pattern</strong> really does (in broader <strong>pattern matching</strong> context): The var pattern, when used in general pattern matching (not just <strong>property patterns</strong>), is an <strong>unconditional pattern</strong>. It always succeeds and captures the value of the matched expression into a new local variable.</p>
+<p>Its type is implicitly the type of the expression being matched. It's equivalent to a <strong>declaration pattern</strong> (Type variableName) where Type is var.</p>
+    <h3 id="sec-34-lec-5-var-pattern-example-3">Example 1: Using var in Property Patterns</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -1240,33 +1049,40 @@ Product p = new(&quot;Laptop&quot;, 1200.50m);
 public static void ProcessOrder(Order order)
 {
     // C# 11: Using var pattern in property patterns for conciseness
-    if (order is { CustomerName: var customer, TotalAmount: var amount,
-    Status: &quot;Pending&quot; })
+    if (order is { CustomerName: var customer, TotalAmount: var amount, Status: &quot;Pending&quot; })
     {
-        Console.WriteLine($&quot;Order {order.OrderId} for '{customer}' is Pending.Total: {amount:C}&quot;);
+        Console.WriteLine(
+            $&quot;Order {order.OrderId} for '{customer}' is Pending. Total: {amount:C}&quot;
+        );
     }
     else if (order is { OrderDate: var date, Status: var currentStatus })
     {
-        Console.WriteLine($&quot;Order {order.OrderId} placed on{date.ToShortDateString()} has status: {currentStatus}&quot;);
+        Console.WriteLine(
+            $&quot;Order {order.OrderId} placed on {date.ToShortDateString()} has status: {currentStatus}&quot;
+        );
     }
     else
     {
-        Console.WriteLine($&quot;Order {order.OrderId} has unknown status orproperties.&quot;);
+        Console.WriteLine(
+            $&quot;Order {order.OrderId} has unknown status or properties.&quot;
+        );
     }
 }
 // Usage:
-// ProcessOrder(new Order { OrderId = 1, CustomerName = &quot;Alice&quot;, TotalAmount = 150.00m, OrderDate = DateTime.Now, Status = &quot;Pending&quot; });
-// ProcessOrder(new Order { OrderId = 2, CustomerName = &quot;Bob&quot;, TotalAmount = 200.00m, OrderDate = DateTime.Now.AddDays(-5), Status = &quot;Shipped&quot; });</code></pre>
+// ProcessOrder(new Order { OrderId = 1, CustomerName = &quot;Alice&quot;,
+//     TotalAmount = 150.00m, OrderDate = DateTime.Now, Status = &quot;Pending&quot; });
+// ProcessOrder(new Order { OrderId = 2, CustomerName = &quot;Bob&quot;,
+//     TotalAmount = 200.00m, OrderDate = DateTime.Now.AddDays(-5), Status = &quot;Shipped&quot; });</code></pre>
     </div>
   
-    <h3 id="sec-34-lec-5-var-pattern-example">Example</h3>
-<p>2: Combining var Pattern with List Pattern and other patterns While var in property patterns is new, the var pattern has existed in other contexts. This example shows its use in various pattern matching scenarios.</p>
+    <h3 id="sec-34-lec-5-var-pattern-example-4">Example 2: Combining var Pattern with List Pattern and Other Patterns</h3>
+<p>While <code>var</code> in <strong>property patterns</strong> is new, the <code>var</code> pattern has existed in other contexts. This example shows its use in various <strong>pattern matching</strong> scenarios.</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -1287,25 +1103,29 @@ public static void ProcessOrder(Order order)
         Console.WriteLine(&quot;Data is null.&quot;);
         break;
         case var x: // Var pattern (unconditional, captures anything)
-        // This case will always match if none of the above match.
-        // 'x' will be of type object.
-        Console.WriteLine($&quot;Captured unknown type:{x?.GetType().Name ?? &quot;null&quot;} with value: {x}&quot;);
-        break;
+            // This case will always match if none of the above match.
+            // 'x' will be of type object.
+            Console.WriteLine(
+                $&quot;Captured unknown type: {x?.GetType().Name ?? &quot;null&quot;} with value: {x}&quot;
+            );
+            break;
     }
 }
+
 public static void ProcessCoordinates(object point)
 {
-    // Using var pattern in positional record patterns (already available pre-
-    C# 11)
-    if (point is (var xCoord, var yCoord)) // Assumes point is a record with two
-    positional parameters
+    // Using var pattern in positional record patterns (available pre-C# 11)
+    // Assumes point is a record/tuple with two positional parameters
+    if (point is (var xCoord, var yCoord))
     {
         Console.WriteLine($&quot;Point coordinates: ({xCoord}, {yCoord})&quot;);
     }
     // Using var pattern in a list pattern (new in C# 11 for lists)
     if (point is int[] [var first, .., var last])
     {
-        Console.WriteLine($&quot;Integer array starts with {first} and ends with{last}.&quot;);
+        Console.WriteLine(
+            $&quot;Integer array starts with {first} and ends with {last}.&quot;
+        );
     }
 }
 // Usage:
@@ -1320,15 +1140,15 @@ public static void ProcessCoordinates(object point)
   
 <p>Benefits:</p>
     <ul>
-      <li><strong>Conciseness:</strong> Reduces boilerplate code by removing the need to explicitly specify types in property patterns when var can infer them.</li>
-      <li><strong>Readability:</strong> Makes pattern matching expressions cleaner and easier to read, especially with complex object structures.</li>
-      <li><strong>Consistency:</strong> Aligns the var pattern's usage across more pattern matching contexts. The var pattern in C# 11 is a small but welcome addition that contributes to the ongoing evolution of pattern matching as a powerful and expressive feature in the language.</li>
+      <li><strong>Conciseness:</strong> Reduces boilerplate code by removing the need to explicitly specify types in <strong>property patterns</strong> when var can infer them.</li>
+      <li><strong>Readability:</strong> Makes <strong>pattern matching</strong> expressions cleaner and easier to read, especially with complex object structures.</li>
+      <li><strong>Consistency:</strong> Aligns the <strong>var pattern</strong>'s usage across more <strong>pattern matching</strong> contexts. The var pattern in C# 11 is a small but welcome addition that contributes to the ongoing evolution of pattern matching as a powerful and expressive feature in the language.</li>
     </ul>
 
     <h2 id="sec-34-lec-6-file-local-types">6. File Local Types</h2>
-<p>C# 11 introduces a new access modifier, file, which allows you to declare types that are only visible and usable within the same source file (.cs file) in which they are declared. This feature is particularly useful for internal helper types that are specific to the implementation details of a single file, preventing naming conflicts and improving code encapsulation. Problem Solved:</p>
+<p>C# 11 introduces a new <strong>access modifier</strong>, file, which allows you to declare types that are only visible and usable within the same source file (.cs file) in which they are declared. This feature is particularly useful for internal helper types that are specific to the implementation details of a single file, preventing naming conflicts and improving code <strong>encapsulation</strong>. Problem Solved:</p>
     <h3 id="sec-34-lec-6-file-local-types-before-c-11">Before C# 11</h3>
-<p>, if you had a helper class, struct, or interface that was only meant to be used by other types within the same .cs file, your options were limited:</p>
+<p>Before C# 11, if you had a helper class, struct, or interface that was only meant to be used by other types within the same <code>.cs</code> file, your options were limited:</p>
     <ol>
       <li><strong>private nested type:</strong> This tightly couples the helper type to a specific outer class, making it inaccessible to other top-level types in the same file.</li>
       <li><strong>internal type:</strong> This makes the type visible across the entire assembly. This could lead to:</li>
@@ -1336,30 +1156,47 @@ public static void ProcessCoordinates(object point)
     <ul>
       <li><strong>Naming Conflicts:</strong> If multiple developers in a large project create internal helper types with common names (e.g., Helper, Processor, State), it could lead to ambiguity or require cumbersome prefixing.</li>
       <li><strong>Unintended Usage:</strong> The internal type might accidentally be used by code outside its intended scope (but still within the same assembly).</li>
-      <li><strong>Polluting IntelliSense:</strong> The helper type might appear in IntelliSense for unrelated parts of the assembly. File-local types provide a perfect solution for these scenarios, offering a scope narrower than internal but broader than private nested types.</li>
+      <li><strong>Polluting IntelliSense:</strong> The helper type might appear in IntelliSense for unrelated parts of the assembly. <strong>File-local types</strong> provide a perfect solution for these scenarios, offering a scope narrower than internal but broader than private nested types.</li>
     </ul>
     <h3 id="sec-34-lec-6-file-local-types-syntax">Syntax</h3>
-<p>You declare a file-local type by adding the file access modifier before the type declaration. file class MyFileLocalClass { /* ... */ } file struct MyFileLocalStruct { /* ... */ } file interface IMyFileLocalInterface { /* ... */ } file enum MyFileLocalEnum { /* ... */ } file record MyFileLocalRecord { /* ... */ }</p>
-    <h3 id="sec-34-lec-6-file-local-types-key-characteristics">Key Characteristics</h3>
-    <ul>
-      <li><strong>Scope:</strong> A file type is accessible only within the .cs file where it is declared.</li>
-      <li><strong>Default Visibility:</strong> If no explicit access modifier is given alongside file (e.g., just file class MyType), it behaves like file internal. You cannot specify public, protected, or private with file.</li>
-      <li><strong>Nesting:</strong> File-local types can be top-level types or nested within other types. If a file-local type is nested within another type, its visibility is still constrained by the file modifier to the containing file.</li>
-      <li><strong>Naming Conflicts:</strong> You can have multiple types with the same name across different files, as long as they are declared as file types. This eliminates naming conflicts for local helper types.</li>
-      <li><strong>IntelliSense:</strong> file types will not appear in IntelliSense outside their declaring file.</li>
-    </ul>
-    <h3 id="sec-34-lec-6-file-local-types-example">Example</h3>
-<p>Consider a scenario where you have a complex method or a set of related operations within a single source file, and you need some helper data structures or utility classes that are only relevant to that file's implementation. File: DataProcessor.cs</p>
+<p>You declare a <strong>file-local type</strong> by adding the <code>file</code> <strong>access modifier</strong> before the type declaration:</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          Copy
+        </button>
+      </div>
+      <pre><code class="language-csharp">file class MyFileLocalClass { /* ... */ }
+file struct MyFileLocalStruct { /* ... */ }
+file interface IMyFileLocalInterface { /* ... */ }
+file enum MyFileLocalEnum { /* ... */ }
+file record MyFileLocalRecord { /* ... */ }</code></pre>
+    </div>
+    <h3 id="sec-34-lec-6-file-local-types-key-characteristics">Key Characteristics</h3>
+    <ul>
+      <li><strong>Scope:</strong> A file type is accessible only within the .cs file where it is declared.</li>
+      <li><strong>Default Visibility:</strong> If no explicit <strong>access modifier</strong> is given alongside file (e.g., just file class MyType), it behaves like file internal. You cannot specify public, protected, or private with file.</li>
+      <li><strong>Nesting:</strong> <strong>File-local types</strong> can be top-level types or nested within other types. If a file-local type is nested within another type, its visibility is still constrained by the file modifier to the containing file.</li>
+      <li><strong>Naming Conflicts:</strong> You can have multiple types with the same name across different files, as long as they are declared as file types. This eliminates naming conflicts for local helper types.</li>
+      <li><strong>IntelliSense:</strong> file types will not appear in IntelliSense outside their declaring file.</li>
+    </ul>
+    <h3 id="sec-34-lec-6-file-local-types-example">Example</h3>
+<p>Consider a scenario where you have a complex method or a set of related operations within a single source file, and you need some helper data structures or utility classes that are only relevant to that file's implementation.</p>
+<p><strong>File: <code>DataProcessor.cs</code></strong></p>
+
+    <div class="code-block-container">
+      <div class="code-header">
+        <span class="code-lang-label">C#</span>
+        <button class="copy-btn" aria-label="Copy code">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
       <pre><code class="language-csharp">using System;
+
 // This helper class is only visible within DataProcessor.cs
 file class DataBatch
 {
@@ -1367,49 +1204,40 @@ file class DataBatch
     public string[] Data { get; init; }
     public void ProcessData()
     {
-        Console.WriteLine($&quot; Processing Batch {Id}: {Data.Length} items.&quot;);
+        Console.WriteLine($&quot;  Processing Batch {Id}: {Data.Length} items.&quot;);
         foreach (var item in Data)
         {
-            Console.WriteLine($&quot; 	Item: {item}&quot;);
+            Console.WriteLine($&quot;    Item: {item}&quot;);
         }
     }
 }
+
 // This helper interface is also file-local
 file interface IFileLocalLogger
 {
     void Log(string message);
 }
-// This helper logger implementation is file-local</code></pre>
-    </div>
-  
-<p>file class ConsoleFileLogger : IFileLocalLogger</p>
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
+// This helper logger implementation is file-local
+file class ConsoleFileLogger : IFileLocalLogger
+{
     public void Log(string message)
     {
         Console.WriteLine($&quot;[FILE_LOG] {message}&quot;);
     }
 }
+
 public class DataProcessor
 {
-    private readonly IFileLocalLogger _logger = new ConsoleFileLogger(); //
-    OK, ConsoleFileLogger is file-local here
+    // OK, ConsoleFileLogger is file-local here
+    private readonly IFileLocalLogger _logger = new ConsoleFileLogger();
+
     public void ProcessLargeDataset(string[] rawData)
     {
         _logger.Log(&quot;Starting large dataset processing.&quot;);
         // Use the file-local DataBatch
-        var batch1 = new DataBatch { Id = 1, Data = new[] { rawData[0],
-        rawData[1] } };
-        var batch2 = new DataBatch { Id = 2, Data = new[] { rawData[2],
-        rawData[3] } };
+        var batch1 = new DataBatch { Id = 1, Data = new[] { rawData[0], rawData[1] } };
+        var batch2 = new DataBatch { Id = 2, Data = new[] { rawData[2], rawData[3] } };
         batch1.ProcessData();
         batch2.ProcessData();
         _logger.Log(&quot;Finished large dataset processing.&quot;);
@@ -1423,11 +1251,12 @@ public class DataProcessor
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
       <pre><code class="language-csharp">using System;
+
 public class AnotherService
 {
     public void DoSomething()
@@ -1436,29 +1265,30 @@ public class AnotherService
         // var batch = new DataBatch { Id = 3, Data = new[] { &quot;item5&quot; } };
         // Compiler Error: 'IFileLocalLogger' is inaccessible.
         // IFileLocalLogger logger = new ConsoleFileLogger();
-        Console.WriteLine(&quot;AnotherService is doing something unrelated toDataProcessor's internal types.&quot;);
+        Console.WriteLine(
+            &quot;AnotherService is doing something unrelated to DataProcessor's internal types.&quot;
+        );
     }
-}
-In AnotherService.cs, attempting to use DataBatch or IFileLocalLogger will
-result in a compile-time error, clearly demonstrating their file-local scope.</code></pre>
+}</code></pre>
     </div>
+<p>In <code>AnotherService.cs</code>, attempting to use <code>DataBatch</code> or <code>IFileLocalLogger</code> will result in a <strong>compile-time error</strong>, clearly demonstrating their file-local scope.</p>
   
 <p>Benefits:</p>
     <ul>
       <li><strong>Reduced Naming Conflicts:</strong> Multiple files can have file class Helper without clashing.</li>
       <li><strong>Improved Encapsulation:</strong> Clearly defines the intended usage scope for helper types, preventing accidental misuse outside their dedicated file.</li>
       <li><strong>Cleaner IntelliSense:</strong> Reduces clutter in code completion suggestions for developers.</li>
-      <li><strong>Better Code Organization:</strong> Encourages self-contained logic within a single source file, making it easier to understand and maintain. File-local types are a valuable addition for structuring code in larger projects, promoting better internal design and reducing friction between different parts of an assembly.</li>
+      <li><strong>Better Code Organization:</strong> Encourages self-contained logic within a single source file, making it easier to understand and maintain. <strong>File-local types</strong> are a valuable addition for structuring code in larger projects, promoting better internal design and reducing friction between different parts of an assembly.</li>
     </ul>
 
     <h2 id="sec-34-lec-7-required-members">7. Required Members</h2>
-<p>C# 11 introduces the required modifier for members (properties and fields) within classes and structs. This feature enables you to enforce that certain members of a type must be initialized by constructors or object initializers when an instance of the type is created. This improves type safety, reduces the likelihood of uninitialized data, and makes the intent of the API clearer to users. Problem Solved:</p>
-<p>Before required members, there was no straightforward way to guarantee that specific properties of an object were always set during its construction, especially when using object initializers. Developers often relied on:</p>
+<p>C# 11 introduces the <strong>required modifier</strong> for members (properties and fields) within classes and structs. This feature enables you to enforce that certain members of a type must be initialized by constructors or <strong>object initializers</strong> when an instance of the type is created. This improves type safety, reduces the likelihood of uninitialized data, and makes the intent of the API clearer to users. Problem Solved:</p>
+<p>Before <strong>required members</strong>, there was no straightforward way to guarantee that specific properties of an object were always set during its construction, especially when using <strong>object initializers</strong>. Developers often relied on:</p>
     <ul>
       <li><strong>Constructor Overloads:</strong> Providing constructors with many parameters, which can become unwieldy for types with many properties.</li>
       <li><strong>Documentation:</strong> Relying on comments or external documentation to tell users which properties needed to be set.</li>
       <li><strong>Runtime Checks:</strong> Adding validation logic within constructors or property setters, which would only catch issues at runtime.</li>
-      <li><strong>Nullable Reference Types:</strong> While useful, null cannot differentiate between an intentionally null value and a property that was simply forgotten to be initialized. required members provide a compile-time guarantee, preventing object creation if the required members are not initialized.</li>
+      <li><strong>Nullable Reference Types:</strong> While useful, null cannot differentiate between an intentionally null value and a property that was simply forgotten to be initialized. <strong>required members</strong> provide a <strong>compile-time guarantee</strong>, preventing object creation if the required members are not initialized.</li>
     </ul>
     <h3 id="sec-34-lec-7-required-members-syntax">Syntax</h3>
 <p>You mark a property or field with the required keyword:</p>
@@ -1467,7 +1297,7 @@ result in a compile-time error, clearly demonstrating their file-local scope.</c
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -1481,36 +1311,34 @@ result in a compile-time error, clearly demonstrating their file-local scope.</c
   
     <h3 id="sec-34-lec-7-required-members-key-characteristics-and-rules">Key Characteristics and Rules</h3>
     <ul>
-      <li><strong>Initialization Requirement:</strong> Any required member must be initialized as part of the object's creation. This can happen in one of two ways:</li>
+      <li><strong>Initialization Requirement:</strong> Any <strong>required member</strong> must be initialized as part of the object's creation. This can happen in one of two ways:</li>
     </ul>
     <ol>
-      <li><strong>Directly in a constructor:</strong> The constructor explicitly assigns a value to the required member.</li>
-      <li><strong>Via an object initializer:</strong> When using new MyClass { Name = &quot;...&quot;, Id = ... }, all required members must be present in the initializer list.</li>
+      <li><strong>Directly in a constructor:</strong> The constructor explicitly assigns a value to the <strong>required member</strong>.</li>
+      <li><strong>Via an object initializer:</strong> When using new MyClass { Name = &quot;...&quot;, Id = ... }, all <strong>required members</strong> must be present in the initializer list.</li>
     </ol>
     <ul>
-      <li>Compile-Time Enforcement: The compiler enforces this rule. If a required member is not initialized in either of these ways, a compile-time error occurs (CS9035).</li>
-      <li><strong>init and set Accessors:</strong> required can be used with both set (mutable) and init (init-only) accessors.</li>
+      <li>Compile-Time Enforcement: The compiler enforces this rule. If a <strong>required member</strong> is not initialized in either of these ways, a <strong>compile-time error</strong> occurs (<strong>CS9035</strong>).</li>
+      <li><strong>init and set Accessors:</strong> required can be used with both set (mutable) and init (<strong>init-only</strong>) accessors.</li>
       <li>Fields vs. Properties: Both required fields and required properties are supported.</li>
-      <li>No readonly with required fields (with some exceptions): A required field cannot also be readonly if it's meant to be initialized via an object initializer. This is because readonly fields can only be assigned in the constructor or during declaration. However, required properties can use init, which provides similar immutability after construction.</li>
+      <li>No readonly with required fields (with some exceptions): A required field cannot also be readonly if it's meant to be initialized via an <strong>object initializer</strong>. This is because readonly fields can only be assigned in the constructor or during declaration. However, required properties can use init, which provides similar immutability after construction.</li>
       <li>Inheritance:</li>
     </ul>
     <ol>
-      <li>required members are inherited. If a base class has a required member, derived classes also inherit this requirement.</li>
-      <li>Derived classes do not need to re-declare a base required member as required (though they can if they shadow it). The requirement from the base class applies to derived instances.</li>
+      <li><strong>required members</strong> are inherited. If a base class has a required member, derived classes also inherit this requirement.</li>
+      <li>Derived classes do not need to re-declare a base <strong>required member</strong> as required (though they can if they shadow it). The requirement from the base class applies to derived instances.</li>
     </ol>
     <ul>
-      <li><strong>record types:</strong> required members work seamlessly with record types, including positional records (though for positional records, constructor parameters usually handle initialization).</li>
-      <li><strong>Default Constructors:</strong> If a type has a required member but no explicit constructor, the compiler will generate a default parameterless constructor. However, this default constructor will not initialize the required member, meaning you must use an object initializer when creating an instance.</li>
+      <li><strong>record types:</strong> <strong>required members</strong> work seamlessly with record types, including positional records (though for positional records, constructor parameters usually handle initialization).</li>
+      <li><strong>Default Constructors:</strong> If a type has a <strong>required member</strong> but no explicit constructor, the compiler will generate a default <strong>parameterless constructor</strong>. However, this default constructor will not initialize the required member, meaning you must use an <strong>object initializer</strong> when creating an instance.</li>
     </ul>
-    <h3 id="sec-34-lec-7-required-members-example">Example: Scenarios:</h3>
-    <h3 id="sec-34-lec-7-required-members-example">Example</h3>
-<p>1: Basic Usage with Class</p>
+    <h3 id="sec-34-lec-7-required-members-example-2">Example 1: Basic Usage with Class</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -1521,18 +1349,19 @@ result in a compile-time error, clearly demonstrating their file-local scope.</c
     public required DateTime RegistrationDate { get; set; }
     // No explicit constructor needed if only object initializer is used.
     // However, if you add a constructor, it must initialize required members.
-    public User(string username) // If this were the only ctor, it would be an
-    error if Email/RegDate aren't set here.
+    // If this were the only ctor, it would be an error if Email/RegDate aren't set here.
+    public User(string username)
     {
         Username = username; // Initializes Username
-        // Compiler error if Email and RegistrationDate are not initialized here
-        or via object initializer
+        // Compiler error if Email & RegistrationDate aren't initialized here or via initializer
     }
-    public User() { } // Empty constructor, requires object initializer for all
-    'required' members
+    // Empty constructor, requires object initializer for all 'required' members
+    public User() { }
     public void PrintInfo()
     {
-        Console.WriteLine($&quot;Username: {Username}, Email: {Email}, RegDate:{RegistrationDate.ToShortDateString()}&quot;);
+        Console.WriteLine(
+            $&quot;Username: {Username}, Email: {Email}, RegDate: {RegistrationDate.ToShortDateString()}&quot;
+        );
     }
 }
 public static class RequiredMembersDemo
@@ -1554,29 +1383,28 @@ public static class RequiredMembersDemo
             RegistrationDate = DateTime.Today.AddDays(-7)
         };
         user2.PrintInfo();
-        // Compile-time Error: CS9035 - 'User.Email' and
-        'User.RegistrationDate' are required.
+        // Compile-time Error: CS9035 - 'User.Email' and 'User.RegistrationDate' are required.
         // User invalidUser = new User();
         // Compile-time Error: CS9035 - 'User.RegistrationDate' is required.
-        // User invalidUser2 = new User { Username = &quot;Charlie&quot;, Email =
-        &quot;charlie@example.com&quot; };
+        // User invalidUser2 = new User { Username = &quot;Charlie&quot;, Email = &quot;charlie@example.com&quot; };
         Console.WriteLine(&quot;\nRequired Members Demo Finished.&quot;);
     }
-    // Call from Main:
-    // public static void Main(string[] args)
-    // {
-        // 	RequiredMembersDemo.RunExamples();
-        // }</code></pre>
+}
+// Call from Main:
+// public static void Main(string[] args)
+// {
+//     RequiredMembersDemo.RunExamples();
+// }</code></pre>
     </div>
   
-    <h3 id="sec-34-lec-7-required-members-example">Example</h3>
-<p>2: Required Members in Structs C# 11 also introduces auto-default structs (next section), which work well with required members.</p>
+    <h3 id="sec-34-lec-7-required-members-example-3">Example 2: Required Members in Structs</h3>
+<p>C# 11 also introduces <strong>auto-default structs</strong> (next section), which work well with <code>required</code> members.</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -1602,46 +1430,39 @@ public static class RequiredStructDemo
 }</code></pre>
     </div>
   
-    <h3 id="sec-34-lec-7-required-members-example">Example</h3>
-<p>3: Inheritance with Required Members</p>
+    <h3 id="sec-34-lec-7-required-members-example-4">Example 3: Inheritance with Required Members</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
       <pre><code class="language-csharp">public class BaseShape
 {
     public required string ShapeType { get; init; }
-}</code></pre>
-    </div>
-  
+}
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
+public class Circle : BaseShape
+{
     public required double Radius { get; init; }
+
     // Constructor must initialize *all* required members
-    (BaseShape.ShapeType and Circle.Radius)
+    // (BaseShape.ShapeType and Circle.Radius)
     public Circle(string type, double radius)
     {
         ShapeType = type; // Initializes required member from BaseShape
         Radius = radius; // Initializes required member from Circle
     }
+
     public void PrintInfo()
     {
         Console.WriteLine($&quot;Shape Type: {ShapeType}, Radius: {Radius}&quot;);
     }
 }
+
 public static class RequiredInheritanceDemo
 {
     public static void RunExamples()
@@ -1650,10 +1471,10 @@ public static class RequiredInheritanceDemo
         Circle c1 = new Circle(&quot;Round&quot;, 10.5)
         {
             // Even if ShapeType and Radius are set in constructor,
-            // they can also be set in object initializer IF they have 'set' or 'init'
-            accessors.
+            // they can also be set in object initializer IF they have 'set' or 'init'.
         };
         c1.PrintInfo();
+
         // Valid: Using object initializer for all required members
         Circle c2 = new Circle
         {
@@ -1661,9 +1482,10 @@ public static class RequiredInheritanceDemo
             Radius = 5.2
         };
         c2.PrintInfo();
+
         // Compile-time Error: CS9035 - 'Circle.Radius' is required.
         // Circle invalidCircle = new Circle { ShapeType = &quot;Square&quot; };
-        Console.WriteLine(&quot;\nRequired Members Inheritance DemoFinished.&quot;);
+        Console.WriteLine(&quot;\nRequired Members Inheritance Demo Finished.&quot;);
     }
 }</code></pre>
     </div>
@@ -1673,29 +1495,28 @@ public static class RequiredInheritanceDemo
       <li>Compile-Time Safety: Catches common initialization errors at compile time, preventing runtime null reference exceptions or unexpected behavior from uninitialized data.</li>
       <li><strong>Clearer API Contracts:</strong> Developers using your types immediately know which members are essential for proper object creation.</li>
       <li><strong>Reduced Boilerplate:</strong> Less need for verbose constructors or manual validation checks.</li>
-      <li><strong>Improved Code Quality:</strong> Leads to more robust and reliable code. required members are a significant step forward in C#'s type safety features, especially for data-carrying types.</li>
+      <li><strong>Improved Code Quality:</strong> Leads to more robust and reliable code. <strong>required members</strong> are a significant step forward in C#'s type safety features, especially for data-carrying types.</li>
     </ul>
 
     <h2 id="sec-34-lec-8-auto-default-structs">8. Auto Default Structs</h2>
-<p>C# 11 introduces a significant improvement for structs by ensuring that all fields of a struct are automatically initialized to their default values if they are not explicitly set by a constructor or an object initializer. This feature is known as Auto Default Structs. Problem Solved:</p>
+<p>C# 11 introduces a significant improvement for structs by ensuring that all fields of a struct are automatically initialized to their default values if they are not explicitly set by a constructor or an <strong>object initializer</strong>. This feature is known as <strong>Auto Default Structs</strong>. Problem Solved:</p>
     <h3 id="sec-34-lec-8-auto-default-structs-before-c-11">Before C# 11</h3>
-<p>, structs had strict rules regarding constructors and field initialization:</p>
+<p>Before C# 11, structs had strict rules regarding constructors and field initialization:</p>
     <ul>
-      <li><strong>No Parameterless Constructors:</strong> Structs could not declare an explicit parameterless constructor. The runtime provided an implicit one that would zero-initialize all fields.</li>
-      <li><strong>Definite Assignment Rule:</strong> If you declared a custom constructor in a struct, you had to explicitly assign a value to every field in that constructor. Failure to do so would result in a compile-time error (CS0171: Field 'field' must be fully assigned before control leaves the constructor). These rules often led to more verbose constructors, especially for structs with many fields, and could make it tricky to define constructors that only initialized a subset of fields. C# 11 Changes: In C# 11, the definite assignment rule for structs has been relaxed.</li>
-      <li><strong>Explicit Parameterless Constructors:</strong> Structs can now declare an explicit parameterless constructor.</li>
-      <li>Automatic Zero-Initialization: If a constructor (explicit or implicit) does not explicitly initialize all fields, any uninitialized fields are automatically set to their default value (e.g., 0 for numeric types, false for bool, null for reference types, default for other value types).</li>
+      <li><strong>No Parameterless Constructors:</strong> Structs could not declare an explicit <strong>parameterless constructor</strong>. The runtime provided an implicit one that would <strong>zero-initialize</strong> all fields.</li>
+      <li><strong>Definite Assignment Rule:</strong> If you declared a custom constructor in a struct, you had to explicitly assign a value to every field in that constructor. Failure to do so would result in a <strong>compile-time error</strong> (<strong>CS0171</strong>: Field 'field' must be fully assigned before control leaves the constructor). These rules often led to more verbose constructors, especially for structs with many fields, and could make it tricky to define constructors that only initialized a subset of fields. C# 11 Changes: In C# 11, the <strong>definite assignment rule</strong> for structs has been relaxed.</li>
+      <li><strong>Explicit Parameterless Constructors:</strong> Structs can now declare an explicit <strong>parameterless constructor</strong>.</li>
+      <li>Automatic <strong>Zero-Initialization</strong>: If a constructor (explicit or implicit) does not explicitly initialize all fields, any uninitialized fields are automatically set to their default value (e.g., 0 for numeric types, false for bool, null for reference types, default for other value types).</li>
     </ul>
-    <h3 id="sec-34-lec-8-auto-default-structs-syntax">Syntax: and Behavior:</h3>
+    <h3 id="sec-34-lec-8-auto-default-structs-syntax">Syntax and Behavior</h3>
 <p>There's no new keyword; it's a change in how the compiler handles struct initialization.</p>
-    <h3 id="sec-34-lec-8-auto-default-structs-example">Example</h3>
-<p>1: Parameterless Constructor in Structs (C# 11+)</p>
+    <h3 id="sec-34-lec-8-auto-default-structs-example">Example 1: Parameterless Constructor in Structs (C# 11+)</h3>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -1742,23 +1563,20 @@ public static class AutoDefaultStructsDemo
     // }</code></pre>
     </div>
   
-<p>Explanation:</p>
+<p><strong>Explanation:</strong></p>
     <ul>
-      <li>In Point3D p1 = new Point3D();, only X is explicitly initialized to 1 in the constructor. Y, Z, and Label are automatically default-initialized to 0, 0, and null respectively.</li>
-      <li>Point3D p2 = default; still results in a fully zero-initialized struct, as it did</li>
+      <li>In <code>Point3D p1 = new Point3D();</code>, only <code>X</code> is explicitly initialized to <code>1</code> in the constructor. <code>Y</code>, <code>Z</code>, and <code>Label</code> are automatically default-initialized to <code>0</code>, <code>0</code>, and <code>null</code> respectively.</li>
+      <li><code>Point3D p2 = default;</code> still results in a fully <strong>zero-initialized</strong> struct, as it did before.</li>
+      <li><code>Point3D p3 = new Point3D { X = 5, Z = 15, Label = &quot;Custom&quot; };</code> uses an <strong>object initializer</strong>. <code>Y</code> is not set here, so it automatically defaults to <code>0</code>.</li>
     </ul>
-<p>before.</p>
-    <ul>
-      <li>Point3D p3 = new Point3D { X = 5, Z = 15, Label = &quot;Custom&quot; }; uses an object initializer. Y is not set here, so it automatically defaults to 0.</li>
-    </ul>
-    <h3 id="sec-34-lec-8-auto-default-structs-example">Example</h3>
-<p>2: Interaction with required Members The required members feature (discussed previously) works synergistically with auto-default structs. If a struct has required members, they must still be explicitly initialized, either in a constructor or an object initializer, overriding the auto-defaulting behavior for those specific members.</p>
+    <h3 id="sec-34-lec-8-auto-default-structs-example-2">Example 2: Interaction with required Members</h3>
+<p>The <code>required</code> members feature (discussed previously) works synergistically with <strong>auto-default structs</strong>. If a struct has <strong>required members</strong>, they must still be explicitly initialized, either in a constructor or an <strong>object initializer</strong>, overriding the auto-defaulting behavior for those specific members.</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -1821,26 +1639,26 @@ public static class AutoDefaultAndRequiredStructsDemo
       <li><strong>Reduced Boilerplate:</strong> No longer need to manually initialize every field in a custom struct constructor if you only care about a subset.</li>
       <li><strong>Improved Usability:</strong> Makes structs more flexible and easier to define, especially when some fields can reasonably have their default values.</li>
       <li><strong>Consistency:</strong> Aligns struct initialization behavior more closely with class initialization regarding default values.</li>
-      <li><strong>Safety:</strong> While required members ensure explicit initialization, auto- defaulting provides a safe baseline for all other fields, preventing uninitialized memory access. Auto default structs simplify struct definitions, making them more developer- friendly and reducing the chances of subtle initialization bugs.</li>
+      <li><strong>Safety:</strong> While <strong>required members</strong> ensure explicit initialization, auto- defaulting provides a safe baseline for all other fields, preventing uninitialized memory access. <strong>Auto default structs</strong> simplify struct definitions, making them more developer- friendly and reducing the chances of subtle initialization bugs.</li>
     </ul>
 
     <h2 id="sec-34-lec-9-ref-fields">9. Ref Fields</h2>
-<p>C# 11 introduces ref fields (also known as ref fields in ref struct types), allowing fields within ref struct types to be references (ref) to other memory locations. This is a highly advanced feature primarily aimed at scenarios requiring very high performance and low-level memory control, often used in conjunction with Span&lt;T&gt; and related types. Background: What are ref structs?</p>
-<p>Before understanding ref fields, it's crucial to recall ref structs (introduced in C# 7.2):</p>
+<p>C# 11 introduces <strong>ref fields</strong> (also known as ref fields in <strong>ref struct</strong> types), allowing fields within ref struct types to be references (ref) to other memory locations. This is a highly advanced feature primarily aimed at scenarios requiring very high performance and low-level memory control, often used in conjunction with <strong>Span</strong>&lt;T&gt; and related types. Background: What are ref structs?</p>
+<p>Before understanding <strong>ref fields</strong>, it's crucial to recall <strong>ref structs</strong> (introduced in C# 7.2):</p>
     <ul>
-      <li><strong>Memory Safety:</strong> ref struct types are stack-only types. This means they can only be allocated on the stack and cannot be boxed to the heap, used as type arguments for generics (unless the type argument is also a ref struct), or used in async methods. This restriction prevents them from outliving the stack frame they are declared in, which is crucial for memory safety when dealing with references to stack-allocated memory (like Span&lt;T&gt;).</li>
-      <li><strong>Performance:</strong> They are designed for high-performance scenarios where allocating on the heap and garbage collection overhead need to be avoided. Span&lt;T&gt; is the prime example of a ref struct. Problem Solved / Enhancement: Prior to C# 11, ref structs could contain regular fields (value types or reference types), but they could not directly contain ref fields. This limited their ability to directly &quot;point&quot; to or hold references to specific memory locations within the ref struct itself, forcing workarounds or more complex patterns. ref fields allow a ref struct to:</li>
+      <li><strong>Memory Safety:</strong> <strong>ref struct</strong> types are <strong>stack-only types</strong>. This means they can only be allocated on the stack and cannot be boxed to the heap, used as type arguments for generics (unless the type argument is also a ref struct), or used in async methods. This restriction prevents them from outliving the stack frame they are declared in, which is crucial for memory safety when dealing with references to <strong>stack-allocated memory</strong> (like Span&lt;T&gt;).</li>
+      <li><strong>Performance:</strong> They are designed for high-performance scenarios where allocating on the heap and <strong>garbage collection</strong> overhead need to be avoided. <strong>Span</strong>&lt;T&gt; is the prime example of a <strong>ref struct</strong>. Problem Solved / Enhancement: Prior to C# 11, ref structs could contain regular fields (value types or reference types), but they could not directly contain ref fields. This limited their ability to directly &quot;point&quot; to or hold references to specific memory locations within the ref struct itself, forcing workarounds or more complex patterns. ref fields allow a ref struct to:</li>
       <li>Directly embed references to other stack-allocated data.</li>
-      <li>More effectively represent views into unmanaged or stack-allocated memory without copying.</li>
+      <li>More effectively represent views into unmanaged or <strong>stack-allocated memory</strong> without copying.</li>
     </ul>
     <h3 id="sec-34-lec-9-ref-fields-syntax">Syntax</h3>
-<p>You declare a ref field by using the ref keyword before the field's type:</p>
+<p>You declare a <strong>ref field</strong> by using the ref keyword before the field's type:</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
@@ -1851,74 +1669,54 @@ public static class AutoDefaultAndRequiredStructsDemo
 }</code></pre>
     </div>
   
-    <h3 id="sec-34-lec-9-ref-fields-key-characteristics-and-rules">Key Characteristics and Rules</h3>
-<p>of ref Fields:</p>
+    <h3 id="sec-34-lec-9-ref-fields-key-characteristics-and-rules">Key Characteristics and Rules of ref Fields</h3>
     <ol>
-      <li><strong>Must be in a ref struct:</strong> ref fields are only allowed within ref struct types. They cannot be used in regular structs or classes.</li>
+      <li><strong>Must be in a ref struct:</strong> <strong>ref fields</strong> are only allowed within <strong>ref struct</strong> types. They cannot be used in regular structs or classes.</li>
       <li><strong>ref readonly:</strong> You can declare a ref readonly field, meaning the reference itself can be reassigned (if not also readonly), but the data it points to cannot be modified through this field.</li>
-      <li><strong>Definite Assignment:</strong> Like all fields, ref fields must be definitely assigned in a constructor.</li>
-      <li><strong>ref local variables:</strong> ref fields are similar in concept to ref local variables (ref int x = ref y;).</li>
-      <li><strong>Lifetime Safety:</strong> The compiler strictly enforces ref safety rules (similar to Span&lt;T&gt;) to ensure that a ref field does not outlive the memory it refers to. This prevents dangling pointers.</li>
+      <li><strong>Definite Assignment:</strong> Like all fields, <strong>ref fields</strong> must be definitely assigned in a constructor.</li>
+      <li><strong>ref local variables:</strong> <strong>ref fields</strong> are similar in concept to ref local variables (ref int x = ref y;).</li>
+      <li><strong>Lifetime Safety:</strong> The compiler strictly enforces <strong>ref safety</strong> rules (similar to <strong>Span</strong>&lt;T&gt;) to ensure that a <strong>ref field</strong> does not outlive the memory it refers to. This prevents dangling pointers.</li>
     </ol>
     <ul>
-      <li>The lifetime of the ref field must be equal to or shorter than the lifetime of the ref struct it is a part of.</li>
-      <li>The lifetime of the data that the ref field points to must be equal to or longer than the lifetime of the ref field itself.</li>
+      <li>The lifetime of the <strong>ref field</strong> must be equal to or shorter than the lifetime of the <strong>ref struct</strong> it is a part of.</li>
+      <li>The lifetime of the data that the <strong>ref field</strong> points to must be equal to or longer than the lifetime of the ref field itself.</li>
     </ul>
     <ol>
-      <li>No static or readonly ref fields (initially): A ref field cannot be static. A ref field can be readonly if it is always initialized to a valid reference in the constructor and never changed afterward.</li>
-      <li>No Default Constructor for ref struct with ref fields (usually): If a ref struct contains ref fields, it generally cannot have a parameterless constructor (implicit or explicit) because ref fields must be initialized to a valid reference at construction, which default or an empty constructor cannot guarantee.</li>
-      <li>Pointers vs. References: ref fields are managed references, not unmanaged pointers. They benefit from garbage collection safety, but within the strict ref struct context.</li>
+      <li>No static or readonly <strong>ref fields</strong> (initially): A ref field cannot be static. A ref field can be readonly if it is always initialized to a valid reference in the constructor and never changed afterward.</li>
+      <li>No Default Constructor for <strong>ref struct</strong> with <strong>ref fields</strong> (usually): If a ref struct contains ref fields, it generally cannot have a <strong>parameterless constructor</strong> (implicit or explicit) because ref fields must be initialized to a valid reference at construction, which default or an empty constructor cannot guarantee.</li>
+      <li>Pointers vs. References: <strong>ref fields</strong> are <strong>managed references</strong>, not <strong>unmanaged pointers</strong>. They benefit from <strong>garbage collection</strong> safety, but within the strict ref struct context.</li>
     </ol>
     <h3 id="sec-34-lec-9-ref-fields-real-world-example-simplified">Real-World Example (Simplified): Custom Span-like Type</h3>
-<p>This example demonstrates how ref fields could be used to build a custom Span-like structure. This is simplified and primarily for conceptual understanding, as Span&lt;T&gt; itself is highly optimized.</p>
+<p>This example demonstrates how <strong>ref fields</strong> could be used to build a custom <strong>Span</strong>-like structure. This is simplified and primarily for conceptual understanding, as Span&lt;T&gt; itself is highly optimized.</p>
 
     <div class="code-block-container">
       <div class="code-header">
         <span class="code-lang-label">C#</span>
         <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           Copy
         </button>
       </div>
-      <pre><code class="language-csharp">using System;</code></pre>
-    </div>
-  
-<p>memory</p>
+      <pre><code class="language-csharp">using System;
+using System.Runtime.InteropServices; // For potentially working with memory
 
-    <div class="code-block-container">
-      <div class="code-header">
-        <span class="code-lang-label">C#</span>
-        <button class="copy-btn" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Copy
-        </button>
-      </div>
-      <pre><code class="language-csharp">// A ref struct that uses a ref field to represent a &quot;view&quot; into an array
+// A ref struct that uses a ref field to represent a &quot;view&quot; into an array
 public ref struct CustomSlice&lt;T&gt;
 {
-    // A ref field that points to the first element of the underlying array/span.
-    // This allows CustomSlice to hold a reference without copying the data.
+    // Points to the first element of the underlying array/span without copying.
     public ref T _start;
     public int Length { get; }
+
     // Constructor must initialize the ref field to a valid reference.
-    // It also takes an index and length to define the &quot;slice&quot;.
     public CustomSlice(ref T arrayStart, int index, int length)
     {
-        if (length &lt; 0) throw new
-        ArgumentOutOfRangeException(nameof(length));
-        if (index &lt; 0) throw new
-        ArgumentOutOfRangeException(nameof(index));
-        // Get a reference to the element at the specified index.
-        // This is a simplified conceptual example; in real Span&lt;T&gt;,
-        // unsafe context or other advanced techniques might be used
-        // to get the true starting ref efficiently.
-        // For demonstration, assume we can directly reference into an array.
-        // In reality, arrayStart would be the actual array, and we'd offset it.
-        // This simplified version assumes arrayStart is already the beginning
-        of the desired slice.
-        _start = ref arrayStart; // Directly assign the passed-in reference.
+        if (length &lt; 0) throw new ArgumentOutOfRangeException(nameof(length));
+        if (index &lt; 0) throw new ArgumentOutOfRangeException(nameof(index));
+        // Simplified: assumes arrayStart is already the start of the slice.
+        _start = ref arrayStart;
         Length = length;
     }
+
     public ref T this[int index]
     {
         get
@@ -1927,26 +1725,14 @@ public ref struct CustomSlice&lt;T&gt;
             {
                 throw new IndexOutOfRangeException();
             }
-            // Add index offset to the starting reference.
-            // This is a conceptual representation. In real C#/.NET,
-            // this usually involves unsafe code or highly optimized internal
-            methods.
-            // For example, using
-            System.Runtime.CompilerServices.Unsafe.Add.
-            // For a managed 'ref T' to behave like an array, you'd typically need
-            // to work with arrays directly, or use Span&lt;T&gt; provided by the
-            runtime.
-            // This example is illustrative of the 'ref' field concept.
-            return ref _start; // Simplified: just returns the start. A real indexer
-            would offset.
-            // A realistic ref field usage is when _start is a ref to
-            element 0
-            // and the indexer does ref _start[index] (if _start were a ref
-            to an array).
-            // Or using unsafe: return ref Unsafe.Add(ref _start, index);
+            // Conceptual representation: in real C#/.NET this uses
+            // System.Runtime.CompilerServices.Unsafe.Add(ref _start, index)
+            // or Span&lt;T&gt; provided by the runtime.
+            return ref _start;
         }
     }
 }
+
 public static class RefFieldsDemo
 {
     public static void RunExamples()
@@ -1955,41 +1741,43 @@ public static class RefFieldsDemo
         int[] data = new int[] { 10, 20, 30, 40, 50 };
         // Get a reference to the first element of the array
         ref int dataStart = ref data[0];
-        // Create a custom slice referencing a portion of the array
-        // Here, _start will point to data[2] (value 30)
-        // Length will be 3 (30, 40, 50)
+        // Here, _start will point to data[2] (value 30), Length = 3
         CustomSlice&lt;int&gt; slice = new CustomSlice&lt;int&gt;(ref data[2], 0, 3);
         Console.WriteLine($&quot;Slice Length: {slice.Length}&quot;);
-        // For this simplified example, direct access via _start would be:
-        Console.WriteLine($&quot;First element of slice (conceptually data[2]):
-        {slice._start}&quot;); // Accessing the ref field directly
-        // Modify value through the ref field indirectly (conceptually)
-        // This actually modifies the original array data.
-        slice._start = 99; // This would change data[2] to 99
-        Console.WriteLine($&quot;Original array after modification: [{string.Join(&quot;, &quot;,data)}]&quot;);Console.WriteLine(&quot;\n--- Ref Fields Demo Finished ---&quot;);
+        // Accessing the ref field directly:
+        Console.WriteLine(
+            $&quot;First element of slice (conceptually data[2]): {slice._start}&quot;
+        );
+        // Modifying through the ref field modifies the original array data.
+        slice._start = 99; // This changes data[2] to 99
+        Console.WriteLine(
+            $&quot;Original array after modification: [{string.Join(&quot;, &quot;, data)}]&quot;
+        );
+        Console.WriteLine(&quot;\n--- Ref Fields Demo Finished ---&quot;);
     }
 }
+
 // Call from Main:
 // public static void Main(string[] args)
 // {
-    // 	RefFieldsDemo.RunExamples();
-    // }</code></pre>
+//     RefFieldsDemo.RunExamples();
+// }</code></pre>
     </div>
   
-<p>Why ref fields are advanced:</p>
+<p>Why <strong>ref fields</strong> are advanced:</p>
     <ul>
-      <li><strong>Memory Safety Concerns:</strong> The compiler's ref safety analysis is complex. Misusing ref fields can lead to memory corruption or crashes if the lifetime rules are violated.</li>
+      <li><strong>Memory Safety Concerns:</strong> The compiler's <strong>ref safety</strong> analysis is complex. Misusing <strong>ref fields</strong> can lead to memory corruption or crashes if the lifetime rules are violated.</li>
       <li>Low-Level: They are typically used in scenarios where you are trying to avoid memory allocations and garbage collector pressure at all costs, often involving interoperability (P/Invoke) or very performance-critical libraries.</li>
-      <li><strong>Rarely for Application Developers:</strong> Most application developers will not need to directly use ref fields. Instead, they will consume APIs that use them internally (like Span&lt;T&gt;). Benefits (for advanced scenarios):</li>
-      <li><strong>Zero Allocation ref structs:</strong> Enables the creation of ref struct types that act as true views into memory, avoiding copies and heap allocations.</li>
+      <li><strong>Rarely for Application Developers:</strong> Most application developers will not need to directly use <strong>ref fields</strong>. Instead, they will consume APIs that use them internally (like <strong>Span</strong>&lt;T&gt;). Benefits (for advanced scenarios):</li>
+      <li><strong>Zero Allocation ref structs:</strong> Enables the creation of <strong>ref struct</strong> types that act as true views into memory, avoiding copies and heap allocations.</li>
       <li><strong>Extreme Performance:</strong> Critical for performance-sensitive code where every allocation or copy counts.</li>
-      <li><strong>Expressiveness:</strong> Allows for clearer representation of memory layouts and direct manipulation of referenced data within stack-only types. ref fields are a niche but powerful addition to C# for highly optimized, low-level programming.</li>
+      <li><strong>Expressiveness:</strong> Allows for clearer representation of memory layouts and direct manipulation of referenced data within <strong>stack-only types</strong>. <strong>ref fields</strong> are a niche but powerful addition to C# for highly optimized, low-level programming.</li>
     </ul>
 
     <h2 id="sec-34-lec-10-points-to-remember">10. Points to Remember</h2>
 <p>C# 11 introduces a mix of quality-of-life improvements and powerful, low-level features. Here's a summary of the key takeaways for each feature:</p>
     <ol>
-      <li>Raw String Literals:</li>
+      <li><strong>Raw String Literals</strong>:</li>
     </ol>
 
     <div class="callout callout-tip">
@@ -2009,7 +1797,7 @@ public static class RefFieldsDemo
       </div>
     </div>
       <ol>
-      <li>List Pattern:</li>
+      <li><strong>List Pattern</strong>:</li>
     </ol>
 
     <div class="callout callout-tip">
@@ -2020,7 +1808,7 @@ public static class RefFieldsDemo
       </div>
       <div class="callout-content">
         <ul>
-      <li><strong>Purpose:</strong> Allows pattern matching against elements in sequences (arrays, lists, IEnumerable).</li>
+      <li><strong>Purpose:</strong> Allows <strong>pattern matching</strong> against elements in sequences (arrays, lists, IEnumerable).</li>
       <li><strong>Syntax:</strong> Uses square brackets [] to define patterns for elements.</li>
       <li><strong>Key Components:</strong> Can match specific values, use _ (discard) for any single element, and .. (slice) for zero or more elements.</li>
       <li><strong>Remember:</strong> Great for deconstructing and checking the structure of collections in a concise and declarative way.</li>
@@ -2029,7 +1817,7 @@ public static class RefFieldsDemo
       </div>
     </div>
       <ol>
-      <li>Slice Pattern (..):</li>
+      <li><strong>Slice Pattern</strong> (..):</li>
     </ol>
 
     <div class="callout callout-tip">
@@ -2040,16 +1828,16 @@ public static class RefFieldsDemo
       </div>
       <div class="callout-content">
         <ul>
-      <li><strong>Purpose:</strong> Used within List Patterns to match zero or more elements in a sequence.</li>
+      <li><strong>Purpose:</strong> Used within <strong>List Patterns</strong> to match zero or more elements in a sequence.</li>
       <li><strong>Syntax:</strong> Two dots ...</li>
       <li><strong>Key Behavior:</strong> Can be used to ignore elements ([1, .., 5]) or capture a sub-sequence ([1, .. var middle, 5]).</li>
-      <li><strong>Remember:</strong> Only one .. allowed per list pattern. Essential for flexible sequence matching.</li>
+      <li><strong>Remember:</strong> Only one .. allowed per <strong>list pattern</strong>. Essential for flexible sequence matching.</li>
     </ul>
 
       </div>
     </div>
       <ol>
-      <li>Var Pattern (in Property Patterns):</li>
+      <li><strong>Var Pattern</strong> (in <strong>Property Patterns</strong>):</li>
     </ol>
 
     <div class="callout callout-tip">
@@ -2060,10 +1848,10 @@ public static class RefFieldsDemo
       </div>
       <div class="callout-content">
         <ul>
-      <li><strong>Purpose:</strong> Allows using var within property patterns to infer the property's type and assign its value to a new variable.</li>
+      <li><strong>Purpose:</strong> Allows using var within <strong>property patterns</strong> to infer the property's type and assign its value to a new variable.</li>
       <li><strong>Syntax:</strong> MyObject is { PropertyName: var variableName }.</li>
-      <li><strong>Key Benefit:</strong> Reduces boilerplate and improves readability in property pattern matching by removing the need for explicit type declarations.</li>
-      <li><strong>Remember:</strong> A small but helpful syntactic sugar for more concise pattern matching.</li>
+      <li><strong>Key Benefit:</strong> Reduces boilerplate and improves readability in <strong>property pattern</strong> matching by removing the need for explicit type declarations.</li>
+      <li><strong>Remember:</strong> A small but helpful syntactic sugar for more concise <strong>pattern matching</strong>.</li>
     </ul>
 
       </div>
@@ -2081,15 +1869,15 @@ public static class RefFieldsDemo
       <div class="callout-content">
         <ul>
       <li><strong>Purpose:</strong> Declare types (classes, structs, interfaces, enums, records) that are only visible within the single .cs file where they are defined.</li>
-      <li><strong>Syntax:</strong> Use the file access modifier (e.g., file class MyHelper).</li>
-      <li><strong>Key Benefit:</strong> Prevents naming conflicts in large projects, improves encapsulation, and cleans up IntelliSense by hiding internal helper types.</li>
+      <li><strong>Syntax:</strong> Use the file <strong>access modifier</strong> (e.g., file class MyHelper).</li>
+      <li><strong>Key Benefit:</strong> Prevents naming conflicts in large projects, improves <strong>encapsulation</strong>, and cleans up IntelliSense by hiding internal helper types.</li>
       <li><strong>Remember:</strong> Provides a scope narrower than internal but broader than private nested types.</li>
     </ul>
 
       </div>
     </div>
       <ol>
-      <li>Required Members:</li>
+      <li><strong>Required Members</strong>:</li>
     </ol>
 
     <div class="callout callout-tip">
@@ -2103,13 +1891,13 @@ public static class RefFieldsDemo
       <li><strong>Purpose:</strong> Enforce that specific properties or fields of a class or struct must be initialized during object creation.</li>
       <li><strong>Syntax:</strong> Use the required keyword (e.g., public required string Name { get; set; }).</li>
       <li><strong>Key Benefit:</strong> Compile-time safety that prevents uninitialized data, makes API contracts clearer, and reduces runtime errors.</li>
-      <li><strong>Remember:</strong> Initialization must happen via a constructor or an object initializer. Inherited requirements are also enforced.</li>
+      <li><strong>Remember:</strong> Initialization must happen via a constructor or an <strong>object initializer</strong>. Inherited requirements are also enforced.</li>
     </ul>
 
       </div>
     </div>
       <ol>
-      <li>Auto Default Structs:</li>
+      <li><strong>Auto Default Structs</strong>:</li>
     </ol>
 
     <div class="callout callout-tip">
@@ -2120,7 +1908,7 @@ public static class RefFieldsDemo
       </div>
       <div class="callout-content">
         <ul>
-      <li><strong>Purpose:</strong> Relax definite assignment rules for structs, allowing uninitialized fields in constructors to be automatically set to their default values (zero-initialized).</li>
+      <li><strong>Purpose:</strong> Relax definite assignment rules for structs, allowing uninitialized fields in constructors to be automatically set to their default values (<strong>zero-initialized</strong>).</li>
       <li><strong>Key Benefit:</strong> Reduces boilerplate in struct constructors, makes structs more flexible, and allows explicit parameterless constructors.</li>
       <li><strong>Remember:</strong> Simplifies struct definitions and aligns default initialization behavior more closely with classes.</li>
     </ul>
@@ -2128,7 +1916,7 @@ public static class RefFieldsDemo
       </div>
     </div>
       <ol>
-      <li>Ref Fields:</li>
+      <li><strong>Ref Fields</strong>:</li>
     </ol>
 
     <div class="callout callout-tip">
@@ -2139,11 +1927,11 @@ public static class RefFieldsDemo
       </div>
       <div class="callout-content">
         <ul>
-      <li><strong>Purpose:</strong> Allows fields within ref struct types to be references (ref) to other memory locations.</li>
+      <li><strong>Purpose:</strong> Allows fields within <strong>ref struct</strong> types to be references (ref) to other memory locations.</li>
       <li><strong>Syntax:</strong> public ref int MyRefField;.</li>
-      <li><strong>Key Context:</strong> Only applicable within ref structs (stack-only types).</li>
+      <li><strong>Key Context:</strong> Only applicable within <strong>ref structs</strong> (<strong>stack-only types</strong>).</li>
       <li><strong>Key Benefit (Advanced):</strong> Enables creation of highly optimized, zero- allocation data structures that provide views into existing memory without copying.</li>
-      <li><strong>Remember:</strong> A very advanced, low-level feature primarily for performance-critical scenarios. Requires strict adherence to ref safety rules to prevent memory issues. Most application developers will consume APIs that use these internally, rather than directly implementing them. C# 11 reinforces the language's strengths in both high-level productivity and low-level performance, offering tools for a wide range of programming challenges.</li>
+      <li><strong>Remember:</strong> A very advanced, low-level feature primarily for performance-critical scenarios. Requires strict adherence to <strong>ref safety</strong> rules to prevent memory issues. Most application developers will consume APIs that use these internally, rather than directly implementing them. C# 11 reinforces the language's strengths in both high-level productivity and low-level performance, offering tools for a wide range of programming challenges.</li>
     </ul>
 
       </div>
@@ -2169,7 +1957,7 @@ public static class RefFieldsDemo
     </div>
   
       <h2 id="sec-34-comparison-table">Managed References (ref / ref struct) vs. Unmanaged Pointers (*) Comparison</h2>
-      <p>Comparison between modern C# type-safe managed memory semantics and unmanaged pointers:</p>
+      <p>Comparison between modern C# type-safe managed memory semantics and <strong>unmanaged pointers</strong>:</p>
       
     <div class="table-responsive">
       <table>
@@ -2194,7 +1982,7 @@ public static class RefFieldsDemo
       </div>
 
       <!-- Bottom Navigation Prev / Next -->
-      <nav class="bottom-nav">
+      <nav class="bottom-nav" aria-label="Section navigation">
         
     <a href="section-33.html" class="nav-card prev">
       <span class="nav-direction">&larr; Previous Section</span>
@@ -2217,7 +2005,7 @@ public static class RefFieldsDemo
     </main>
 
     <!-- Right Table of Contents (TOC) -->
-    <aside class="docs-toc">
+    <aside class="docs-toc" aria-label="On This Page">
       <div class="toc-title">On This Page</div>
       <ul class="toc-list">
         
@@ -2234,23 +2022,23 @@ public static class RefFieldsDemo
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-34-lec-2-raw-string-literals-example" class="toc-link">Example</a>
+        <a href="#sec-34-lec-2-raw-string-literals-example" class="toc-link">Example: Legacy Approach</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-34-lec-2-raw-string-literals-syntax" class="toc-link">Syntax</a>
+        <a href="#sec-34-lec-2-raw-string-literals-syntax" class="toc-link">Syntax of Raw String Literals</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-34-lec-2-raw-string-literals-example" class="toc-link">Example</a>
+        <a href="#sec-34-lec-2-raw-string-literals-example-2" class="toc-link">Example with Embedded Quotes</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-34-lec-2-raw-string-literals-example" class="toc-link">Example</a>
+        <a href="#sec-34-lec-2-raw-string-literals-example-3" class="toc-link">Example with Interpolation and Literal Curly Braces</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-34-lec-2-raw-string-literals-example" class="toc-link">Example</a>
+        <a href="#sec-34-lec-2-raw-string-literals-example-4" class="toc-link">Example with Delimiter Length Adjustment</a>
       </li>
     
       <li class="toc-item ">
@@ -2262,7 +2050,7 @@ public static class RefFieldsDemo
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-34-lec-3-list-pattern-syntax" class="toc-link">Syntax: and Features:</a>
+        <a href="#sec-34-lec-3-list-pattern-syntax" class="toc-link">Syntax and Features</a>
       </li>
     
       <li class="toc-item toc-sub-item">
@@ -2270,15 +2058,15 @@ public static class RefFieldsDemo
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-34-lec-3-list-pattern-example" class="toc-link">Example: 1: Checking Command Line A</a>
+        <a href="#sec-34-lec-3-list-pattern-example" class="toc-link">Example 1: Checking Command Line Arguments</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-34-lec-3-list-pattern-example" class="toc-link">Example: 2: Analyzing Log Entries</a>
+        <a href="#sec-34-lec-3-list-pattern-example-2" class="toc-link">Example 2: Analyzing Log Entries</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-34-lec-3-list-pattern-example" class="toc-link">Example</a>
+        <a href="#sec-34-lec-3-list-pattern-example-3" class="toc-link">Example 3: Processing Data Streams / Protocols</a>
       </li>
     
       <li class="toc-item ">
@@ -2286,15 +2074,15 @@ public static class RefFieldsDemo
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-34-lec-4-slice-pattern-syntax" class="toc-link">Syntax: and Behavior:</a>
+        <a href="#sec-34-lec-4-slice-pattern-syntax" class="toc-link">Syntax and Behavior</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-34-lec-4-slice-pattern-example" class="toc-link">Example</a>
+        <a href="#sec-34-lec-4-slice-pattern-example" class="toc-link">Example 1: Basic Slice Pattern</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-34-lec-4-slice-pattern-example" class="toc-link">Example</a>
+        <a href="#sec-34-lec-4-slice-pattern-example-2" class="toc-link">Example 2: Capturing a Slice</a>
       </li>
     
       <li class="toc-item ">
@@ -2302,23 +2090,21 @@ public static class RefFieldsDemo
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-34-lec-5-var-pattern-example" class="toc-link">Example</a>
+        <a href="#sec-34-lec-5-var-pattern-example" class="toc-link">Example: Legacy Approach</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-34-lec-5-var-pattern-syntax" class="toc-link">Syntax: and Behavior:</a>
+        <a href="#sec-34-lec-5-var-pattern-syntax" class="toc-link">Syntax and Behavior</a>
+      </li>
+    
+
+    
+      <li class="toc-item toc-sub-item">
+        <a href="#sec-34-lec-5-var-pattern-example-3" class="toc-link">Example 1: Using var in Property Patterns</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-34-lec-5-var-pattern-example" class="toc-link">Example: s:</a>
-      </li>
-    
-      <li class="toc-item toc-sub-item">
-        <a href="#sec-34-lec-5-var-pattern-example" class="toc-link">Example</a>
-      </li>
-    
-      <li class="toc-item toc-sub-item">
-        <a href="#sec-34-lec-5-var-pattern-example" class="toc-link">Example</a>
+        <a href="#sec-34-lec-5-var-pattern-example-4" class="toc-link">Example 2: Combining var Pattern with List Pattern and Other Patterns</a>
       </li>
     
       <li class="toc-item ">
@@ -2353,20 +2139,18 @@ public static class RefFieldsDemo
         <a href="#sec-34-lec-7-required-members-key-characteristics-and-rules" class="toc-link">Key Characteristics and Rules</a>
       </li>
     
+
+    
       <li class="toc-item toc-sub-item">
-        <a href="#sec-34-lec-7-required-members-example" class="toc-link">Example: Scenarios:</a>
+        <a href="#sec-34-lec-7-required-members-example-2" class="toc-link">Example 1: Basic Usage with Class</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-34-lec-7-required-members-example" class="toc-link">Example</a>
+        <a href="#sec-34-lec-7-required-members-example-3" class="toc-link">Example 2: Required Members in Structs</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-34-lec-7-required-members-example" class="toc-link">Example</a>
-      </li>
-    
-      <li class="toc-item toc-sub-item">
-        <a href="#sec-34-lec-7-required-members-example" class="toc-link">Example</a>
+        <a href="#sec-34-lec-7-required-members-example-4" class="toc-link">Example 3: Inheritance with Required Members</a>
       </li>
     
       <li class="toc-item ">
@@ -2378,15 +2162,15 @@ public static class RefFieldsDemo
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-34-lec-8-auto-default-structs-syntax" class="toc-link">Syntax: and Behavior:</a>
+        <a href="#sec-34-lec-8-auto-default-structs-syntax" class="toc-link">Syntax and Behavior</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-34-lec-8-auto-default-structs-example" class="toc-link">Example</a>
+        <a href="#sec-34-lec-8-auto-default-structs-example" class="toc-link">Example 1: Parameterless Constructor in Structs</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-34-lec-8-auto-default-structs-example" class="toc-link">Example</a>
+        <a href="#sec-34-lec-8-auto-default-structs-example-2" class="toc-link">Example 2: Interaction with required Members</a>
       </li>
     
       <li class="toc-item ">
@@ -2398,11 +2182,11 @@ public static class RefFieldsDemo
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-34-lec-9-ref-fields-key-characteristics-and-rules" class="toc-link">Key Characteristics and Rules</a>
+        <a href="#sec-34-lec-9-ref-fields-key-characteristics-and-rules" class="toc-link">Key Characteristics and Rules of ref Fields</a>
       </li>
     
       <li class="toc-item toc-sub-item">
-        <a href="#sec-34-lec-9-ref-fields-real-world-example-simplified" class="toc-link">Real-World Example (Simplified): Cu</a>
+        <a href="#sec-34-lec-9-ref-fields-real-world-example-simplified" class="toc-link">Real-World Example: Custom Span-like Type</a>
       </li>
     
       <li class="toc-item ">
