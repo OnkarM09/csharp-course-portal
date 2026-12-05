@@ -455,7 +455,7 @@
 
     <h2 id="sec-20-lec-2-intro-to-delegates">Lecture 1: Intro to Delegates</h2>
     <h3 id="sec-20-lec-2-intro-to-delegates-introduction">Introduction</h3>
-<p>A <strong>delegate</strong> is a special and powerful type in C# that acts as a <strong>type-safe function pointer</strong>. Unlike regular data types that hold data, a delegate variable holds a <strong>reference to one or more methods</strong>. The key feature is that a delegate is <strong>type-safe</strong>: it can only hold references to methods that have a <strong>matching signature</strong> (the same return type and the same parameter types).</p>
+<p>A <code>delegate</code> is a special and powerful type in C# that acts as a <strong>type-safe function pointer</strong>. Unlike regular data types that hold data, a delegate variable holds a <strong>reference to one or more methods</strong>. The key feature is that a delegate is <strong>type-safe</strong>: it can only hold references to methods that have a <strong>matching signature</strong> (the same return type and the same parameter types).</p>
 <p>Delegates are the foundation for many advanced C# features, including <strong>event handling, callbacks, and LINQ</strong>. They allow you to treat <strong>methods as first-class citizens</strong>&mdash;meaning you can pass a method as an argument to another method, store it in a variable, and call it later. This enables a much more flexible and <strong>decoupled software architecture</strong>.</p>
     <h3 id="sec-20-lec-2-intro-to-delegates-how-it-works">How It Works: Defining a Delegate Type</h3>
 <p>You define a delegate using the <code>delegate</code> keyword. This line of code does not create a method itself; it creates a new type, a <strong>blueprint for a reference</strong> that can point to other methods.</p>
@@ -484,7 +484,7 @@
     </div>
 <p>This creates a new type named <code>MathOperation</code>. We can now declare variables of this type, just like we would with <code>int</code> or <code>string</code>.</p>
     <h4>Why and When to Use It</h4>
-<p>Use a <strong>delegate</strong> when you want to make a piece of your code <strong>extensible</strong> or when you need to <strong>decouple components</strong>:</p>
+<p>Use a <code>delegate</code> when you want to make a piece of your code <strong>extensible</strong> or when you need to <strong>decouple components</strong>:</p>
     <ul>
       <li><strong>Callbacks:</strong> You can pass a delegate to a long-running method. When the method is finished, it &quot;calls back&quot; to your delegate to notify you that the work is done.</li>
       <li><strong>Pluggable Methods:</strong> You can write a method that accepts a delegate as a parameter, allowing the caller to &quot;plug in&quot; their own logic (e.g., a custom sorting algorithm).</li>

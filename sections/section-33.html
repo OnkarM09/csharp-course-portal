@@ -495,32 +495,32 @@
     <h2 id="sec-33-lec-2-async-and-await">2. Async and Await</h2>
 <p>The async and await keywords are the core of <strong>asynchronous programming</strong> in C#. They allow you to write <strong>non-blocking</strong> code that appears to execute sequentially, making complex asynchronous workflows much easier to read, write, and maintain. The async Keyword:</p>
     <ul>
-      <li><strong>Purpose:</strong> The async modifier is used to mark a method as asynchronous. This signals to the C# compiler that the method might contain await expressions.</li>
+      <li><strong>Purpose:</strong> The <code>async</code> modifier is used to mark a method as asynchronous. This signals to the C# compiler that the method might contain await expressions.</li>
       <li><strong>Return Types:</strong> An async method must return one of the following:</li>
       <li><strong>Task:</strong> For methods that perform <strong>asynchronous operations</strong> but do not return a value (conceptually like a void method).</li>
-      <li>Task&lt;TResult&gt;: For methods that perform <strong>asynchronous operations</strong> and return a value of type TResult.</li>
-      <li><strong>void:</strong> Only for event handlers. Using <strong>async void</strong> for general-purpose methods is strongly discouraged because it makes exception handling difficult (exceptions thrown from async void methods are re-thrown on the <strong>SynchronizationContext</strong> and can crash the process if unhandled) and makes it impossible for the caller to await its completion.</li>
-      <li><strong>ValueTask</strong> or ValueTask&lt;TResult&gt;: (Introduced in .NET Core). These are value-type alternatives to Task and Task&lt;TResult&gt; that can reduce allocations in performance-critical scenarios where the operation often completes synchronously. Use them when you are profiling and confirm they offer a benefit.</li>
-      <li><strong>Compilation:</strong> The async keyword does not, by itself, make a method run on a separate thread. It merely enables the await keyword within the method and instructs the compiler to generate a <strong>state machine</strong>. The await Keyword:</li>
-      <li><strong>Purpose:</strong> The await operator can only be used inside an async method (or an async lambda expression). It's applied to a Task (or Task&lt;TResult&gt;, <strong>ValueTask</strong>, etc.) to &quot;await&quot; its completion.</li>
-      <li><strong>Non-Blocking</strong> &quot;Pause&quot;: When the await keyword is encountered, if the awaited task is not yet complete:</li>
+      <li><code>Task&lt;TResult&gt;</code>: For methods that perform <strong>asynchronous operations</strong> and return a value of type TResult.</li>
+      <li><strong>void:</strong> Only for event handlers. Using <strong>async void</strong> for general-purpose methods is strongly discouraged because it makes exception handling difficult (exceptions thrown from async void methods are re-thrown on the <code>SynchronizationContext</code> and can crash the process if unhandled) and makes it impossible for the caller to await its completion.</li>
+      <li><strong>ValueTask</strong> or <code>ValueTask&lt;TResult&gt;</code>: (Introduced in .NET Core). These are value-type alternatives to Task and <code>Task&lt;TResult&gt;</code> that can reduce allocations in performance-critical scenarios where the operation often completes synchronously. Use them when you are profiling and confirm they offer a benefit.</li>
+      <li><strong>Compilation:</strong> The <code>async</code> keyword does not, by itself, make a method run on a separate thread. It merely enables the <code>await</code> keyword within the method and instructs the compiler to generate a <strong>state machine</strong>. The await Keyword:</li>
+      <li><strong>Purpose:</strong> The <code>await</code> operator can only be used inside an async method (or an async lambda expression). It's applied to a Task (or <code>Task&lt;TResult&gt;</code>, <strong>ValueTask</strong>, etc.) to &quot;await&quot; its completion.</li>
+      <li><strong>Non-Blocking</strong> &quot;Pause&quot;: When the <code>await</code> keyword is encountered, if the awaited task is not yet complete:</li>
     </ul>
     <ol>
       <li>The async method yields control back to its caller.</li>
-      <li>The thread that was executing the async method is returned to its pool (for <strong>I/O-bound</strong> operations) or is freed to do other work (for CPU- bound operations that use <strong>Task.Run</strong>).</li>
+      <li>The thread that was executing the async method is returned to its pool (for <strong>I/O-bound</strong> operations) or is freed to do other work (for CPU- bound operations that use <code>Task.Run</code>).</li>
       <li>A &quot;continuation&quot; is scheduled to resume the async method from the point of await once the awaited task completes.</li>
-      <li>If a <strong>SynchronizationContext</strong> was captured at the point of await (e.g., in a UI application), the continuation will try to resume on that same context (e.g., the UI thread). Otherwise (e.g., in a console app or library), it will typically resume on an arbitrary <strong>thread pool</strong> thread.</li>
+      <li>If a <code>SynchronizationContext</code> was captured at the point of await (e.g., in a UI application), the continuation will try to resume on that same context (e.g., the UI thread). Otherwise (e.g., in a console app or library), it will typically resume on an arbitrary <strong>thread pool</strong> thread.</li>
     </ol>
     <ul>
       <li><strong>Resumption:</strong> When the awaited task completes:</li>
     </ul>
     <ol>
-      <li>If it completed successfully (RanToCompletion), the await expression evaluates to the result of the Task&lt;TResult&gt; (or void for a non-generic Task).</li>
-      <li>If it faulted (Faulted), the await expression re-throws the task's exception (unwrapping the <strong>AggregateException</strong> to its first inner exception).</li>
-      <li>If it was canceled (Canceled), the await expression re-throws an <strong>OperationCanceledException</strong>.</li>
+      <li>If it completed successfully (RanToCompletion), the await expression evaluates to the result of the <code>Task&lt;TResult&gt;</code> (or void for a non-generic Task).</li>
+      <li>If it faulted (Faulted), the await expression re-throws the task's exception (unwrapping the <code>AggregateException</code> to its first inner exception).</li>
+      <li>If it was canceled (Canceled), the await expression re-throws an <code>OperationCanceledException</code>.</li>
     </ol>
     <ul>
-      <li><strong>No Blocking:</strong> The crucial point is that await does not block the calling thread. This is the fundamental difference from Task.Wait() or Task.Result.</li>
+      <li><strong>No Blocking:</strong> The crucial point is that await does not block the calling thread. This is the fundamental difference from <code>Task.Wait()</code> or <code>Task.Result</code>.</li>
     </ul>
     <h3 id="sec-33-lec-2-async-and-await-real-world-examples">Real-World Examples</h3>
 <p>Let's explore several practical examples focusing on <strong>CPU-bound</strong> work and file I/ O within a standard console application.</p>
@@ -774,11 +774,11 @@ public class ConcurrentOperationsExample
 <p>These examples illustrate how <code>async</code> and <code>await</code> fundamentally change the way you write responsive and efficient C# applications, especially for <strong>I/O-bound</strong> operations and offloading <strong>CPU-bound</strong> computations.</p>
 
     <h2 id="sec-33-lec-3-error-handling-in-async-methods">3. Error Handling in Async Methods</h2>
-<p>Error handling in async methods is significantly simplified compared to traditional threading or even direct TPL <strong>ContinueWith</strong> chains. Thanks to the await keyword, you can use standard try-catch-finally blocks, much like you would in synchronous code. The compiler-generated <strong>state machine</strong> handles the complexities of propagating exceptions across await points. How Exceptions are Propagated:</p>
+<p>Error handling in async methods is significantly simplified compared to traditional threading or even direct TPL <strong>ContinueWith</strong> chains. Thanks to the <code>await</code> keyword, you can use standard try-catch-finally blocks, much like you would in synchronous code. The compiler-generated <strong>state machine</strong> handles the complexities of propagating exceptions across await points. How Exceptions are Propagated:</p>
     <ol>
-      <li><strong>Task Faults:</strong> When an unhandled exception occurs within a Task that is being awaited, that task's Status changes to TaskStatus.Faulted. The exception (or multiple exceptions if using <strong>Task.WhenAll</strong>) is captured within an <strong>AggregateException</strong> internally by the Task.</li>
-      <li><strong>await Unwraps:</strong> When the await expression is reached, and the awaited task has faulted, the await keyword effectively unwraps the <strong>AggregateException</strong> and re-throws the first inner exception of that AggregateException.</li>
-      <li>Standard try-catch: This re-thrown exception can then be caught by a standard try-catch block surrounding the await call.</li>
+      <li><strong>Task Faults:</strong> When an unhandled exception occurs within a Task that is being awaited, that task's Status changes to <code>TaskStatus.Faulted</code>. The exception (or multiple exceptions if using <code>Task.WhenAll</code>) is captured within an <code>AggregateException</code> internally by the Task.</li>
+      <li><strong>await Unwraps:</strong> When the await expression is reached, and the awaited task has faulted, the <code>await</code> keyword effectively unwraps the <code>AggregateException</code> and re-throws the first inner exception of that <code>AggregateException</code>.</li>
+      <li>Standard try-catch: This re-thrown exception can then be caught by a standard try-<code>catch</code> block surrounding the await call.</li>
     </ol>
     <h3 id="sec-33-lec-3-error-handling-in-async-methods-example">Example 1: Basic Error Handling with try-catch</h3>
 
@@ -869,7 +869,7 @@ public class AsyncErrorHandlingExample1
 }</code></pre>
     </div>
   
-<p>Explanation: When GetDataAsync(true) throws InvalidOperationException, the await expression captures it and re-throws it within the try block of RunBasicErrorHandling, allowing it to be caught by the appropriate catch block. The finally block executes regardless of whether an exception occurred.</p>
+<p>Explanation: When <code>GetDataAsync(true)</code> throws <code>InvalidOperationException</code>, the await expression captures it and re-throws it within the <code>try</code> block of RunBasicErrorHandling, allowing it to be caught by the appropriate <code>catch</code> block. The <code>finally</code> block executes regardless of whether an exception occurred.</p>
     <h3 id="sec-33-lec-3-error-handling-in-async-methods-example-2">Example 2: Handling Exceptions from Multiple Concurrent Tasks (Task.WhenAll)</h3>
 <p>When you await <code>Task.WhenAll(task1, task2, ...)</code>, if any of the awaited tasks fault, the composite task faults with a single <code>AggregateException</code> that contains all the exceptions from all the faulted tasks (though <code>await</code> itself re-throws the first inner exception unless you inspect <code>whenAllTask.Exception</code> directly).</p>
 
@@ -969,7 +969,7 @@ public class AsyncErrorHandlingExample2
 }</code></pre>
     </div>
   
-<p>Explanation: Even though SimulateOperationC throws an exception earlier, <strong>Task.WhenAll</strong> waits for all tasks to complete their execution (either successfully, faulted, or canceled) before propagating any exceptions. When it propagates, it aggregates all exceptions from all faulted tasks into a single <strong>AggregateException</strong>. This ensures you don't miss any errors from concurrent operations.</p>
+<p>Explanation: Even though SimulateOperationC throws an exception earlier, <code>Task.WhenAll</code> waits for all tasks to complete their execution (either successfully, faulted, or canceled) before propagating any exceptions. When it propagates, it aggregates all exceptions from all faulted tasks into a single <code>AggregateException</code>. This ensures you don't miss any errors from concurrent operations.</p>
     <h3 id="sec-33-lec-3-error-handling-in-async-methods-example-3">Example 3: Exception Handling in a Continuation Chain (with ContinueWith and await)</h3>
 <p>While <code>await</code> simplifies most chains, sometimes you explicitly use <code>ContinueWith</code> for conditional execution. Exceptions still propagate.</p>
 
@@ -1078,8 +1078,8 @@ public class AsyncErrorHandlingExample3
     <ul>
       <li>try-catch-finally works naturally: async methods integrate seamlessly with standard exception handling constructs.</li>
       <li><strong>await unwraps AggregateException:</strong> This is a crucial detail for interview questions. await simplifies error handling by re-throwing the first inner exception, making it feel like synchronous code.</li>
-      <li><strong>Task.WhenAll</strong> aggregates all errors: Be aware that Task.WhenAll will collect all exceptions from all faulted tasks into a single <strong>AggregateException</strong>.</li>
-      <li>Handle <strong>OperationCanceledException</strong> separately: If your task supports cancellation, catch OperationCanceledException specifically to differentiate between actual errors and intentional cancellations.</li>
+      <li><code>Task.WhenAll</code> aggregates all errors: Be aware that <code>Task.WhenAll</code> will collect all exceptions from all faulted tasks into a single <code>AggregateException</code>.</li>
+      <li>Handle <code>OperationCanceledException</code> separately: If your task supports cancellation, catch <code>OperationCanceledException</code> specifically to differentiate between actual errors and intentional cancellations.</li>
       <li><strong>Unobserved exceptions (recap):</strong> In .NET Framework, an <strong>unobserved task exception</strong> (where Exception property is never accessed and Wait/await is never called) would by default terminate the process. In .NET Core/.NET 5+, they are logged but do not crash the process. Nonetheless, always observe exceptions. Understanding how exceptions flow through async/await patterns is essential for writing robust asynchronous code.</li>
     </ul>
 
@@ -1087,10 +1087,10 @@ public class AsyncErrorHandlingExample3
 <p>Debugging asynchronous code can sometimes be more challenging than debugging synchronous code due to the non-linear flow of execution, potential <strong>thread hopping</strong>, and the implicit <strong>state machine</strong> generated by the compiler. However, Visual Studio and the .NET runtime provide excellent tools to make this process manageable. Challenges in Debugging Async Code:</p>
     <ul>
       <li>Non-Linear Execution: await statements cause methods to yield control. The execution doesn't necessarily flow from one line to the next in a sequential, blocking manner.</li>
-      <li><strong>Thread Hopping:</strong> The code before an await might run on one thread, and the code after the await might resume on a different thread (especially if ConfigureAwait(false) is used or no <strong>SynchronizationContext</strong> is captured).</li>
+      <li><strong>Thread Hopping:</strong> The code before an await might run on one thread, and the code after the await might resume on a different thread (especially if <code>ConfigureAwait(false)</code> is used or no <code>SynchronizationContext</code> is captured).</li>
       <li><strong>Call Stack Complexity:</strong> The call stack might not immediately reveal the full logical flow of your <strong>asynchronous operations</strong> because intermediate frames are removed when await yields.</li>
       <li><strong>Timing Issues/Race Conditions:</strong> As with any concurrent code, <strong>race conditions</strong> and <strong>deadlocks</strong> can arise, which are notoriously difficult to debug due to their non-deterministic nature.</li>
-      <li><strong>Exception Propagation:</strong> While try-catch simplifies handling, understanding when and where an <strong>AggregateException</strong> is unwrapped can still require careful attention. Visual Studio Debugging Features for Async: Visual Studio (especially 2017 and later) offers powerful features that greatly assist in debugging async methods:</li>
+      <li><strong>Exception Propagation:</strong> While try-catch simplifies handling, understanding when and where an <code>AggregateException</code> is unwrapped can still require careful attention. Visual Studio Debugging Features for Async: Visual Studio (especially 2017 and later) offers powerful features that greatly assist in debugging async methods:</li>
     </ul>
     <ol>
       <li><strong>Tasks Window</strong> (Debug &gt; Windows &gt; Tasks):</li>
@@ -1099,10 +1099,10 @@ public class AsyncErrorHandlingExample3
       <li><strong>Purpose:</strong> This is arguably the most important tool for debugging asynchronous code. It provides a real-time view of all active Task objects in your application.</li>
       <li>Information Displayed:</li>
       <li><strong>ID:</strong> The unique ID of the Task.</li>
-      <li><strong>Status:</strong> The current TaskStatus (e.g., Running, WaitingForActivation, RanToCompletion, Faulted, Canceled). This is incredibly useful for understanding why a task isn't progressing.</li>
+      <li><strong>Status:</strong> The current <code>TaskStatus</code> (e.g., Running, WaitingForActivation, RanToCompletion, Faulted, Canceled). This is incredibly useful for understanding why a task isn't progressing.</li>
       <li><strong>Location:</strong> The method and line number where the task is currently executing or where it's waiting for an await to complete.</li>
-      <li><strong>Name:</strong> If you provide a name for your tasks (e.g., via Task.Factory.StartNew or by casting an Action to a Func and providing a name), it will appear here.</li>
-      <li><strong>Parent:</strong> If the task has a parent (e.g., if created with TaskCreationOptions.AttachedToParent).</li>
+      <li><strong>Name:</strong> If you provide a name for your tasks (e.g., via <code>Task.Factory.StartNew</code> or by casting an Action to a Func and providing a name), it will appear here.</li>
+      <li><strong>Parent:</strong> If the task has a parent (e.g., if created with <code>TaskCreationOptions.AttachedToParent</code>).</li>
       <li><strong>Thread:</strong> The ID of the thread currently executing the task (if Running).</li>
       <li><strong>Actions:</strong> You can right-click on tasks to:</li>
       <li><strong>Go to Code:</strong> Jump directly to the task's current execution point.</li>
@@ -1135,10 +1135,10 @@ public class AsyncErrorHandlingExample3
       <li><strong>Example:</strong> If myTask is a Task, type myTask.Status or myTask.Exception in the Immediate Window.</li>
     </ul>
     <ol>
-      <li>Thread.CurrentThread.ManagedThreadId:</li>
+      <li><code>Thread.CurrentThread.ManagedThreadId</code>:</li>
     </ol>
     <ul>
-      <li>Sprinkle Console.WriteLine($&quot;Current Thread ID: {Thread.CurrentThread.ManagedThreadId}&quot;); throughout your async methods. This helps you observe <strong>thread hopping</strong>, which is normal and expected behavior for <strong>asynchronous operations</strong>, particularly <strong>I/O-bound</strong> ones. This can help confirm that await is indeed releasing the thread.</li>
+      <li>Sprinkle <code>Console.WriteLine</code>($&quot;Current Thread ID: {<code>Thread.CurrentThread.ManagedThreadId</code>}&quot;); throughout your async methods. This helps you observe <strong>thread hopping</strong>, which is normal and expected behavior for <strong>asynchronous operations</strong>, particularly <strong>I/O-bound</strong> ones. This can help confirm that await is indeed releasing the thread.</li>
     </ul>
     <h3 id="sec-33-lec-4-debugging-async-methods-example">Example: Debugging Scenario</h3>
 <p>Let's use an example where we intentionally introduce a delay and an error to demonstrate debugging.</p>
@@ -1235,8 +1235,8 @@ public class DebuggingAsyncExample
       <li>Set Breakpoints:</li>
     </ol>
     <ul>
-      <li>Set a breakpoint at await <strong>Task.WhenAll</strong>(task1, task2);.</li>
-      <li>Set breakpoints inside SimulateLongRunningOperation at await Task.Delay(2000); and throw new FileNotFoundException(...).</li>
+      <li>Set a breakpoint at await <code>Task.WhenAll</code>(task1, task2);.</li>
+      <li>Set breakpoints inside SimulateLongRunningOperation at await <code>Task.Delay(2000)</code>; and throw new <code>FileNotFoundException(...)</code>.</li>
     </ul>
     <ol>
       <li><strong>Start Debugging:</strong> Run the application in debug mode (F5).</li>
@@ -1260,21 +1260,21 @@ public class DebuggingAsyncExample
     </div>
   
     <ul>
-      <li>When you step to await <strong>Task.WhenAll</strong>(task1, task2);, the RunDebuggingScenario method will suspend, and the Main thread will be released.</li>
-      <li>Eventually, execution will hit the throw new FileNotFoundException in SimulateLongRunningOperation(2, true).</li>
-      <li>After the exception, execution will jump back to the catch (<strong>AggregateException</strong> ex) block in RunDebuggingScenario.</li>
+      <li>When you step to await <code>Task.WhenAll</code>(task1, task2);, the RunDebuggingScenario method will suspend, and the Main thread will be released.</li>
+      <li>Eventually, execution will hit the throw new <code>FileNotFoundException</code> in <code>SimulateLongRunningOperation(2, true)</code>.</li>
+      <li>After the exception, execution will jump back to the catch (<code>AggregateException</code> ex) block in RunDebuggingScenario.</li>
     </ul>
     <ol>
       <li>Use Debugging Windows:</li>
     </ol>
     <ul>
-      <li><strong>Tasks Window:</strong> Open it (Debug &gt; Windows &gt; Tasks). You'll see task1 and task2 listed. Observe their Status changing (e.g., WaitingForActivation -&gt; Running -&gt; WaitingForChildrenToComplete (for internal Task.Delay) -&gt; RanToCompletion for task1, Faulted for task2). You can click &quot;Go to Code&quot; to see where they are paused or executing.</li>
+      <li><strong>Tasks Window:</strong> Open it (Debug &gt; Windows &gt; Tasks). You'll see task1 and task2 listed. Observe their Status changing (e.g., WaitingForActivation -&gt; Running -&gt; WaitingForChildrenToComplete (for internal <code>Task.Delay</code>) -&gt; RanToCompletion for task1, Faulted for task2). You can click &quot;Go to Code&quot; to see where they are paused or executing.</li>
       <li><strong>Parallel Stacks Window:</strong> Open it (Debug &gt; Windows &gt; Parallel Stacks). You'll see multiple threads. Expand the logical call stacks for SimulateLongRunningOperation methods. Even after await, you can see the logical caller that awaited it.</li>
       <li><strong>Watch Window:</strong> Add task1.Status, task2.Status, task2.Exception to inspect their properties. Tips for Effective Async Debugging:</li>
-      <li><strong>Understand SynchronizationContext:</strong> Be aware that await (by default) attempts to resume on the original <strong>SynchronizationContext</strong>. If you see unexpected thread changes, this might be a factor.</li>
-      <li><strong>Use ConfigureAwait(false) wisely:</strong> For library code where you don't care about the original <strong>SynchronizationContext</strong>, using ConfigureAwait(false) can avoid potential <strong>deadlocks</strong> and improve performance by not trying to marshal back. However, never use it in UI event handlers if you need to update the UI after the await.</li>
+      <li><strong>Understand SynchronizationContext:</strong> Be aware that await (by default) attempts to resume on the original <code>SynchronizationContext</code>. If you see unexpected thread changes, this might be a factor.</li>
+      <li><strong>Use ConfigureAwait(false) wisely:</strong> For library code where you don't care about the original <code>SynchronizationContext</code>, using <code>ConfigureAwait(false)</code> can avoid potential <strong>deadlocks</strong> and improve performance by not trying to marshal back. However, never use it in UI event handlers if you need to update the UI after the await.</li>
       <li><strong>Avoid async void:</strong> As discussed, <strong>async void</strong> makes debugging very difficult because exceptions don't propagate easily to the caller, and you can't await their completion.</li>
-      <li><strong>Descriptive Task Names:</strong> If using Task.Factory.StartNew, give your tasks meaningful names for easier identification in the Tasks window.</li>
+      <li><strong>Descriptive Task Names:</strong> If using <code>Task.Factory.StartNew</code>, give your tasks meaningful names for easier identification in the Tasks window.</li>
       <li><strong>Timeouts and Cancellation:</strong> Implement robust timeouts and cancellation mechanisms to prevent operations from running indefinitely, which can also complicate debugging. Debugging async code requires a shift in mindset from purely linear execution, but with the right tools and understanding, it becomes a much more manageable process.</li>
     </ul>
 
@@ -1311,9 +1311,9 @@ public class DebuggingAsyncExample
       </div>
       <div class="callout-content">
         <ul>
-      <li>The async keyword simply marks a method that can contain await expressions. It tells the compiler to transform the method into a <strong>state machine</strong>.</li>
-      <li>The await keyword is the &quot;<strong>non-blocking</strong> pause&quot; point. When await is encountered, if the awaited operation (a Task) is not yet complete, the async method yields control to its caller, and the thread is freed. It does not create a new thread.</li>
-      <li><strong>Critical Concept:</strong> <strong>Asynchronous programming</strong> is about non- blocking operations, not necessarily parallel execution. Parallelism (multiple things at once) can be achieved within asynchronous programming (e.g., <strong>Task.WhenAll</strong>), but the core benefit of async/ await for <strong>I/O-bound</strong> work is thread liberation.</li>
+      <li>The <code>async</code> keyword simply marks a method that can contain await expressions. It tells the compiler to transform the method into a <strong>state machine</strong>.</li>
+      <li>The <code>await</code> keyword is the &quot;<strong>non-blocking</strong> pause&quot; point. When await is encountered, if the awaited operation (a Task) is not yet complete, the async method yields control to its caller, and the thread is freed. It does not create a new thread.</li>
+      <li><strong>Critical Concept:</strong> <strong>Asynchronous programming</strong> is about non- blocking operations, not necessarily parallel execution. Parallelism (multiple things at once) can be achieved within asynchronous programming (e.g., <code>Task.WhenAll</code>), but the core benefit of async/ await for <strong>I/O-bound</strong> work is thread liberation.</li>
     </ul>
 
       </div>
@@ -1330,15 +1330,15 @@ public class DebuggingAsyncExample
       </div>
       <div class="callout-content">
         <ul>
-      <li><strong>Most commonly:</strong> Task (for void-like operations) or Task&lt;TResult&gt; (for operations returning a value).</li>
+      <li><strong>Most commonly:</strong> Task (for void-like operations) or <code>Task&lt;TResult&gt;</code> (for operations returning a value).</li>
       <li><strong>Rarely:</strong> void (only for top-level event handlers where the caller doesn't need to await completion). Avoid <strong>async void</strong> in general library code due to difficult exception handling and unawaitability.</li>
-      <li><strong>Sometimes:</strong> <strong>ValueTask</strong> or ValueTask&lt;TResult&gt; for performance- critical scenarios where allocations need to be minimized, especially if the operation often completes synchronously.</li>
+      <li><strong>Sometimes:</strong> <strong>ValueTask</strong> or <code>ValueTask&lt;TResult&gt;</code> for performance- critical scenarios where allocations need to be minimized, especially if the operation often completes synchronously.</li>
     </ul>
 
       </div>
     </div>
       <ol>
-      <li><strong>Task.Run</strong> for <strong>CPU-Bound</strong> Work:</li>
+      <li><code>Task.Run</code> for <strong>CPU-Bound</strong> Work:</li>
     </ol>
 
     <div class="callout callout-tip">
@@ -1349,8 +1349,8 @@ public class DebuggingAsyncExample
       </div>
       <div class="callout-content">
         <ul>
-      <li>If you have a synchronous, CPU-intensive operation that would block the current thread (e.g., UI thread), use <strong>Task.Run</strong>(() =&gt; YourCpuIntensiveMethod()) to offload it to a <strong>thread pool</strong> thread.</li>
-      <li>Then, await the Task returned by <strong>Task.Run</strong> to get its result without blocking the calling async method.</li>
+      <li>If you have a synchronous, CPU-intensive operation that would block the current thread (e.g., UI thread), use <code>Task.Run</code>(() =&gt; <code>YourCpuIntensiveMethod()</code>) to offload it to a <strong>thread pool</strong> thread.</li>
+      <li>Then, await the Task returned by <code>Task.Run</code> to get its result without blocking the calling async method.</li>
     </ul>
 
       </div>
@@ -1367,8 +1367,8 @@ public class DebuggingAsyncExample
       </div>
       <div class="callout-content">
         <ul>
-      <li>For operations that primarily involve waiting for external resources (network, disk, database), use the Async versions of methods (e.g., HttpClient.GetAsync, File.ReadAllTextAsync, SqlCommand.ExecuteReaderAsync).</li>
-      <li>When you await these methods, the thread is released back to the <strong>thread pool</strong> (or <strong>SynchronizationContext</strong>) and is not consumed while the I/O operation is in progress. This is the primary driver of <strong>scalability</strong>.</li>
+      <li>For operations that primarily involve waiting for external resources (network, disk, database), use the Async versions of methods (e.g., HttpClient.GetAsync, <code>File.ReadAllTextAsync</code>, SqlCommand.ExecuteReaderAsync).</li>
+      <li>When you await these methods, the thread is released back to the <strong>thread pool</strong> (or <code>SynchronizationContext</code>) and is not consumed while the I/O operation is in progress. This is the primary driver of <strong>scalability</strong>.</li>
     </ul>
 
       </div>
@@ -1386,7 +1386,7 @@ public class DebuggingAsyncExample
       <div class="callout-content">
         <ul>
       <li>Exception handling in async methods behaves much like synchronous code.</li>
-      <li>When an awaited Task faults, the await expression re-throws the first inner exception of the <strong>AggregateException</strong> (the wrapper Task uses).</li>
+      <li>When an awaited Task faults, the await expression re-throws the first inner exception of the <code>AggregateException</code> (the wrapper Task uses).</li>
       <li>For multiple concurrent tasks awaited with <code>Task.WhenAll</code>, the <code>catch</code> block can inspect a single <code>AggregateException</code> containing all exceptions from all faulted tasks.</li>
     </ul>
 
@@ -1405,15 +1405,15 @@ public class DebuggingAsyncExample
       </div>
       <div class="callout-content">
         <ul>
-      <li><strong>Asynchronous operations</strong> using Tasks support <strong>cooperative cancellation</strong> via <strong>CancellationTokenSource</strong> and <strong>CancellationToken</strong>.</li>
-      <li>Your async method must periodically check cancellationToken.IsCancellationRequested or call cancellationToken.ThrowIfCancellationRequested() to respond to cancellation.</li>
-      <li>When an async method is canceled this way, awaiting it will throw an <strong>OperationCanceledException</strong>.</li>
+      <li><strong>Asynchronous operations</strong> using Tasks support <strong>cooperative cancellation</strong> via <code>CancellationTokenSource</code> and <code>CancellationToken</code>.</li>
+      <li>Your async method must periodically check cancellationToken.IsCancellationRequested or call cancellationToken.<code>ThrowIfCancellationRequested()</code> to respond to cancellation.</li>
+      <li>When an async method is canceled this way, awaiting it will throw an <code>OperationCanceledException</code>.</li>
     </ul>
 
       </div>
     </div>
       <ol>
-      <li><strong>SynchronizationContext</strong> and ConfigureAwait(false):</li>
+      <li><code>SynchronizationContext</code> and <code>ConfigureAwait(false)</code>:</li>
     </ol>
 
     <div class="callout callout-tip">
@@ -1424,9 +1424,9 @@ public class DebuggingAsyncExample
       </div>
       <div class="callout-content">
         <ul>
-      <li>By default, when an async method awaits a Task and a <strong>SynchronizationContext</strong> is present (e.g., UI thread, ASP.NET Core request context), the continuation (the code after await) will attempt to resume on that same context. This is crucial for UI updates.</li>
-      <li><strong>ConfigureAwait(false):</strong> When used (e.g., await someTask.ConfigureAwait(false)), it tells the runtime not to attempt to marshal the continuation back to the original <strong>SynchronizationContext</strong>.</li>
-      <li><strong>When to use ConfigureAwait(false):</strong> In general-purpose libraries, where you don't care about the UI context, ConfigureAwait(false) can slightly improve performance by avoiding context switching and can help prevent <strong>deadlocks</strong> in certain scenarios (e.g., if a calling synchronous method blocks on the async method, and the async method tries to resume on the blocked thread).</li>
+      <li>By default, when an async method awaits a Task and a <code>SynchronizationContext</code> is present (e.g., UI thread, ASP.NET Core request context), the continuation (the code after await) will attempt to resume on that same context. This is crucial for UI updates.</li>
+      <li><strong>ConfigureAwait(false):</strong> When used (e.g., await someTask.<code>ConfigureAwait(false)</code>), it tells the runtime not to attempt to marshal the continuation back to the original <code>SynchronizationContext</code>.</li>
+      <li><strong>When to use ConfigureAwait(false):</strong> In general-purpose libraries, where you don't care about the UI context, <code>ConfigureAwait(false)</code> can slightly improve performance by avoiding context switching and can help prevent <strong>deadlocks</strong> in certain scenarios (e.g., if a calling synchronous method blocks on the async method, and the async method tries to resume on the blocked thread).</li>
       <li><strong>When NOT to use ConfigureAwait(false):</strong> In UI event handlers or anywhere you need to interact with UI elements after an await (as the continuation might run on a different thread, causing cross- thread access exceptions).</li>
     </ul>
 
@@ -1446,7 +1446,7 @@ public class DebuggingAsyncExample
         <ul>
       <li>Visual Studio's <strong>Tasks Window</strong> (Debug &gt; Windows &gt; Tasks) provides a crucial real-time overview of all active tasks, their status, and logical call stacks.</li>
       <li>The <strong>Parallel Stacks Window</strong> (Debug &gt; Windows &gt; Parallel Stacks) helps visualize the call stack across await boundaries.</li>
-      <li>Understanding thread IDs (Thread.CurrentThread.ManagedThreadId) can help follow execution flow.</li>
+      <li>Understanding thread IDs (<code>Thread.CurrentThread.ManagedThreadId</code>) can help follow execution flow.</li>
     </ul>
 
       </div>
@@ -1463,8 +1463,8 @@ public class DebuggingAsyncExample
       </div>
       <div class="callout-content">
         <ul>
-      <li>&quot;<strong>Sync over Async</strong>&quot; (Bad): Calling task.Wait() or task.Result from a synchronous method (e.g., Main method) that is part of an asynchronous call chain can lead to <strong>deadlocks</strong>, especially in UI or ASP.NET contexts.</li>
-      <li>&quot;<strong>Async over Sync</strong>&quot; (Bad): Wrapping synchronous I/O operations in <strong>Task.Run</strong> (e.g., Task.Run(() =&gt; File.ReadAllText(&quot;file.txt&quot;))). While it offloads, it still blocks a <strong>thread pool</strong> thread, negating the true <strong>scalability</strong> benefit of async I/O. Only do this if no Async equivalent exists for an I/O operation. By internalizing these points, you will be well-equipped to discuss, implement, and debug asynchronous patterns effectively in C#.</li>
+      <li>&quot;<strong>Sync over Async</strong>&quot; (Bad): Calling task.<code>Wait()</code> or task.Result from a synchronous method (e.g., Main method) that is part of an asynchronous call chain can lead to <strong>deadlocks</strong>, especially in UI or ASP.NET contexts.</li>
+      <li>&quot;<strong>Async over Sync</strong>&quot; (Bad): Wrapping synchronous I/O operations in <code>Task.Run</code> (e.g., <code>Task.Run</code>(() =&gt; <code>File.ReadAllText(&quot;file.txt&quot;)</code>)). While it offloads, it still blocks a <strong>thread pool</strong> thread, negating the true <strong>scalability</strong> benefit of async I/O. Only do this if no Async equivalent exists for an I/O operation. By internalizing these points, you will be well-equipped to discuss, implement, and debug asynchronous patterns effectively in C#.</li>
     </ul>
 
       </div>

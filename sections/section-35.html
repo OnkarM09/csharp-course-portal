@@ -503,7 +503,7 @@ public class NewUser(string name, int age)
       <li><strong>Parameter Scope:</strong> Parameters declared in the <strong>primary constructor</strong> are in scope throughout the entire class body, including:</li>
     </ol>
     <ul>
-      <li>Property initializers ({ get; } = name;)</li>
+      <li>Property initializers (<code>{ get; }</code> = name;)</li>
       <li>Method bodies</li>
       <li>Nested types</li>
       <li>Other constructors (via this(...) calls)</li>
@@ -1072,7 +1072,7 @@ using ActionList = System.Collections.Generic.List&lt;System.Action&lt;int&gt;&g
       <li><strong>Tuple types:</strong> Named or unnamed tuples (e.g., (int, string), (string Name, int Age)).</li>
       <li><strong>Array types:</strong> Single-dimensional, multi-dimensional, or jagged arrays (e.g., string[], int[,], byte[][]).</li>
       <li><strong>Pointer types:</strong> (in <strong>unsafe contexts</strong>) (e.g., int*, void*).</li>
-      <li><strong>Predefined types with complex generics:</strong> (e.g., List&lt;Dictionary&lt;string, int&gt;&gt;).</li>
+      <li><strong>Predefined types with complex generics:</strong> (e.g., List&lt;<code>Dictionary&lt;string, int&gt;</code>&gt;).</li>
       <li>Any combination of the above.</li>
       <li><strong>Declaration Location:</strong> using alias directives must be placed at the top of a file, before any namespace or type declarations.</li>
       <li><strong>Scope of Alias:</strong> The alias is only valid within the file where it is declared.</li>
@@ -1257,7 +1257,7 @@ public unsafe class UnsafeOperations
       <div class="callout-content">
         <ul>
       <li><strong>Purpose:</strong> Provides a concise syntax for declaring constructor parameters directly in a class definition.</li>
-      <li><strong>Syntax:</strong> public class MyClass(string param1, int param2) { /* ... */ }</li>
+      <li><strong>Syntax:</strong> public class <code>MyClass(string param1, int param2)</code> { /* ... */ }</li>
       <li><strong>Key Behavior:</strong> Parameters are in scope throughout the entire class body (properties, methods, other constructors). They do not automatically create public properties; you must explicitly define and initialize properties/fields. <strong>Secondary constructors</strong> must chain to the <strong>primary constructor</strong> using this(...).</li>
       <li><strong>Remember:</strong> Reduces boilerplate, promotes immutability, and aligns class syntax with records, but be mindful that properties are not automatically generated.</li>
     </ul>

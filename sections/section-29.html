@@ -456,7 +456,7 @@
 <p>An exception is an error condition or an unexpected event that occurs during the execution of a program, disrupting its normal, top-to-bottom flow. These are not <strong>syntax errors</strong> that the compiler can catch before you run the code; they are run-time errors. Examples include trying to divide by zero, accessing a file that doesn't exist, or connecting to a database that is offline.</p>
 <p><strong>Exception handling</strong> is the process of responding to these run-time errors in a structured and controlled way. Without it, any exception would immediately terminate your application, resulting in a crash, a poor user experience, and potential data corruption. A robust exception handling strategy allows you to gracefully manage errors, log them for debugging, inform the user of the problem, and allow the application to continue running if possible.</p>
     <h3 id="sec-29-lec-2-intro-to-exception-handling-how-it-works">How It Works</h3>
-<p><strong>The Exception Object:</strong> When an error occurs, the .NET runtime creates an <strong>exception object</strong> that contains detailed information about the error, such as its type (e.g., FileNotFoundException), a descriptive message, and a <strong>stack trace</strong> indicating where in the code the error happened. The runtime then &quot;throws&quot; this object, halting the current execution path and looking for a compatible error handler to &quot;catch&quot; it.</p>
+<p><strong>The Exception Object:</strong> When an error occurs, the .NET runtime creates an <strong>exception object</strong> that contains detailed information about the error, such as its type (e.g., <code>FileNotFoundException</code>), a descriptive message, and a <strong>stack trace</strong> indicating where in the code the error happened. The runtime then &quot;throws&quot; this object, halting the current execution path and looking for a compatible error handler to &quot;catch&quot; it.</p>
 
     <h2 id="sec-29-lec-3-try-catch-finally">Lecture 2: Try-Catch-Finally</h2>
     <h3 id="sec-29-lec-3-try-catch-finally-introduction">Introduction</h3>
@@ -543,10 +543,10 @@ else
 
     <h2 id="sec-29-lec-5-indexoutofrangeexception">Lecture 4: IndexOutOfRangeException</h2>
     <h3 id="sec-29-lec-5-indexoutofrangeexception-introduction">Introduction</h3>
-<p>An <strong>IndexOutOfRangeException</strong> is the exception thrown when you attempt to access an element of an array or a list using an index that is outside its valid bounds. Common Cause This is almost always a <strong>logic error</strong> in your code, often called an &quot;<strong>off-by-one</strong>&quot; error.</p>
+<p>An <code>IndexOutOfRangeException</code> is the exception thrown when you attempt to access an element of an array or a list using an index that is outside its valid bounds. Common Cause This is almost always a <strong>logic error</strong> in your code, often called an &quot;<strong>off-by-one</strong>&quot; error.</p>
     <ul>
       <li>The valid indices for an array of Length N are 0 through N-1.</li>
-      <li>A common mistake is using &lt;= in a for loop condition: for (int i = 0; i &lt;= myArray.Length; i++). When i becomes equal to myArray.Length, this will throw the exception. The condition should be i &lt; myArray.Length. How to Handle It: Fix the Bug You should never catch an <strong>IndexOutOfRangeException</strong>. Catching it would be like putting a bandage on a deep wound without treating the cause. The presence of this exception indicates a flaw in your program's logic that needs to be found and fixed.</li>
+      <li>A common mistake is using &lt;= in a for loop condition: for (int i = 0; i &lt;= myArray.Length; i++). When i becomes equal to myArray.Length, this will throw the exception. The condition should be i &lt; myArray.Length. How to Handle It: Fix the Bug You should never catch an <code>IndexOutOfRangeException</code>. Catching it would be like putting a bandage on a deep wound without treating the cause. The presence of this exception indicates a flaw in your program's logic that needs to be found and fixed.</li>
     </ul>
     <h3 id="sec-29-lec-5-indexoutofrangeexception-example">Example</h3>
 
@@ -574,10 +574,10 @@ catch (IndexOutOfRangeException ex)
 
     <h2 id="sec-29-lec-6-nullreferenceexception">Lecture 5: NullReferenceException</h2>
     <h3 id="sec-29-lec-6-nullreferenceexception-introduction">Introduction</h3>
-<p>This is one of the most common exceptions in C# and programming in general. A <strong>NullReferenceException</strong> occurs at run-time when you try to access a member (like a method, property, or field) on a variable that is currently null. Common Cause It's caused by trying to dereference a &quot;<strong>null pointer</strong>&quot;—that is, following a reference that doesn't point to any object in memory.</p>
+<p>This is one of the most common exceptions in C# and programming in general. A <code>NullReferenceException</code> occurs at run-time when you try to access a member (like a method, property, or field) on a variable that is currently null. Common Cause It's caused by trying to dereference a &quot;<strong>null pointer</strong>&quot;—that is, following a reference that doesn't point to any object in memory.</p>
     <ul>
-      <li>Forgetting to initialize a reference type variable before using it (new MyClass()).</li>
-      <li>A method that was expected to return an object instead returned null, and the calling code did not check for it. How to Handle It: Prevent It Like <strong>IndexOutOfRangeException</strong>, this usually indicates a <strong>logic error</strong>. You should not catch this exception. The best practice is to prevent it by writing <strong>defensive code</strong>:</li>
+      <li>Forgetting to initialize a reference type variable before using it (new <code>MyClass()</code>).</li>
+      <li>A method that was expected to return an object instead returned null, and the calling code did not check for it. How to Handle It: Prevent It Like <code>IndexOutOfRangeException</code>, this usually indicates a <strong>logic error</strong>. You should not catch this exception. The best practice is to prevent it by writing <strong>defensive code</strong>:</li>
       <li>Always check for null before using an object that might be null.</li>
       <li>Use the <strong>null-conditional operator</strong> (?.) and null coalescing operator (??) to handle potential nulls safely and concisely.</li>
     </ul>
@@ -611,7 +611,7 @@ catch (NullReferenceException ex)
     <h3 id="sec-29-lec-7-overflowexception-introduction">Introduction</h3>
 <p>An <code>OverflowException</code> is the error that occurs when an arithmetic operation produces a result that is outside the allowable range of the destination data type. For example, the <code>int</code> data type has a maximum value of <code>2,147,483,647</code>. If you try to add <code>1</code> to a variable holding this value, you will cause an overflow.</p>
     <h3 id="sec-29-lec-7-overflowexception-how-it-works">How It Works: checked and unchecked Contexts</h3>
-<p>This is a critical interview topic. By default, for performance reasons, integer arithmetic in C# is <strong>unchecked</strong>. This means if an overflow occurs, the value will simply &quot;wrap around&quot; (becoming a large negative number in the case of <code>int.MaxValue + 1</code>) silently, without throwing an exception. To enable overflow checking, you must explicitly create a <code>checked</code> context.</p>
+<p>This is a critical interview topic. By default, for performance reasons, integer arithmetic in C# is <code>unchecked</code>. This means if an overflow occurs, the value will simply &quot;wrap around&quot; (becoming a large negative number in the case of <code>int.MaxValue + 1</code>) silently, without throwing an exception. To enable overflow checking, you must explicitly create a <code>checked</code> context.</p>
     <ul>
       <li><strong>The checked keyword:</strong> You can wrap a block of code in checked { ... }. If an overflow occurs inside this block, an <strong>OverflowException</strong> will be thrown.</li>
       <li><strong>Compiler Flag:</strong> You can also enable overflow checking for an entire project in the project's build settings.</li>
@@ -693,8 +693,8 @@ Console.WriteLine($&quot;Correct conversion: {myCorrectLong}&quot;);</code></pre
 <p>This is a more general exception that is thrown when a method call is invalid or inappropriate given the object's current state. The operation itself is valid, but the object is not in a condition to perform it successfully. Common Causes from the .NET Framework</p>
     <ul>
       <li>Trying to call .Value on a nullable type when its .HasValue property is false.</li>
-      <li>Trying to call Pop() or Peek() on an empty Stack.</li>
-      <li>Trying to call Dequeue() or Peek() on an empty Queue.</li>
+      <li>Trying to call <code>Pop()</code> or <code>Peek()</code> on an empty Stack.</li>
+      <li>Trying to call <code>Dequeue()</code> or <code>Peek()</code> on an empty Queue.</li>
       <li>Trying to read from a database connection that has been closed. How to Handle It This almost always indicates a <strong>logic error</strong>. The solution is to check the object's state before calling the method. You shouldn't catch this exception; you should prevent it.</li>
     </ul>
     <h3 id="sec-29-lec-9-invalidoperationexception-example">Example</h3>
@@ -732,11 +732,11 @@ else
 
     <h2 id="sec-29-lec-10-argumentnullexception">Lecture 9: ArgumentNullException</h2>
     <h3 id="sec-29-lec-10-argumentnullexception-introduction">Introduction</h3>
-<p><strong>ArgumentNullException</strong> is a specific type of argument exception that should be thrown by a method when one of its parameters is null, but the method requires a non-null value to function correctly.</p>
+<p><code>ArgumentNullException</code> is a specific type of argument exception that should be thrown by a method when one of its parameters is null, but the method requires a non-null value to function correctly.</p>
     <h3 id="sec-29-lec-10-argumentnullexception-how-it-works">How It Works</h3>
-<p>It is a subclass of <strong>ArgumentException</strong>. Its purpose is to provide a very clear error message indicating which parameter was null, which is extremely helpful for debugging.</p>
+<p>It is a subclass of <code>ArgumentException</code>. Its purpose is to provide a very clear error message indicating which parameter was null, which is extremely helpful for debugging.</p>
     <h3 id="sec-29-lec-10-argumentnullexception-when-to-use-it">When to Use It: (Best Practice)</h3>
-<p>As a developer writing a method that will be used by others, you should perform <strong>guard clause</strong> checks at the very beginning of your method. If a critical parameter is null, you should immediately throw new <strong>ArgumentNullException</strong>() to <strong>fail fast</strong> and provide a clear error. Using nameof: It is a best practice to use the nameof operator to specify the parameter name.</p>
+<p>As a developer writing a method that will be used by others, you should perform <strong>guard clause</strong> checks at the very beginning of your method. If a critical parameter is null, you should immediately throw new <code>ArgumentNullException</code>() to <strong>fail fast</strong> and provide a clear error. Using nameof: It is a best practice to use the nameof operator to specify the parameter name.</p>
 <p>This avoids using &quot;<strong>magic strings</strong>&quot; and ensures that if you rename the parameter later, the error message will update automatically.</p>
     <h3 id="sec-29-lec-10-argumentnullexception-example">Example</h3>
 
@@ -804,16 +804,16 @@ catch (FormatException ex) // 'ex' holds the original error.
 }</code></pre>
     </div>
   
-<p>When you inspect the ApplicationException, its <strong>InnerException</strong> property will contain the original FormatException, complete with its own message and <strong>stack trace</strong>.</p>
+<p>When you inspect the ApplicationException, its <strong>InnerException</strong> property will contain the original <code>FormatException</code>, complete with its own message and <strong>stack trace</strong>.</p>
 
     <h2 id="sec-29-lec-12-argumentoutofrangeexception">Lecture 11: ArgumentOutOfRangeException</h2>
     <h3 id="sec-29-lec-12-argumentoutofrangeexception-introduction">Introduction</h3>
-<p><strong>ArgumentOutOfRangeException</strong> is the exception that should be thrown when the value of an argument is outside the allowable range of values for a method's parameter. Common Causes</p>
+<p><code>ArgumentOutOfRangeException</code> is the exception that should be thrown when the value of an argument is outside the allowable range of values for a method's parameter. Common Causes</p>
     <ul>
-      <li>Passing a negative number to a method that only accepts non-negative numbers (e.g., Take(-5) from a list).</li>
-      <li>Passing an index to a Substring method that is larger than the length of the string. <strong>ArgumentNullException</strong> vs. ArgumentOutOfRangeException This is a key distinction.</li>
-      <li>Use <strong>ArgumentNullException</strong> when the argument reference itself is null.</li>
-      <li>Use <strong>ArgumentOutOfRangeException</strong> when the argument is not null, but its value is invalid.</li>
+      <li>Passing a negative number to a method that only accepts non-negative numbers (e.g., <code>Take(-5)</code> from a list).</li>
+      <li>Passing an index to a Substring method that is larger than the length of the string. <code>ArgumentNullException</code> vs. <code>ArgumentOutOfRangeException</code> This is a key distinction.</li>
+      <li>Use <code>ArgumentNullException</code> when the argument reference itself is null.</li>
+      <li>Use <code>ArgumentOutOfRangeException</code> when the argument is not null, but its value is invalid.</li>
     </ul>
     <h3 id="sec-29-lec-12-argumentoutofrangeexception-example">Example</h3>
 
@@ -841,9 +841,9 @@ catch (FormatException ex) // 'ex' holds the original error.
 
     <h2 id="sec-29-lec-13-argumentexception">Lecture 12: ArgumentException</h2>
     <h3 id="sec-29-lec-13-argumentexception-introduction">Introduction</h3>
-<p><strong>ArgumentException</strong> is the base class for all argument-related exceptions. You should throw this exception when an argument to a method is invalid, but none of the more specific exceptions (ArgumentNullException, ArgumentOutOfRangeException) are appropriate.</p>
+<p><code>ArgumentException</code> is the base class for all argument-related exceptions. You should throw this exception when an argument to a method is invalid, but none of the more specific exceptions (<code>ArgumentNullException</code>, <code>ArgumentOutOfRangeException</code>) are appropriate.</p>
     <h3 id="sec-29-lec-13-argumentexception-when-to-use-it">When to Use It</h3>
-<p>It's a general-purpose &quot;invalid argument&quot; error. A common use case is when a string parameter is required but an empty string is passed. It's not null (<strong>ArgumentNullException</strong>), and it's not out of a numeric range (ArgumentOutOfRangeException), so the general ArgumentException is the best fit.</p>
+<p>It's a general-purpose &quot;invalid argument&quot; error. A common use case is when a string parameter is required but an empty string is passed. It's not null (<code>ArgumentNullException</code>), and it's not out of a numeric range (<code>ArgumentOutOfRangeException</code>), so the general <code>ArgumentException</code> is the best fit.</p>
     <h3 id="sec-29-lec-13-argumentexception-example">Example</h3>
 
     <div class="code-block-container">
@@ -883,7 +883,7 @@ catch (FormatException ex) // 'ex' holds the original error.
     </ol>
 <p><strong>How to Implement (Best Practices):</strong> Follow this standard pattern when creating a <strong>custom exception</strong>:</p>
     <ol>
-      <li>Create a new class that inherits from <strong>System.Exception</strong> (or a more specific base exception, like ArgumentException).</li>
+      <li>Create a new class that inherits from <code>System.Exception</code> (or a more specific base exception, like <code>ArgumentException</code>).</li>
       <li>By convention, the class name should end with the word &quot;Exception&quot;.</li>
       <li>Provide the three standard constructors that allow for setting a message and an inner exception, which ensures your <strong>custom exception</strong> works well with the rest of the .NET ecosystem.</li>
     </ol>
@@ -992,15 +992,15 @@ public class BankAccount
 }</code></pre>
     </div>
   
-<p>The output <strong>stack trace</strong> would look like this (simplified): --- STACK TRACE --- at MyProject.Program.MethodC() in C:\MyApp\Program.cs:line 35 at MyProject.Program.MethodB() in C:\MyApp\Program.cs:line 29 at MyProject.Program.MethodA() in C:\MyApp\Program.cs:line 23 at MyProject.Program.Main(String[] args) in C:\MyApp\Program.cs:line 11 This clearly shows the &quot;breadcrumb trail&quot;: Main called A, which called B, which called C, where the error occurred.</p>
+<p>The output <strong>stack trace</strong> would look like this (simplified): --- STACK TRACE --- at <code>MyProject.Program.MethodC()</code> in C:\MyApp\Program.cs:line 35 at <code>MyProject.Program.MethodB()</code> in C:\MyApp\Program.cs:line 29 at <code>MyProject.Program.MethodA()</code> in C:\MyApp\Program.cs:line 23 at <code>MyProject.Program.Main(String[] args)</code> in C:\MyApp\Program.cs:line 11 This clearly shows the &quot;breadcrumb trail&quot;: Main called A, which called B, which called C, where the error occurred.</p>
 
     <h2 id="sec-29-lec-16-logging-exceptions">Lecture 15: Logging Exceptions</h2>
     <h3 id="sec-29-lec-16-logging-exceptions-introduction">Introduction</h3>
 <p>Simply catching an exception is not enough. If you catch an error and do nothing with it (an &quot;<strong>empty catch block</strong>&quot;), you have effectively hidden a problem. This is a dangerous practice.</p>
 <p>Logging the details of an exception is critical for monitoring application health, diagnosing issues in a production environment, and understanding why and where errors are occurring. What to Log When you log an exception, you should always capture as much information as possible. At a minimum:</p>
     <ul>
-      <li>The Timestamp of when the error occurred (<strong>DateTime.UtcNow</strong>).</li>
-      <li>The Type of the exception (e.g., System.IO.FileNotFoundException).</li>
+      <li>The Timestamp of when the error occurred (<code>DateTime.UtcNow</code>).</li>
+      <li>The Type of the exception (e.g., <code>System.IO.FileNotFoundException</code>).</li>
       <li>The exception's Message property.</li>
       <li>The full StackTrace.</li>
       <li>Crucially, the <strong>InnerException</strong>. If an inner exception exists, you must log its details as well, and recursively check if it has an inner exception, all the way down the chain. This ensures you capture the <strong>root cause</strong>.</li>
@@ -1048,9 +1048,9 @@ public class BankAccount
 
     <h2 id="sec-29-lec-17-system-exception">Lecture 16: System.Exception</h2>
     <h3 id="sec-29-lec-17-system-exception-introduction">Introduction</h3>
-<p><strong>System.Exception</strong> is the base class for all exceptions in the .NET framework. Every specific exception, like FormatException, ArgumentNullException, and even your own custom exceptions, ultimately inherits from this class.</p>
+<p><code>System.Exception</code> is the base class for all exceptions in the .NET framework. Every specific exception, like <code>FormatException</code>, <code>ArgumentNullException</code>, and even your own custom exceptions, ultimately inherits from this class.</p>
     <h3 id="sec-29-lec-17-system-exception-how-it-works">How It Works</h3>
-<p>Because of inheritance, a catch (Exception ex) block is a general-purpose, &quot;<strong>catch-all</strong>&quot; handler. It will catch any possible exception that could be thrown in your try block.</p>
+<p>Because of inheritance, a catch (Exception ex) block is a general-purpose, &quot;<strong>catch-all</strong>&quot; handler. It will catch any possible exception that could be thrown in your <code>try</code> block.</p>
     <h3 id="sec-29-lec-17-system-exception-when-to-use-it">When to Use It: (Best Practices)</h3>
 <p>Catching the generic Exception type should be done with caution and is generally only appropriate in specific places.</p>
     <ul>
@@ -1092,7 +1092,7 @@ catch (Exception ex) // The final catch-all safety net
 <p><strong>Exception filters</strong>, introduced in C# 6.0, allow you to add a conditional check to a <code>catch</code> block using the <code>when</code> keyword. This provides a more powerful and precise way to decide whether to handle an exception.</p>
   
     <h3 id="sec-29-lec-18-catch-when-exception-filters-how-it-works">How It Works</h3>
-<p>A catch block with a <strong>when clause</strong> will only execute if both the exception type matches and the boolean condition in the when clause evaluates to true.</p>
+<p>A <code>catch</code> block with a <strong>when clause</strong> will only execute if both the exception type matches and the boolean condition in the when clause evaluates to true.</p>
     <h3 id="sec-29-lec-18-catch-when-exception-filters-syntax">Syntax</h3>
 
     <div class="code-block-container">
@@ -1108,8 +1108,8 @@ catch (Exception ex) // The final catch-all safety net
   
 <p>Why It's Better Than if Inside catch This is the key insight and a great interview point.</p>
     <ul>
-      <li>If you use an if statement inside a catch block, the exception is considered handled the moment execution enters the catch block. The <strong>stack unwinding</strong> stops. If your if condition is false, the exception is effectively &quot;<strong>swallowed</strong>&quot; unless you manually re-throw it.</li>
-      <li>With when, the condition is evaluated before the <strong>stack unwinding</strong> stops. If the when condition is false, the runtime continues searching up the call stack for another suitable catch block. This is better for logging and debugging because you don't &quot;handle&quot; an exception you aren't prepared for, allowing a more appropriate handler further up the stack to deal with it.</li>
+      <li>If you use an if statement inside a <code>catch</code> block, the exception is considered handled the moment execution enters the <code>catch</code> block. The <strong>stack unwinding</strong> stops. If your if condition is false, the exception is effectively &quot;<strong>swallowed</strong>&quot; unless you manually re-throw it.</li>
+      <li>With when, the condition is evaluated before the <strong>stack unwinding</strong> stops. If the when condition is false, the runtime continues searching up the call stack for another suitable <code>catch</code> block. This is better for logging and debugging because you don't &quot;handle&quot; an exception you aren't prepared for, allowing a more appropriate handler further up the stack to deal with it.</li>
     </ul>
     <h3 id="sec-29-lec-18-catch-when-exception-filters-example">Example</h3>
 <p>Let's say we only want to handle a specific type of web error, like a timeout, but let other web errors propagate.</p>
@@ -1145,7 +1145,7 @@ catch (WebException ex)
     <h2 id="sec-29-lec-19-things-to-remember">Lecture 18: Things to Remember</h2>
     <ul>
       <li>Use Exceptions for Exceptional Circumstances: Exceptions should be for genuine <strong>run-time errors</strong> (file not found, network down), not for normal program flow control. Using exceptions to break out of a loop, for instance, is a major <strong>anti-pattern</strong>.</li>
-      <li><strong>Prevent Exceptions When Possible:</strong> <strong>Defensive coding</strong> is better than reactive coding. Use int.<strong>TryParse</strong> instead of catching a <strong>FormatException</strong>. Check for null instead of catching a NullReferenceException.</li>
+      <li><strong>Prevent Exceptions When Possible:</strong> <strong>Defensive coding</strong> is better than reactive coding. Use int.<strong>TryParse</strong> instead of catching a <code>FormatException</code>. Check for null instead of catching a <code>NullReferenceException</code>.</li>
       <li><strong>Catch Specific Exceptions First:</strong> Always order your catch blocks from the most specific type to the most general (Exception) type.</li>
       <li>Don't &quot;Swallow&quot; Exceptions: An <strong>empty catch block</strong> (catch { }) is dangerous. It hides problems. At a minimum, always log the exception you catch so you have a record that something went wrong.</li>
       <li><strong>Preserve the Stack Trace:</strong> This is a critical interview topic. When you catch an exception (<code>ex</code>) and need to re-throw it, you must use <code>throw;</code> by itself.
@@ -1154,7 +1154,7 @@ catch (WebException ex)
           <li><code>throw ex;</code>: Resets the <strong>stack trace</strong> to the current line, effectively <strong>destroying the original point of failure</strong>.</li>
         </ul>
       </li>
-      <li><strong>Clean Up with finally:</strong> Use the finally block (or the using statement for <strong>IDisposable</strong> objects) to guarantee that critical cleanup code (like releasing file handles or database connections) is always executed, whether an exception occurred or not.</li>
+      <li><strong>Clean Up with finally:</strong> Use the <code>finally</code> block (or the <code>using</code> statement for <code>IDisposable</code> objects) to guarantee that critical cleanup code (like releasing file handles or database connections) is always executed, whether an exception occurred or not.</li>
     </ul>
 
       <h2 id="sec-29-comparison-table">throw; vs. throw ex; Exception Re-Throwing Semantics</h2>

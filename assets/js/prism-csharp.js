@@ -1,6 +1,6 @@
 /**
  * C# Masterclass - Zero-Dependency Client-Side C# Syntax Highlighter
- * Offline-first, fast regex tokenizer for C# 9-14 code blocks.
+ * Offline-first, fast regex tokenizer for C# 9-14, XML, JSON, and Console Output.
  */
 
 (function () {
@@ -18,20 +18,33 @@
     'this', 'throw', 'true', 'try', 'typeof', 'uint', 'ulong', 'unchecked',
     'unsafe', 'ushort', 'using', 'virtual', 'void', 'volatile', 'while',
     'async', 'await', 'var', 'record', 'init', 'yield', 'when', 'scoped',
-    'file', 'required', 'field', 'nint', 'nuint', 'get', 'set', 'value', 'global'
+    'file', 'required', 'field', 'nint', 'nuint', 'get', 'set', 'value', 'global',
+    'and', 'or', 'not', 'with', 'allows'
   ]);
 
   const CSHARP_BUILTIN_TYPES = new Set([
-    'Task', 'ValueTask', 'Action', 'Func', 'List', 'Dictionary', 'IEnumerable',
-    'ICollection', 'IList', 'Span', 'ReadOnlySpan', 'Memory', 'ReadOnlyMemory',
-    'Console', 'Thread', 'Stopwatch', 'Regex', 'Match', 'MatchCollection',
-    'DateTime', 'DateOnly', 'TimeOnly', 'TimeSpan', 'Math', 'Convert',
+    'Task', 'ValueTask', 'Action', 'Func', 'Predicate', 'List', 'Dictionary',
+    'IEnumerable', 'IEnumerator', 'ICollection', 'IList', 'IComparable', 'IComparer',
+    'IEquatable', 'IQueryable', 'IFormatProvider', 'ISpanFormattable', 'INumber',
+    'Span', 'ReadOnlySpan', 'Memory', 'ReadOnlyMemory',
+    'Console', 'Thread', 'ThreadPool', 'Stopwatch', 'Regex', 'Match', 'MatchCollection',
+    'DateTime', 'DateOnly', 'TimeOnly', 'TimeSpan', 'Math', 'Convert', 'Encoding',
+    'Object', 'String', 'Int32', 'Int64', 'Boolean', 'Decimal', 'Double', 'Single', 'Char',
+    'Array', 'Enum', 'Delegate', 'MulticastDelegate', 'EventArgs', 'EventHandler',
     'Exception', 'AggregateException', 'ArgumentNullException', 'ArgumentException',
-    'InvalidOperationException', 'IndexOutOfRangeException', 'OperationCanceledException',
+    'ArgumentOutOfRangeException', 'InvalidOperationException', 'IndexOutOfRangeException',
+    'OperationCanceledException', 'DivideByZeroException', 'FormatException',
+    'FileNotFoundException', 'WebException', 'ExceptionDispatchInfo',
     'CancellationToken', 'CancellationTokenSource', 'Lock', 'Monitor', 'Interlocked',
-    'StringBuilder', 'StringComparison', 'StringSplitOptions', 'Guid', 'Nullable',
-    'File', 'Directory', 'Path', 'Stream', 'FileStream', 'MemoryStream', 'StreamReader',
-    'StreamWriter', 'JsonSerializer', 'JsonSerializerOptions', 'Unsafe', 'MemoryMarshal'
+    'SemaphoreSlim', 'Mutex', 'ManualResetEventSlim', 'AutoResetEvent',
+    'TaskCreationOptions', 'TaskContinuationOptions', 'TaskScheduler', 'TaskStatus',
+    'SynchronizationContext', 'StringBuilder', 'StringComparison', 'StringSplitOptions',
+    'Guid', 'Nullable', 'File', 'Directory', 'Path', 'FileInfo', 'DirectoryInfo', 'DriveInfo',
+    'Stream', 'FileStream', 'MemoryStream', 'StreamReader', 'StreamWriter',
+    'BinaryReader', 'BinaryWriter', 'JsonSerializer', 'JsonSerializerOptions', 'XmlSerializer',
+    'ArrayList', 'HashSet', 'Queue', 'Stack', 'LinkedList', 'SortedList',
+    'SortedDictionary', 'SortedSet', 'ConcurrentBag', 'ConcurrentDictionary', 'ConcurrentQueue',
+    'Unsafe', 'MemoryMarshal'
   ]);
 
   function escapeHtml(str) {
@@ -42,21 +55,20 @@
   }
 
   function highlightCSharp(code) {
-    // Regex matching comments, strings, preprocessor directives, numbers, identifiers, symbols
-    const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/)|(@"(?:""|[^"])*"|\$@"(?:""|[^"])*"|\$?"(?:\\.|[^"\\])*"|'\\?.')|(^\s*#\w+)|(\b0x[0-9a-fA-F_]+|\b\d[\d_]*(?:\.[\d_]+)?(?:[eE][+-]?\d+)?(?:[fFmMdDuUlL]|UL|lu)?\b)|(\b[A-Za-z_][A-Za-z0-9_]*\b)|([{}()\[\],;.=<>+\-*\/%&|^!~?:])/gm;
+    // Comments, raw strings ("""..."""), verbatim/interpolated strings, preprocessor, numbers, identifiers, punctuation
+    const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/)|(\$*"{3,}[\s\S]*?"{3,}|@\$"(?:""|[^"])*"|\$@"(?:""|[^"])*"|@"(?:""|[^"])*"|\$?"(?:\\.|[^"\\])*"|'\\?.')|(^\s*#\w+)|(\b0x[0-9a-fA-F_]+|\b\d[\d_]*(?:\.[\d_]+)?(?:[eE][+-]?\d+)?(?:[fFmMdDuUlL]|UL|lu)?\b)|(\b[A-Za-z_][A-Za-z0-9_]*\b)|([{}()\[\],;.=<>+\-*\/%&|^!~?:])/gm;
 
     let result = '';
     let lastIndex = 0;
     let match;
 
     while ((match = tokenRegex.exec(code)) !== null) {
-      // Append preceding un-matched text
       if (match.index > lastIndex) {
         result += escapeHtml(code.slice(lastIndex, match.index));
       }
       lastIndex = tokenRegex.lastIndex;
 
-      const [full, comment, str, preproc, num, ident, punct] = match;
+      const [, comment, str, preproc, num, ident, punct] = match;
 
       if (comment) {
         result += `<span class="token-comment">${escapeHtml(comment)}</span>`;
@@ -69,10 +81,9 @@
       } else if (ident) {
         if (CSHARP_KEYWORDS.has(ident)) {
           result += `<span class="token-keyword">${escapeHtml(ident)}</span>`;
-        } else if (CSHARP_BUILTIN_TYPES.has(ident) || ident.startsWith('I') && ident.length > 2 && ident[1] === ident[1].toUpperCase()) {
+        } else if (CSHARP_BUILTIN_TYPES.has(ident) || (ident.startsWith('I') && ident.length > 2 && ident[1] === ident[1].toUpperCase() && /[a-z]/.test(ident))) {
           result += `<span class="token-type">${escapeHtml(ident)}</span>`;
         } else {
-          // Check if followed by ( indicating method call
           const rest = code.slice(lastIndex);
           if (/^\s*\(/.test(rest)) {
             result += `<span class="token-function">${escapeHtml(ident)}</span>`;
@@ -80,6 +91,39 @@
             result += escapeHtml(ident);
           }
         }
+      } else if (punct) {
+        result += `<span class="token-punctuation">${escapeHtml(punct)}</span>`;
+      }
+    }
+
+    if (lastIndex < code.length) {
+      result += escapeHtml(code.slice(lastIndex));
+    }
+
+    return result;
+  }
+
+  function highlightJson(code) {
+    const tokenRegex = /("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|([{}[\],:])/g;
+    let result = '';
+    let lastIndex = 0;
+    let match;
+
+    while ((match = tokenRegex.exec(code)) !== null) {
+      if (match.index > lastIndex) {
+        result += escapeHtml(code.slice(lastIndex, match.index));
+      }
+      lastIndex = tokenRegex.lastIndex;
+
+      const [, str, colon, kw, num, punct] = match;
+      if (str && colon) {
+        result += `<span class="token-property">${escapeHtml(str)}</span><span class="token-punctuation">${escapeHtml(colon)}</span>`;
+      } else if (str) {
+        result += `<span class="token-string">${escapeHtml(str)}</span>`;
+      } else if (kw) {
+        result += `<span class="token-keyword">${escapeHtml(kw)}</span>`;
+      } else if (num) {
+        result += `<span class="token-number">${escapeHtml(num)}</span>`;
       } else if (punct) {
         result += `<span class="token-punctuation">${escapeHtml(punct)}</span>`;
       }
@@ -104,7 +148,7 @@
       }
       lastIndex = tokenRegex.lastIndex;
 
-      const [full, comment, openPunct, tagName, attrs, closePunct] = match;
+      const [, comment, openPunct, tagName, attrs, closePunct] = match;
       if (comment) {
         result += `<span class="token-comment">${escapeHtml(comment)}</span>`;
       } else if (tagName) {
@@ -140,11 +184,26 @@
   function applyHighlighting() {
     const codeBlocks = document.querySelectorAll('pre code');
     codeBlocks.forEach(block => {
-      // Avoid double highlighting
       if (block.dataset.highlighted === 'true') return;
       const raw = block.textContent;
+      const container = block.closest('.code-block-container');
+      const labelEl = container ? container.querySelector('.code-lang-label') : null;
+      const isOutputLabel = labelEl && /output/i.test(labelEl.textContent);
+
       if (block.classList.contains('language-xml') || block.classList.contains('language-html')) {
         block.innerHTML = highlightXml(raw);
+        if (container && isOutputLabel) container.classList.add('code-block-output');
+      } else if (block.classList.contains('language-json')) {
+        block.innerHTML = highlightJson(raw);
+        if (container && isOutputLabel) container.classList.add('code-block-output');
+      } else if (
+        block.classList.contains('language-plaintext') ||
+        block.classList.contains('language-text') ||
+        block.classList.contains('language-bash') ||
+        block.classList.contains('language-shell')
+      ) {
+        block.innerHTML = escapeHtml(raw);
+        if (container) container.classList.add('code-block-output');
       } else {
         block.innerHTML = highlightCSharp(raw);
       }
@@ -152,7 +211,6 @@
     });
   }
 
-  // Run on DOMContentLoaded
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', applyHighlighting);
   } else {
@@ -161,4 +219,5 @@
 
   window.highlightCSharp = highlightCSharp;
   window.highlightXml = highlightXml;
+  window.highlightJson = highlightJson;
 })();

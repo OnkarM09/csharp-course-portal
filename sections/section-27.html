@@ -605,7 +605,7 @@ Console.WriteLine(redComponent);</code></pre>
       <li>An encoding scheme (like <strong>UTF-8</strong>) defines how these numeric code points are actually stored as a sequence of bytes in memory or a file. The two most important encoding schemes are:</li>
       <li><strong>UTF-8</strong> (Unicode Transformation Format - 8-<strong>bit</strong>)</li>
       <li>This is the dominant encoding on the web and for most files today.</li>
-      <li>It is a <strong>variable-width encoding</strong>. It cleverly uses only 1 <strong>byte</strong> for all the common <strong>ASCII</strong> characters, making it 100% backward compatible with ASCII. For other characters, it uses 2, 3, or up to 4 bytes.</li>
+      <li>It is a <strong>variable-width encoding</strong>. It cleverly uses only 1 <code>byte</code> for all the common <strong>ASCII</strong> characters, making it 100% backward compatible with ASCII. For other characters, it uses 2, 3, or up to 4 bytes.</li>
       <li>Its efficiency with English text and its broad compatibility make it the default choice for most applications.</li>
       <li><strong>UTF-16</strong></li>
       <li>This is the native encoding used by the .NET char and string types internally.</li>
@@ -618,21 +618,21 @@ Console.WriteLine(redComponent);</code></pre>
 
     <h2 id="sec-27-lec-9-intro-to-system-io-namespace">Lecture 8: Intro to System.IO namespace</h2>
     <h3 id="sec-27-lec-9-intro-to-system-io-namespace-introduction">Introduction</h3>
-<p>The <strong>System.IO</strong> namespace is the primary namespace in .NET for performing IO (Input/Output) operations. It contains a rich set of classes for working with the file system, including reading from and writing to files, manipulating directories, and working with data streams. Key Concepts There are two main approaches to working with files and directories provided by this namespace:</p>
+<p>The <code>System.IO</code> namespace is the primary namespace in .NET for performing IO (Input/Output) operations. It contains a rich set of classes for working with the file system, including reading from and writing to files, manipulating directories, and working with data streams. Key Concepts There are two main approaches to working with files and directories provided by this namespace:</p>
     <ol>
       <li>Static Helper Classes (File and Directory)</li>
     </ol>
     <ul>
-      <li>These classes provide static methods for quick, one-off operations. For example, File.ReadAllText() reads an entire file in a single line of code.</li>
+      <li>These classes provide static methods for quick, one-off operations. For example, <code>File.ReadAllText()</code> reads an entire file in a single line of code.</li>
       <li>They are very simple to use for common tasks.</li>
       <li>They can be less efficient for performing many repeated operations on the same file because <strong>security checks</strong> are performed each time a method is called.</li>
     </ul>
     <ol>
-      <li>Instance Classes (<strong>FileInfo</strong> and DirectoryInfo)</li>
+      <li>Instance Classes (<code>FileInfo</code> and <code>DirectoryInfo</code>)</li>
     </ol>
     <ul>
-      <li>These classes represent a specific file or directory as an object. You first create an instance of the class (e.g., <strong>FileInfo</strong> myFile = new FileInfo(&quot;path/to/file.txt&quot;);), and then you call instance methods on that object (e.g., myFile.Delete(), myFile.CopyTo(...)).</li>
-      <li>This approach is more efficient for performing multiple operations on the same file or directory because the initial <strong>security checks</strong> are done only once when the object is created. The Concept of a <strong>Stream</strong> A Stream is a fundamental abstraction in <strong>System.IO</strong>. It represents a sequence of bytes that can be read from or written to. This is a powerful concept because it provides a unified way to handle data transfer. The source or destination of the bytes could be a file (FileStream), a network connection (NetworkStream), or even just a block of memory (MemoryStream), but your code can treat them all as a generic Stream.</li>
+      <li>These classes represent a specific file or directory as an object. You first create an instance of the class (e.g., <code>FileInfo</code> myFile = new <code>FileInfo(&quot;path/to/file.txt&quot;)</code>;), and then you call instance methods on that object (e.g., myFile.<code>Delete()</code>, myFile.<code>CopyTo(...)</code>).</li>
+      <li>This approach is more efficient for performing multiple operations on the same file or directory because the initial <strong>security checks</strong> are done only once when the object is created. The Concept of a <strong>Stream</strong> A Stream is a fundamental abstraction in <code>System.IO</code>. It represents a sequence of bytes that can be read from or written to. This is a powerful concept because it provides a unified way to handle data transfer. The source or destination of the bytes could be a file (<code>FileStream</code>), a network connection (NetworkStream), or even just a block of memory (<code>MemoryStream</code>), but your code can treat them all as a generic Stream.</li>
     </ul>
 
     <h2 id="sec-27-lec-10-file-class">Lecture 9: File class</h2>
@@ -643,12 +643,12 @@ Console.WriteLine(redComponent);</code></pre>
     <ul>
       <li><strong>bool Exists(string path):</strong> Checks if a file exists at the specified path.</li>
       <li><strong>string ReadAllText(string path):</strong> Opens a file, reads its entire contents into a single string, and then closes the file.</li>
-      <li>string[] ReadAllLines(string path): Opens a file, reads all lines into a string[] array, and then closes the file.</li>
-      <li>void WriteAllText(string path, string contents): Creates a new file (or overwrites an existing one) and writes the specified string to it.</li>
-      <li>void AppendAllText(string path, string contents): Appends the specified string to the end of a file. If the file doesn't exist, it creates it.</li>
-      <li>void WriteAllLines(string path, string[] contents): Writes each string from the array as a new line in a file.</li>
-      <li>void Copy(string sourcePath, string destPath): Copies a file.</li>
-      <li>void Move(string sourcePath, string destPath): Moves (or renames) a file.</li>
+      <li>string[] <code>ReadAllLines(string path)</code>: Opens a file, reads all lines into a string[] array, and then closes the file.</li>
+      <li>void <code>WriteAllText(string path, string contents)</code>: Creates a new file (or overwrites an existing one) and writes the specified string to it.</li>
+      <li>void <code>AppendAllText(string path, string contents)</code>: Appends the specified string to the end of a file. If the file doesn't exist, it creates it.</li>
+      <li>void <code>WriteAllLines(string path, string[] contents)</code>: Writes each string from the array as a new line in a file.</li>
+      <li>void <code>Copy(string sourcePath, string destPath)</code>: Copies a file.</li>
+      <li>void <code>Move(string sourcePath, string destPath)</code>: Moves (or renames) a file.</li>
       <li><strong>void Delete(string path):</strong> Deletes a file.</li>
     </ul>
 
@@ -723,8 +723,8 @@ if (File.Exists(filePath))
 
     <h2 id="sec-27-lec-12-fileinfo-class">Lecture 11: FileInfo class</h2>
     <h3 id="sec-27-lec-12-fileinfo-class-introduction">Introduction</h3>
-<p>The <strong>FileInfo</strong> class is an instance-based way to interact with a file. Instead of calling static methods on the File class, you first create a FileInfo object that represents a specific file on the disk. You then call instance methods and access properties on that object.</p>
-<p>Why and When to Use It Use a <strong>FileInfo</strong> object when you need to perform multiple operations on the same file or retrieve several pieces of information about it. It is more efficient than using the static File class repeatedly because the operating system <strong>security checks</strong> are performed only once when the FileInfo object is created, not on every single method call. Key Instance Properties and Methods</p>
+<p>The <code>FileInfo</code> class is an instance-based way to interact with a file. Instead of calling static methods on the File class, you first create a <code>FileInfo</code> object that represents a specific file on the disk. You then call instance methods and access properties on that object.</p>
+<p>Why and When to Use It Use a <code>FileInfo</code> object when you need to perform multiple operations on the same file or retrieve several pieces of information about it. It is more efficient than using the static File class repeatedly because the operating system <strong>security checks</strong> are performed only once when the <code>FileInfo</code> object is created, not on every single method call. Key Instance Properties and Methods</p>
     <ul>
       <li>Properties:</li>
       <li><strong>Exists:</strong> A boolean indicating if the file exists.</li>
@@ -733,12 +733,12 @@ if (File.Exists(filePath))
       <li><strong>DirectoryName:</strong> The full path to the file's containing directory.</li>
       <li><strong>Length:</strong> The size of the file in bytes.</li>
       <li><strong>Extension:</strong> The file's extension (e.g., &quot;.txt&quot;).</li>
-      <li>CreationTime, LastAccessTime, LastWriteTime: DateTime objects for file timestamps.</li>
+      <li>CreationTime, LastAccessTime, LastWriteTime: <code>DateTime</code> objects for file timestamps.</li>
       <li>Methods:</li>
-      <li>CopyTo(string destFileName)</li>
-      <li>MoveTo(string destFileName)</li>
-      <li>Delete()</li>
-      <li>OpenRead(), OpenWrite(), Open(): Methods to get a <strong>FileStream</strong> for the file.</li>
+      <li><code>CopyTo(string destFileName)</code></li>
+      <li><code>MoveTo(string destFileName)</code></li>
+      <li><code>Delete()</code></li>
+      <li><code>OpenRead()</code>, <code>OpenWrite()</code>, <code>Open()</code>: Methods to get a <code>FileStream</code> for the file.</li>
     </ul>
     <h3 id="sec-27-lec-12-fileinfo-class-example">Example</h3>
 
@@ -777,12 +777,12 @@ else
 <p>Use the Directory class for simple, single-shot directory operations, just like using the File class for files. Key Static Methods</p>
     <ul>
       <li><strong>bool Exists(string path):</strong> Checks if a directory exists.</li>
-      <li><strong>DirectoryInfo</strong> CreateDirectory(string path): Creates all directories in the specified path if they don't already exist.</li>
-      <li>void Delete(string path, bool recursive): Deletes a directory. The recursive parameter is crucial: if true, it deletes the directory and all its contents (subdirectories and files); if false (the default), it will only delete the directory if it is empty.</li>
-      <li>void Move(string sourceDirName, string destDirName): Moves a directory and its contents to a new location.</li>
-      <li>string[] GetFiles(string path): Returns an array of strings containing the full paths of the files in the specified directory.</li>
-      <li>string[] GetDirectories(string path): Returns an array of strings containing the full paths of the subdirectories.</li>
-      <li>IEnumerable&lt;string&gt; EnumerateFiles(string path): A more efficient, LINQ-friendly version of GetFiles. It returns an IEnumerable&lt;string&gt; that allows you to start processing the file paths immediately, without waiting for the entire list to be gathered first. This is preferred for directories with a very large number of files.</li>
+      <li><code>DirectoryInfo</code> <code>CreateDirectory(string path)</code>: Creates all directories in the specified path if they don't already exist.</li>
+      <li>void <code>Delete(string path, bool recursive)</code>: Deletes a directory. The recursive parameter is crucial: if true, it deletes the directory and all its contents (subdirectories and files); if false (the default), it will only delete the directory if it is empty.</li>
+      <li>void <code>Move(string sourceDirName, string destDirName)</code>: Moves a directory and its contents to a new location.</li>
+      <li>string[] <code>GetFiles(string path)</code>: Returns an array of strings containing the full paths of the files in the specified directory.</li>
+      <li>string[] <code>GetDirectories(string path)</code>: Returns an array of strings containing the full paths of the subdirectories.</li>
+      <li><code>IEnumerable&lt;string&gt;</code> <code>EnumerateFiles(string path)</code>: A more efficient, LINQ-friendly version of GetFiles. It returns an <code>IEnumerable&lt;string&gt;</code> that allows you to start processing the file paths immediately, without waiting for the entire list to be gathered first. This is preferred for directories with a very large number of files.</li>
     </ul>
     <h3 id="sec-27-lec-13-directory-class-example">Example</h3>
 
@@ -815,12 +815,12 @@ Directory.Delete(newDirPath);</code></pre>
 
     <h2 id="sec-27-lec-14-directoryinfo-class">Lecture 13: DirectoryInfo class</h2>
     <h3 id="sec-27-lec-14-directoryinfo-class-introduction">Introduction</h3>
-<p>The <strong>DirectoryInfo</strong> class is the instance-based counterpart to the static Directory class. It represents a specific directory as an object, which you can then query for properties and call methods on.</p>
+<p>The <code>DirectoryInfo</code> class is the instance-based counterpart to the static Directory class. It represents a specific directory as an object, which you can then query for properties and call methods on.</p>
     <h3 id="sec-27-lec-14-directoryinfo-class-when-to-use-it">When to Use It</h3>
-<p>Use a <strong>DirectoryInfo</strong> object when you need to perform multiple operations or retrieve multiple pieces of information about the same directory. Like FileInfo, it is more efficient in these scenarios because the initial <strong>security checks</strong> are performed only once when the object is created. Key Instance Properties and Methods</p>
+<p>Use a <code>DirectoryInfo</code> object when you need to perform multiple operations or retrieve multiple pieces of information about the same directory. Like <code>FileInfo</code>, it is more efficient in these scenarios because the initial <strong>security checks</strong> are performed only once when the object is created. Key Instance Properties and Methods</p>
     <ul>
-      <li><strong>Properties:</strong> Exists, Name, FullName, Parent (returns another <strong>DirectoryInfo</strong> object), Root.</li>
-      <li><strong>Methods:</strong> Create(), Delete(bool recursive), MoveTo(string destDirName), GetFiles(), GetDirectories(), EnumerateFiles().</li>
+      <li><strong>Properties:</strong> Exists, Name, FullName, Parent (returns another <code>DirectoryInfo</code> object), Root.</li>
+      <li><strong>Methods:</strong> <code>Create()</code>, <code>Delete(bool recursive)</code>, <code>MoveTo(string destDirName)</code>, <code>GetFiles()</code>, <code>GetDirectories()</code>, <code>EnumerateFiles()</code>.</li>
     </ul>
     <h3 id="sec-27-lec-14-directoryinfo-class-example">Example</h3>
 
@@ -852,9 +852,9 @@ if (dirInfo.Exists)
 
     <h2 id="sec-27-lec-15-driveinfo-class">Lecture 14: DriveInfo class</h2>
     <h3 id="sec-27-lec-15-driveinfo-class-introduction">Introduction</h3>
-<p>The <strong>DriveInfo</strong> class is a simple utility class used to retrieve information about the logical drives on a computer (e.g., C:, D:, etc.).</p>
+<p>The <code>DriveInfo</code> class is a simple utility class used to retrieve information about the logical drives on a computer (e.g., C:, D:, etc.).</p>
     <h3 id="sec-27-lec-15-driveinfo-class-how-it-works">How It Works</h3>
-<p>You can get a list of all drives on the system using the static method <strong>DriveInfo</strong>.GetDrives(). Alternatively, you can get information about a specific drive by creating an instance and passing the drive letter to its constructor: DriveInfo cDrive = new DriveInfo(&quot;C&quot;);. Key Properties</p>
+<p>You can get a list of all drives on the system using the static method <code>DriveInfo</code>.<code>GetDrives()</code>. Alternatively, you can get information about a specific drive by creating an instance and passing the drive letter to its constructor: <code>DriveInfo</code> cDrive = new <code>DriveInfo(&quot;C&quot;)</code>;. Key Properties</p>
     <ul>
       <li><strong>Name:</strong> The drive name, e.g., &quot;C:\&quot;.</li>
       <li><strong>DriveType:</strong> An enum that tells you the type of drive (e.g., Fixed, CDRom, Network, Removable).</li>
@@ -896,9 +896,9 @@ foreach (DriveInfo d in allDrives)
 
     <h2 id="sec-27-lec-16-filestream-class">Lecture 15: FileStream class</h2>
     <h3 id="sec-27-lec-16-filestream-class-introduction">Introduction</h3>
-<p>The <strong>FileStream</strong> class is the primary class in the System.IO namespace for low-level, <strong>byte</strong>-by-byte reading and writing to a file. Unlike the static File class which performs single, complete operations, a FileStream gives you direct access to the underlying <strong>file handle</strong> and represents the file as a stream of bytes. This makes it the ideal and most efficient tool for working with very large files or for handling <strong>binary</strong> files where you need precise control.</p>
+<p>The <code>FileStream</code> class is the primary class in the <code>System.IO</code> namespace for low-level, <code>byte</code>-by-byte reading and writing to a file. Unlike the static File class which performs single, complete operations, a <code>FileStream</code> gives you direct access to the underlying <strong>file handle</strong> and represents the file as a stream of bytes. This makes it the ideal and most efficient tool for working with very large files or for handling <strong>binary</strong> files where you need precise control.</p>
     <h3 id="sec-27-lec-16-filestream-class-how-it-works">How It Works</h3>
-<p>Creating and Configuring a <strong>Stream</strong> You create a <strong>FileStream</strong> object by providing a file path and, most importantly, specifying how you intend to interact with the file using the FileMode and FileAccess enums.</p>
+<p>Creating and Configuring a <strong>Stream</strong> You create a <code>FileStream</code> object by providing a file path and, most importantly, specifying how you intend to interact with the file using the FileMode and FileAccess enums.</p>
     <ul>
       <li><strong>FileMode Enum:</strong> Tells the operating system how to open the file. Common values are:</li>
       <li><strong>FileMode</strong>.Create: Creates a new file. If the file already exists, it will be overwritten.</li>
@@ -909,14 +909,14 @@ foreach (DriveInfo d in allDrives)
       <li><strong>FileAccess Enum:</strong> Tells the operating system what you plan to do with the file.</li>
       <li><strong>FileAccess</strong>.Read: You can only read from the stream.</li>
       <li><strong>FileAccess</strong>.Write: You can only write to the stream.</li>
-      <li><strong>FileAccess</strong>.ReadWrite: You can do both. Important: IDisposable A <strong>FileStream</strong> object holds onto a scarce, <strong>unmanaged operating system resource</strong> (a file handle). Therefore, it implements the IDisposable interface. It is critical that you always create and use a FileStream within a using statement or declaration to ensure the file handle is properly closed and released, even if errors occur.</li>
+      <li><strong>FileAccess</strong>.ReadWrite: You can do both. Important: <code>IDisposable</code> A <code>FileStream</code> object holds onto a scarce, <strong>unmanaged operating system resource</strong> (a file handle). Therefore, it implements the <code>IDisposable</code> interface. It is critical that you always create and use a <code>FileStream</code> within a <code>using</code> statement or declaration to ensure the file handle is properly closed and released, even if errors occur.</li>
     </ul>
 
     <h2 id="sec-27-lec-17-read-write-operations-using-filestream-class">Lecture 16: Read/Write operations using FileStream class</h2>
     <h3 id="sec-27-lec-17-read-write-operations-using-filestream-class-introduction">Introduction</h3>
-<p>While you can read and write raw bytes directly with a <strong>FileStream</strong>, it's often cumbersome. A more common pattern is to wrap the FileStream with a higher-level helper class that is designed to work with streams, such as a StreamWriter or StreamReader for text.</p>
+<p>While you can read and write raw bytes directly with a <code>FileStream</code>, it's often cumbersome. A more common pattern is to wrap the <code>FileStream</code> with a higher-level helper class that is designed to work with streams, such as a <code>StreamWriter</code> or <code>StreamReader</code> for text.</p>
     <h3 id="sec-27-lec-17-read-write-operations-using-filestream-class-how-it-works">How It Works: Stream Helpers</h3>
-<p>These helper classes take a <strong>Stream</strong> object in their constructor. They don't open the file themselves; they simply provide a more convenient API for interacting with the underlying stream provided to them. The using block should still manage the lifetime of the <strong>FileStream</strong>, and the helper will be disposed along with it.</p>
+<p>These helper classes take a <strong>Stream</strong> object in their constructor. They don't open the file themselves; they simply provide a more convenient API for interacting with the underlying stream provided to them. The <code>using</code> block should still manage the lifetime of the <code>FileStream</code>, and the helper will be disposed along with it.</p>
     <h3 id="sec-27-lec-17-read-write-operations-using-filestream-class-example">Example</h3>
 <p><strong>Writing and Reading a Text File Line-by-Line:</strong> This example demonstrates the robust way to handle text files of any size.</p>
 
@@ -955,11 +955,11 @@ while ((line = reader.ReadLine()) != null)
 
     <h2 id="sec-27-lec-18-binarywriter-and-binaryreader">Lecture 17: BinaryWriter and BinaryReader</h2>
     <h3 id="sec-27-lec-18-binarywriter-and-binaryreader-introduction">Introduction</h3>
-<p><strong>BinaryWriter</strong> and BinaryReader are helper classes used to read and write primitive data types (like int, double, bool, string, etc.) to a stream as <strong>binary data</strong>. Unlike StreamWriter, which writes &quot;123&quot; as three text characters, BinaryWriter writes the four raw bytes that represent the integer 123.</p>
+<p><code>BinaryWriter</code> and <code>BinaryReader</code> are helper classes used to read and write primitive data types (like int, double, bool, string, etc.) to a stream as <strong>binary data</strong>. Unlike <code>StreamWriter</code>, which writes &quot;123&quot; as three text characters, <code>BinaryWriter</code> writes the four raw bytes that represent the integer 123.</p>
     <h3 id="sec-27-lec-18-binarywriter-and-binaryreader-when-to-use">When to Use Them</h3>
 <p>Use these classes when you want to create custom, compact <strong>binary</strong> file formats. This approach is much more efficient in terms of file size and parsing speed compared to <strong>text-based</strong> formats like XML or JSON. However, the major tradeoff is that the resulting file is not human-readable.</p>
     <h3 id="sec-27-lec-18-binarywriter-and-binaryreader-how-it-works">How It Works</h3>
-<p>You wrap a <strong>FileStream</strong> with a BinaryWriter or BinaryReader. It is absolutely critical that you read the data back in the exact same order and with the exact same data types as you used to write it. The <strong>binary</strong> format contains no <strong>metadata</strong> about the types; it's just a sequence of bytes that you must interpret correctly.</p>
+<p>You wrap a <code>FileStream</code> with a <code>BinaryWriter</code> or <code>BinaryReader</code>. It is absolutely critical that you read the data back in the exact same order and with the exact same data types as you used to write it. The <strong>binary</strong> format contains no <strong>metadata</strong> about the types; it's just a sequence of bytes that you must interpret correctly.</p>
     <h3 id="sec-27-lec-18-binarywriter-and-binaryreader-example">Example</h3>
 
     <div class="code-block-container">
@@ -1012,7 +1012,7 @@ using (var reader = new BinaryReader(fs))
 <p><strong>How It Worked &mdash; The <code>[Serializable]</code> Attribute:</strong> To make a class serializable with this older method, you had to mark the class with the <code>[Serializable]</code> attribute. This signaled to the runtime that it was allowed to access the class's fields (even private ones) to read their values during serialization and set them during deserialization.</p>
     <h3 id="sec-27-lec-20-binary-serialization-important-note">Important Note: Modern Status and Security Warning</h3>
 <p>This is a critical point for any modern C# developer. The <code>BinaryFormatter</code> is now considered <strong>obsolete and insecure</strong>. Its use is highly discouraged by Microsoft and is disabled by default in new ASP.NET Core and .NET 5+ applications.</p>
-<p>Why is it insecure? A malicious actor could craft a <strong>binary</strong> payload that, when deserialized by <strong>BinaryFormatter</strong>, could execute <strong>arbitrary code</strong> on the server, leading to a serious security vulnerability.</p>
+<p>Why is it insecure? A malicious actor could craft a <strong>binary</strong> payload that, when deserialized by <code>BinaryFormatter</code>, could execute <strong>arbitrary code</strong> on the server, leading to a serious security vulnerability.</p>
 
     <div class="callout callout-tip">
       <div class="callout-header">
@@ -1031,12 +1031,12 @@ using (var reader = new BinaryReader(fs))
 
     <h2 id="sec-27-lec-21-json-serialization">Lecture 20: Json Serialization</h2>
     <h3 id="sec-27-lec-21-json-serialization-introduction">Introduction</h3>
-<p><strong>JSON</strong> (JavaScript Object Notation) is the modern, de facto standard for data interchange on the web and in software applications. It is a lightweight, human-readable text format that represents data as a collection of key-value pairs (like a dictionary) and ordered lists (like an array). In modern .NET, the built-in, high-performance library for handling JSON is <strong>System.Text.Json</strong>.</p>
+<p><strong>JSON</strong> (JavaScript Object Notation) is the modern, de facto standard for data interchange on the web and in software applications. It is a lightweight, human-readable text format that represents data as a collection of key-value pairs (like a dictionary) and ordered lists (like an array). In modern .NET, the built-in, high-performance library for handling JSON is <code>System.Text.Json</code>.</p>
     <h3 id="sec-27-lec-21-json-serialization-how-it-works">How It Works</h3>
-<p>The static <strong>JsonSerializer</strong> class provides two primary methods:</p>
+<p>The static <code>JsonSerializer</code> class provides two primary methods:</p>
     <ul>
-      <li><strong>JsonSerializer</strong>.Serialize(object): This method takes an object instance and returns its <strong>JSON</strong> string representation.</li>
-      <li><strong>JsonSerializer</strong>.Deserialize&lt;T&gt;(string): This generic method takes a <strong>JSON</strong> string and reconstructs it into a new object of the specified type T. The serializer automatically maps the properties of your C# object to the keys in the JSON text.</li>
+      <li><code>JsonSerializer</code>.<code>Serialize(object)</code>: This method takes an object instance and returns its <strong>JSON</strong> string representation.</li>
+      <li><code>JsonSerializer</code>.<code>Deserialize&lt;T&gt;</code>(string): This generic method takes a <strong>JSON</strong> string and reconstructs it into a new object of the specified type T. The serializer automatically maps the properties of your C# object to the keys in the JSON text.</li>
     </ul>
     <h3 id="sec-27-lec-21-json-serialization-when-to-use-it">When to Use It</h3>
 <p>This is the default choice for almost all modern serialization tasks:</p>

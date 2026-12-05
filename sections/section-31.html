@@ -466,7 +466,7 @@
     <h3 id="sec-31-lec-2-intro-to-threading-how-it-works">How It Works: Internally</h3>
 <p>Understanding the relationship between threads, memory, and the operating system is crucial.</p>
     <ul>
-      <li><strong>The Call Stack:</strong> Each thread gets its own independent <strong>call stack</strong>. This is the most critical concept. The call stack is a region of memory that keeps track of which methods are currently being executed. Because each thread has its own stack, Thread A can be inside Method1() while Thread B is simultaneously inside Method2(), and their local variables and parameters will not interfere with each other. They are completely isolated at the stack level.</li>
+      <li><strong>The Call Stack:</strong> Each thread gets its own independent <strong>call stack</strong>. This is the most critical concept. The call stack is a region of memory that keeps track of which methods are currently being executed. Because each thread has its own stack, Thread A can be inside <code>Method1()</code> while Thread B is simultaneously inside <code>Method2()</code>, and their local variables and parameters will not interfere with each other. They are completely isolated at the stack level.</li>
       <li><strong>Shared Heap Memory:</strong> While stacks are separate, all threads within the same process share the same heap memory. This means that if two threads have a reference to the same object on the heap, they can both read from and write to that object's fields. This shared access is what makes threading powerful, but it is also the primary source of complexity and bugs (which we will cover in &quot;Thread <strong>Synchronization</strong>&quot;).</li>
       <li>The <strong>OS Scheduler</strong> and Time-Slicing: The operating system's scheduler is the ultimate manager. On a single-core CPU, it creates the illusion of parallelism through a process called time-slicing. It gives each thread a tiny slice of CPU time (e.g., 20 milliseconds) to run. When the time is up, it performs a context switch: it saves the exact state of the current thread, loads the state of the next thread, and lets it run for its time slice. This switching happens so fast that it appears as though the threads are running simultaneously.</li>
       <li><strong>True Parallelism:</strong> On a modern multi-core CPU, the <strong>OS scheduler</strong> can assign different threads to run on different physical cores at the exact same time. If you have two threads and two cores, you can achieve true parallelism.</li>
@@ -493,7 +493,7 @@
 <p>The <code>System.Threading.Thread</code> class is the fundamental class in .NET for creating and controlling a thread directly. While modern C# offers higher-level, easier-to-use abstractions for <strong>concurrency</strong> (like the Task Parallel Library, which we'll see later), understanding the <code>Thread</code> class is essential for grasping the core principles of how threading works at a lower level. It gives you direct control over the execution path.</p>
 <p><strong>Key Members:</strong> Here are the most important properties and methods of the <code>Thread</code> class:</p>
     <ul>
-      <li><strong>Constructor:</strong> new Thread(<strong>ThreadStart</strong>) or new Thread(ParameterizedThreadStart): Creates a new thread object, associating it with a delegate that points to the method the thread will execute.</li>
+      <li><strong>Constructor:</strong> new Thread(<strong>ThreadStart</strong>) or new <code>Thread(ParameterizedThreadStart)</code>: Creates a new thread object, associating it with a delegate that points to the method the thread will execute.</li>
       <li><strong>Start():</strong> A <strong>non-blocking</strong> method that transitions the thread to a runnable state. The <strong>OS scheduler</strong> will then begin executing it.</li>
       <li><strong>Sleep(int milliseconds):</strong> A static method that pauses the currently executing thread for a specified duration.</li>
       <li><strong>Join():</strong> A <strong>blocking</strong> method that pauses the calling thread until the thread it is called on has completed its execution.</li>
@@ -506,7 +506,7 @@
     <h2 id="sec-31-lec-5-single-threaded-app">Lecture 5: Single-Threaded App</h2>
     <h3 id="sec-31-lec-5-single-threaded-app-introduction">Introduction</h3>
 <p>A single-threaded application executes all its tasks sequentially, one after the other, on the <strong>Main Thread</strong>. No task can begin until the previous task has completely finished. This is the simplest programming model to understand and debug, as the flow of execution is linear and predictable.</p>
-<p>However, it is not suitable for applications that need to remain responsive while performing long-running work. Execution Analysis In a single-threaded model, if TaskA takes 5 seconds and TaskB takes 5 seconds, the total execution time will be 10 seconds. The Main method will call HeavyTaskA() and will block—it will wait at that line of code without proceeding—until HeavyTaskA returns. Only then will it proceed to call HeavyTaskB().</p>
+<p>However, it is not suitable for applications that need to remain responsive while performing long-running work. Execution Analysis In a single-threaded model, if TaskA takes 5 seconds and TaskB takes 5 seconds, the total execution time will be 10 seconds. The Main method will call <code>HeavyTaskA()</code> and will block—it will wait at that line of code without proceeding—until HeavyTaskA returns. Only then will it proceed to call <code>HeavyTaskB()</code>.</p>
     <h3 id="sec-31-lec-5-single-threaded-app-example">Example</h3>
 <p>This example demonstrates the sequential nature of a single-threaded program. Notice in the output how <code>Task B started.</code> does not appear until after <code>Task A finished.</code> is printed.</p>
 
@@ -577,8 +577,8 @@ Main thread finished.</code></pre>
 <p>The 3-Step Process</p>
     <ol>
       <li><strong>Define the Work:</strong> Create the method that the new thread will execute. This method must have a void return type and, for a simple thread, no parameters.</li>
-      <li><strong>Create the Thread object:</strong> Instantiate a new Thread(). The constructor takes a delegate that points to your work method. The <strong>ThreadStart</strong> delegate is used for methods with no parameters. The compiler is smart enough that you can usually just pass the method name directly.</li>
-      <li><strong>Start the Thread:</strong> Call the thread.Start() method. This is a <strong>non-blocking</strong> call. It returns immediately to the calling thread after telling the <strong>OS scheduler</strong> to place the new thread in a &quot;runnable&quot; state. The OS will then begin executing it when CPU resources become available.</li>
+      <li><strong>Create the Thread object:</strong> Instantiate a new <code>Thread()</code>. The constructor takes a delegate that points to your work method. The <strong>ThreadStart</strong> delegate is used for methods with no parameters. The compiler is smart enough that you can usually just pass the method name directly.</li>
+      <li><strong>Start the Thread:</strong> Call the thread.<code>Start()</code> method. This is a <strong>non-blocking</strong> call. It returns immediately to the calling thread after telling the <strong>OS scheduler</strong> to place the new thread in a &quot;runnable&quot; state. The OS will then begin executing it when CPU resources become available.</li>
     </ol>
     <h3 id="sec-31-lec-6-multiple-threads-example">Example</h3>
 <p>Let's refactor the previous example to run <code>HeavyTaskA</code> and <code>HeavyTaskB</code> on separate, concurrent threads.</p>
@@ -612,23 +612,23 @@ Main thread finished.</code></pre>
 }</code></pre>
     </div>
   
-<p>Analyzing the Output: If you run this code, you will see the output from &quot;Task A&quot; and &quot;Task B&quot; <strong>interleaved</strong>. The <strong>OS scheduler</strong> switches between threadA and threadB, giving each a slice of CPU time. You will also see that the &quot;Main thread has finished&quot; message appears almost instantly, because the Start() calls did not block it. The application as a whole, however, will not exit until both background threads have also finished.</p>
+<p>Analyzing the Output: If you run this code, you will see the output from &quot;Task A&quot; and &quot;Task B&quot; <strong>interleaved</strong>. The <strong>OS scheduler</strong> switches between threadA and threadB, giving each a slice of CPU time. You will also see that the &quot;Main thread has finished&quot; message appears almost instantly, because the <code>Start()</code> calls did not block it. The application as a whole, however, will not exit until both background threads have also finished.</p>
 
     <h2 id="sec-31-lec-7-thread-sleep">Lecture 7: Thread.Sleep</h2>
     <h3 id="sec-31-lec-7-thread-sleep-introduction">Introduction</h3>
-<p>Thread.Sleep(int milliseconds) is a static method that pauses the currently executing thread for a specified duration. It is a way for a thread to voluntarily yield its time slice back to the operating system and enter a waiting state.</p>
+<p><code>Thread.Sleep(int milliseconds)</code> is a static method that pauses the currently executing thread for a specified duration. It is a way for a thread to voluntarily yield its time slice back to the operating system and enter a waiting state.</p>
     <h3 id="sec-31-lec-7-thread-sleep-how-it-works">How It Works: Internal State</h3>
-<p>Sleep(), the <strong>OS scheduler</strong> transitions it from a &quot;Running&quot; state to a <strong>WaitSleepJoin</strong> state. The OS will not schedule this thread to run on a CPU core again until the specified time interval has elapsed. It's important to understand that Sleep is not a precise timer.</p>
+<p><code>Sleep()</code>, the <strong>OS scheduler</strong> transitions it from a &quot;Running&quot; state to a <strong>WaitSleepJoin</strong> state. The OS will not schedule this thread to run on a CPU core again until the specified time interval has elapsed. It's important to understand that Sleep is not a precise timer.</p>
 <p>It guarantees a minimum pause, but the OS may take longer to reschedule the thread, especially on a busy system. You are telling the thread to sleep for at least the specified time. Special Use Cases</p>
     <ul>
-      <li>Thread.Sleep(0): This is a special signal to the OS. It tells the scheduler to immediately end the current thread's time slice and yield the CPU to any other threads of the same priority that are ready to run. If there are no other ready threads, the current thread may continue immediately.</li>
-      <li>Thread.Sleep(1): This is often used inside &quot;busy-wait&quot; loops (loops that continuously check a condition) to prevent the loop from consuming 100% of a CPU core. It yields to the <strong>OS scheduler</strong>, greatly reducing CPU usage while still checking the condition frequently.</li>
+      <li><code>Thread.Sleep(0)</code>: This is a special signal to the OS. It tells the scheduler to immediately end the current thread's time slice and yield the CPU to any other threads of the same priority that are ready to run. If there are no other ready threads, the current thread may continue immediately.</li>
+      <li><code>Thread.Sleep(1)</code>: This is often used inside &quot;busy-wait&quot; loops (loops that continuously check a condition) to prevent the loop from consuming 100% of a CPU core. It yields to the <strong>OS scheduler</strong>, greatly reducing CPU usage while still checking the condition frequently.</li>
     </ul>
     <h3 id="sec-31-lec-7-thread-sleep-example">Example</h3>
-<p>Using Thread.Sleep inside our task methods helps to simulate I/O operations (like waiting for a web request or a file to download) and makes the <strong>concurrent execution</strong> more obvious. The examples in the previous lectures already use Thread.Sleep(500) for this purpose.</p>
+<p>Using <code>Thread.Sleep</code> inside our task methods helps to simulate I/O operations (like waiting for a web request or a file to download) and makes the <strong>concurrent execution</strong> more obvious. The examples in the previous lectures already use <code>Thread.Sleep(500)</code> for this purpose.</p>
 
     <h2 id="sec-31-lec-8-thread-join-introduction">Lecture 8: Thread.Join Introduction</h2>
-<p>The instance method thread.Join() is a fundamental <strong>synchronization</strong> mechanism. It blocks the calling thread until the thread on which Join was called has completed its execution.</p>
+<p>The instance method thread.<code>Join()</code> is a fundamental <strong>synchronization</strong> mechanism. It blocks the calling thread until the thread on which Join was called has completed its execution.</p>
     <h3 id="sec-31-lec-8-thread-join-introduction-how-it-works">How It Works</h3>
 <p><strong>Waiting for Completion:</strong> Think of it like a project manager (the <strong>Main Thread</strong>) telling a team member (a worker thread) to go complete a task, and waiting until they return and say, &quot;I'm finished.&quot; The <code>Join()</code> method is that act of waiting. The Main Thread enters the <code>WaitSleepJoin</code> state until the worker thread terminates.</p>
 <p>Why and When to Use It Its primary use case is to ensure that one or more background computations are fully complete before the <strong>main thread</strong> proceeds. This is essential when:</p>
@@ -704,12 +704,12 @@ Main thread finished.</code></pre>
 
     <h2 id="sec-31-lec-10-thread-interrupt">Lecture 10: Thread.Interrupt</h2>
     <h3 id="sec-31-lec-10-thread-interrupt-introduction">Introduction</h3>
-<p>The thread.Interrupt() method is a mechanism for one thread to interrupt another thread that is in a blocked or waiting state. A thread is in this state (the <strong>WaitSleepJoin</strong> state) if it has called Thread.Sleep(), thread.Join(), or is waiting on a <strong>synchronization</strong> primitive like Monitor.Wait().</p>
+<p>The thread.<code>Interrupt()</code> method is a mechanism for one thread to interrupt another thread that is in a blocked or waiting state. A thread is in this state (the <strong>WaitSleepJoin</strong> state) if it has called <code>Thread.Sleep()</code>, thread.<code>Join()</code>, or is waiting on a <strong>synchronization</strong> primitive like <code>Monitor.Wait()</code>.</p>
     <h3 id="sec-31-lec-10-thread-interrupt-how-it-works">How It Works</h3>
-<p>When threadB calls threadA.Interrupt(), one of two things happens:</p>
+<p>When threadB calls threadA.<code>Interrupt()</code>, one of two things happens:</p>
     <ol>
       <li>If threadA is currently blocked in a waiting state, it will wake up immediately and a <strong>ThreadInterruptedException</strong> will be thrown on threadA.</li>
-      <li>If threadA is currently running (not blocked), the interrupt request is held. The next time threadA enters a waiting state, the exception will be thrown immediately. Why and When to Use It This is an older mechanism for implementing cooperative cancellation. It's a way to &quot;wake up&quot; a sleeping or waiting thread and signal that it should stop what it's doing and shut down gracefully. The waiting thread is expected to have a try...catch block to handle the <strong>ThreadInterruptedException</strong> and perform cleanup. Modern Practice: For all new code, the CancellationToken and CancellationTokenSource framework is the standard, safer, and more robust way to handle cancellation and should be used instead of Thread.Interrupt().</li>
+      <li>If threadA is currently running (not blocked), the interrupt request is held. The next time threadA enters a waiting state, the exception will be thrown immediately. Why and When to Use It This is an older mechanism for implementing cooperative cancellation. It's a way to &quot;wake up&quot; a sleeping or waiting thread and signal that it should stop what it's doing and shut down gracefully. The waiting thread is expected to have a try...<code>catch</code> block to handle the <strong>ThreadInterruptedException</strong> and perform cleanup. Modern Practice: For all new code, the <code>CancellationToken</code> and <code>CancellationTokenSource</code> framework is the standard, safer, and more robust way to handle cancellation and should be used instead of <code>Thread.Interrupt()</code>.</li>
     </ol>
     <h3 id="sec-31-lec-10-thread-interrupt-example">Example</h3>
 
@@ -751,9 +751,9 @@ workerThread.Interrupt();</code></pre>
     <h3 id="sec-31-lec-11-thread-states-how-it-works">How It Works</h3>
 <p>A Bitmask Enum ThreadState is a bitmask enum, which means a thread can technically be in multiple states at once (e.g., <strong>WaitSleepJoin</strong> and Background). Key States Explained</p>
     <ul>
-      <li><strong>Unstarted:</strong> The Thread object has been created, but the Start() method has not yet been called.</li>
+      <li><strong>Unstarted:</strong> The Thread object has been created, but the <code>Start()</code> method has not yet been called.</li>
       <li><strong>Running:</strong> The thread has been started and is either currently executing code on a CPU core or is ready and waiting for the <strong>OS scheduler</strong> to give it a time slice.</li>
-      <li><strong>WaitSleepJoin:</strong> The thread is blocked. It is not consuming CPU time and is waiting for something to happen (e.g., Thread.Sleep timer to elapse, another thread to Join, or a lock to be released).</li>
+      <li><strong>WaitSleepJoin:</strong> The thread is blocked. It is not consuming CPU time and is waiting for something to happen (e.g., <code>Thread.Sleep</code> timer to elapse, another thread to Join, or a lock to be released).</li>
       <li><strong>Stopped:</strong> The thread has completed execution and has terminated.</li>
       <li><strong>Background:</strong> This is a special flag, not a state in itself. It determines the thread's effect on the application's lifetime. Foreground vs. <strong>Background Threads</strong> This is a critical distinction for application stability.</li>
       <li><strong>Foreground Threads (Default):</strong> A .NET application will not terminate until all of its foreground threads have completed. If your Main method finishes but a foreground worker thread is still running, the process will hang and continue to run.</li>
@@ -805,7 +805,7 @@ workerThread.Start(5);</code></pre>
       <li>Create a normal class (e.g., Worker).</li>
       <li>Add public properties to this class to hold the data the thread needs (e.g., LoopCount, Message).</li>
       <li>Create an instance method in this class that will perform the work, using the data from its own properties.</li>
-      <li>In your Main method, you create an instance of this Worker class, set its properties, and then create a new Thread that points to the worker.Run() instance method. Why It's Better This method is completely <strong>type-safe</strong>. There is no casting from object involved. All the data the thread needs is neatly contained and strongly typed within its own dedicated object.</li>
+      <li>In your Main method, you create an instance of this Worker class, set its properties, and then create a new Thread that points to the worker.<code>Run()</code> instance method. Why It's Better This method is completely <strong>type-safe</strong>. There is no casting from object involved. All the data the thread needs is neatly contained and strongly typed within its own dedicated object.</li>
     </ol>
     <h3 id="sec-31-lec-13-custom-thread-object-example">Example</h3>
 
@@ -845,7 +845,7 @@ workerThread.Start();</code></pre>
 <p>A <strong>callback</strong> is a common programming pattern where you pass a method as an argument to another method. In the context of threading, it's a mechanism that allows a worker thread to notify the creating thread that it has completed its task and, optionally, to pass back a result.</p>
     <h3 id="sec-31-lec-14-callback-how-it-works">How It Works: Using Delegates</h3>
     <ol>
-      <li>Define a delegate for the <strong>callback</strong> method's signature. This delegate defines what the &quot;callback&quot; function must look like. For example, delegate void ResultCallback(string result);.</li>
+      <li>Define a delegate for the <strong>callback</strong> method's signature. This delegate defines what the &quot;callback&quot; function must look like. For example, delegate void <code>ResultCallback(string result)</code>;.</li>
       <li>The worker class's constructor will accept this delegate as a parameter and store it in a private field.</li>
       <li>When the worker thread finishes its long-running task, its very last step is to invoke the stored <strong>callback</strong> delegate, passing the result back.</li>
       <li>The <strong>main thread</strong> provides a method that matches the delegate signature and passes it when creating the worker object. This method will be executed when the work is done.</li>
@@ -969,16 +969,16 @@ public class Program
       <li><strong>The Critical Section:</strong> The restroom itself.</li>
       <li><strong>The Problem:</strong> If two people try to enter at the same time, it's chaos.</li>
       <li><strong>The Solution:</strong> A lock on the door.</li>
-      <li><strong>Mutual Exclusion:</strong> A person (thread) who wants to use the restroom must first acquire the lock. While they have the lock, the door is locked, and no one else can enter. Other people who arrive must wait in a queue. When the person is done, they release the lock, allowing the next person in the queue to acquire it and enter. C# provides several &quot;locking&quot; mechanisms, called <strong>synchronization</strong> primitives, to achieve this. The most fundamental of these is the Monitor class, which is exposed through the easy-to-use lock keyword.</li>
+      <li><strong>Mutual Exclusion:</strong> A person (thread) who wants to use the restroom must first acquire the lock. While they have the lock, the door is locked, and no one else can enter. Other people who arrive must wait in a queue. When the person is done, they release the lock, allowing the next person in the queue to acquire it and enter. C# provides several &quot;locking&quot; mechanisms, called <strong>synchronization</strong> primitives, to achieve this. The most fundamental of these is the Monitor class, which is exposed through the easy-to-use <code>lock</code> keyword.</li>
     </ul>
 
     <h2 id="sec-31-lec-17-monitor-introduction">Lecture 17: Monitor Introduction</h2>
-<p>The System.Threading.Monitor class is a low-level, powerful tool in .NET for providing synchronized access to a block of code by using an exclusive lock. While you will more commonly use the lock keyword, it's important to understand that the lock keyword is just a convenient syntax for what the Monitor class is doing behind the scenes.</p>
+<p>The <code>System.Threading.Monitor</code> class is a low-level, powerful tool in .NET for providing synchronized access to a block of code by using an exclusive lock. While you will more commonly use the <code>lock</code> keyword, it's important to understand that the <code>lock</code> keyword is just a convenient syntax for what the Monitor class is doing behind the scenes.</p>
     <h3 id="sec-31-lec-17-monitor-introduction-how-it-works">How It Works</h3>
 <p>Enter, Exit, and the Lock Object You need an object to act as the &quot;key&quot; for the lock. This should be a private readonly object field in your class. The two primary static methods are:</p>
     <ul>
       <li><strong>Monitor.Enter</strong>(object lockObject): A thread calls this to acquire an exclusive lock on the lockObject. If another thread already holds the lock, this thread will block (wait) until the lock is released.</li>
-      <li><strong>Monitor.Exit</strong>(object lockObject): The thread that holds the lock calls this to release it, allowing the next waiting thread to acquire it. The try...finally Pattern (Crucial) It is absolutely critical that Monitor.Exit is placed in a finally block. This guarantees that the lock is always released, even if an exception occurs inside the <strong>critical section</strong>. Forgetting to release a lock will cause all other threads waiting for it to be blocked forever, a condition known as a deadlock.</li>
+      <li><strong>Monitor.Exit</strong>(object lockObject): The thread that holds the lock calls this to release it, allowing the next waiting thread to acquire it. The try...finally Pattern (Crucial) It is absolutely critical that Monitor.Exit is placed in a <code>finally</code> block. This guarantees that the lock is always released, even if an exception occurs inside the <strong>critical section</strong>. Forgetting to release a lock will cause all other threads waiting for it to be blocked forever, a condition known as a deadlock.</li>
     </ul>
     <h3 id="sec-31-lec-17-monitor-introduction-example">Example</h3>
 <p><strong>Fixing the Race Condition:</strong></p>
@@ -1023,9 +1023,9 @@ public class Program
 
     <h2 id="sec-31-lec-18-lock">Lecture 18: lock</h2>
     <h3 id="sec-31-lec-18-lock-introduction">Introduction</h3>
-<p>The lock keyword is a much cleaner, safer, and the preferred C# language feature for achieving <strong>mutual exclusion</strong>. It simplifies the process of acquiring and releasing a lock on a shared resource.</p>
+<p>The <code>lock</code> keyword is a much cleaner, safer, and the preferred C# language feature for achieving <strong>mutual exclusion</strong>. It simplifies the process of acquiring and releasing a lock on a shared resource.</p>
     <h3 id="sec-31-lec-18-lock-how-it-works">How It Works: Syntactic Sugar</h3>
-<p>This is the key insight for interviews. The lock statement is just <strong>syntactic sugar</strong> for the <strong>Monitor.Enter</strong> and Monitor.Exit pattern wrapped in a try...finally block. When you write this:</p>
+<p>This is the key insight for interviews. The <code>lock</code> statement is just <strong>syntactic sugar</strong> for the <strong>Monitor.Enter</strong> and Monitor.Exit pattern wrapped in a try...<code>finally</code> block. When you write this:</p>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -1066,7 +1066,7 @@ finally
 <p>Why It's Better</p>
     <ul>
       <li><strong>Readability:</strong> It is far more concise and clearly expresses the intent of protecting a block of code.</li>
-      <li><strong>Safety:</strong> It makes it impossible to accidentally forget to release the lock, as the try...finally block is guaranteed by the compiler. This completely prevents <strong>deadlocks</strong> caused by unreleased locks. Best Practice: Always use the lock statement instead of manually using <strong>Monitor.Enter</strong>/Exit.</li>
+      <li><strong>Safety:</strong> It makes it impossible to accidentally forget to release the lock, as the try...<code>finally</code> block is guaranteed by the compiler. This completely prevents <strong>deadlocks</strong> caused by unreleased locks. Best Practice: Always use the <code>lock</code> statement instead of manually using <strong>Monitor.Enter</strong>/Exit.</li>
     </ul>
     <h3 id="sec-31-lec-18-lock-example">Example</h3>
 <p><strong>Refactoring with <code>lock</code>:</strong></p>
@@ -1110,8 +1110,8 @@ finally
       <li><strong>WaitOne():</strong> When a thread calls this method, it checks the state of the gate.</li>
       <li>If the gate is open (signaled), the thread passes through without <strong>blocking</strong>.</li>
       <li>If the gate is closed (non-signaled), the thread blocks and enters the <strong>WaitSleepJoin</strong> state until the gate is opened.</li>
-      <li><strong>Set():</strong> This method opens the gate by changing its state to signaled. This has a crucial effect: it releases all threads that are currently blocked on WaitOne().</li>
-      <li><strong>Reset():</strong> This method manually closes the gate, changing its state back to non-signaled. Any subsequent calls to WaitOne() will block again. The &quot;Manual&quot; part of its name is key: once you open the gate with Set(), it stays open until you explicitly close it with Reset(). Why and When to Use It Use a <strong>ManualResetEvent</strong> when you need one thread to signal to one or more other threads that a one-time event has occurred. It's perfect for scenarios like:</li>
+      <li><strong>Set():</strong> This method opens the gate by changing its state to signaled. This has a crucial effect: it releases all threads that are currently blocked on <code>WaitOne()</code>.</li>
+      <li><strong>Reset():</strong> This method manually closes the gate, changing its state back to non-signaled. Any subsequent calls to <code>WaitOne()</code> will block again. The &quot;Manual&quot; part of its name is key: once you open the gate with <code>Set()</code>, it stays open until you explicitly close it with <code>Reset()</code>. Why and When to Use It Use a <strong>ManualResetEvent</strong> when you need one thread to signal to one or more other threads that a one-time event has occurred. It's perfect for scenarios like:</li>
       <li>&quot;Initialization is complete, all worker threads can now proceed.&quot;</li>
       <li>&quot;A required resource is now available.&quot;</li>
       <li>Signaling the end of a process to multiple listeners.</li>
@@ -1155,9 +1155,9 @@ finally
 
     <h2 id="sec-31-lec-20-autoresetevent">Lecture 20: AutoResetEvent</h2>
     <h3 id="sec-31-lec-20-autoresetevent-introduction">Introduction</h3>
-<p>An <strong>AutoResetEvent</strong> is another gate-like <strong>synchronization</strong> primitive, very similar to ManualResetEvent. It also has WaitOne() and Set() methods and can be in a signaled or non-signaled state. However, it has one critical difference in behavior.</p>
+<p>An <strong>AutoResetEvent</strong> is another gate-like <strong>synchronization</strong> primitive, very similar to ManualResetEvent. It also has <code>WaitOne()</code> and <code>Set()</code> methods and can be in a signaled or non-signaled state. However, it has one critical difference in behavior.</p>
     <h3 id="sec-31-lec-20-autoresetevent-how-it-works">How It Works</h3>
-<p>The Automatic Reset This is the key distinction. When a thread is waiting on an <strong>AutoResetEvent</strong> and another thread calls Set() to open the gate, it allows only one waiting thread to pass through. Immediately after letting that single thread proceed, the gate automatically resets back to the closed (non-signaled) state.</p>
+<p>The Automatic Reset This is the key distinction. When a thread is waiting on an <strong>AutoResetEvent</strong> and another thread calls <code>Set()</code> to open the gate, it allows only one waiting thread to pass through. Immediately after letting that single thread proceed, the gate automatically resets back to the closed (non-signaled) state.</p>
 <p>Think of it like a subway turnstile: it unlocks to let one person through, and then immediately locks again. A <strong>ManualResetEvent</strong> is like a main gate that, once opened, lets everyone rush through until it's manually closed. Why and When to Use It Use an AutoResetEvent when you want to release waiting threads one at a time in a controlled, sequential manner.</p>
 <p>It's often used in <strong>producer-consumer</strong> scenarios where one thread produces a piece of data and then signals exactly one consumer thread to wake up and process it.</p>
     <h3 id="sec-31-lec-20-autoresetevent-example">Example</h3>
@@ -1205,15 +1205,15 @@ finally
 
     <h2 id="sec-31-lec-21-wait-and-pulse">Lecture 21: Wait and Pulse</h2>
     <h3 id="sec-31-lec-21-wait-and-pulse-introduction">Introduction</h3>
-<p>Monitor.Wait(), Monitor.Pulse(), and Monitor.PulseAll() are low-level methods on the Monitor class that allow threads to coordinate more advanced interactions while they are inside a locked region. They are used to build <strong>producer-consumer</strong> patterns where a thread needs to wait for a specific condition to become true before it can proceed.</p>
+<p><code>Monitor.Wait()</code>, <code>Monitor.Pulse()</code>, and <code>Monitor.PulseAll()</code> are low-level methods on the Monitor class that allow threads to coordinate more advanced interactions while they are inside a locked region. They are used to build <strong>producer-consumer</strong> patterns where a thread needs to wait for a specific condition to become true before it can proceed.</p>
     <h3 id="sec-31-lec-21-wait-and-pulse-how-it-works">How It Works</h3>
 <p>The Lock Token Exchange This pattern is complex and must be understood precisely.</p>
     <ol>
       <li>A &quot;consumer&quot; thread must first acquire a lock using lock(lockObject).</li>
       <li>Inside the lock, it checks a condition (e.g., while (queue.Count == 0)).</li>
-      <li>If the condition isn't met, it calls Monitor.Wait(lockObject). This method does two things atomically: it temporarily releases the lock and puts the current thread into a special waiting queue for that lock. Releasing the lock is crucial, as it allows other threads (like the producer) to enter the <strong>critical section</strong>.</li>
+      <li>If the condition isn't met, it calls <code>Monitor.Wait(lockObject)</code>. This method does two things atomically: it temporarily releases the lock and puts the current thread into a special waiting queue for that lock. Releasing the lock is crucial, as it allows other threads (like the producer) to enter the <strong>critical section</strong>.</li>
       <li>Another &quot;producer&quot; thread acquires the same lock. It does some work (e.g., adds an item to the queue).</li>
-      <li>The producer then calls Monitor.Pulse(lockObject) to wake up one waiting thread, or Monitor.PulseAll(lockObject) to wake up all waiting threads.</li>
+      <li>The producer then calls <code>Monitor.Pulse(lockObject)</code> to wake up one waiting thread, or <code>Monitor.PulseAll(lockObject)</code> to wake up all waiting threads.</li>
       <li>The woken-up consumer thread does not run immediately. It is moved from the waiting queue to the &quot;ready&quot; queue. It must now re-acquire the</li>
     </ol>
     <h3 id="sec-31-lec-21-wait-and-pulse-when-to-use-it">When to Use It</h3>
@@ -1284,15 +1284,15 @@ finally
       <li><strong>ManualResetEvent</strong></li>
       <li><strong>Purpose:</strong> To provide signaling.</li>
       <li><strong>Question it Answers:</strong> &quot;Has a specific, one-time event that I am waiting for already occurred?&quot;</li>
-      <li><strong>Analogy:</strong> A starting pistol for a race. Multiple threads can wait at the starting line (WaitOne()). When another thread fires the pistol (Set()), all waiting threads start the race. It's for notifying threads about a change in the application's state. When to Choose Which</li>
+      <li><strong>Analogy:</strong> A starting pistol for a race. Multiple threads can wait at the starting line (<code>WaitOne()</code>). When another thread fires the pistol (<code>Set()</code>), all waiting threads start the race. It's for notifying threads about a change in the application's state. When to Choose Which</li>
       <li>Choose lock when you need to protect a shared variable or a block of code to prevent <strong>race conditions</strong> during read/write operations. This is the most common synchronization need.</li>
       <li>Choose <strong>ManualResetEvent</strong> when you need one thread to broadcast a notification to multiple other threads, allowing them all to proceed at once after some condition has been met (like application initialization being complete). Because they solve different problems, you would use them in different parts of your application's logic, not typically to lock the same resource.</li>
     </ul>
 
     <h2 id="sec-31-lec-23-intro-to-concurrent-collections">Lecture 23: Intro to Concurrent Collections</h2>
     <h3 id="sec-31-lec-23-intro-to-concurrent-collections-introduction">Introduction</h3>
-<p>The standard collection classes we've learned about (List&lt;T&gt;, Dictionary&lt;TKey, TValue&gt;) are not <strong>thread-safe</strong>. If multiple threads try to add or remove items from a standard List&lt;T&gt; at the same time, the list's internal state (its internal array and count variable) can become corrupted, leading to lost data or exceptions.</p>
-<p>Before concurrent collections were introduced, the only way to solve this was to manually wrap every single access to the shared collection with a lock statement. This can be error-prone and can cause performance bottlenecks if many threads are competing for the same single lock.</p>
+<p>The standard collection classes we've learned about (<code>List&lt;T&gt;</code>, <code>Dictionary&lt;TKey, TValue&gt;</code>) are not <strong>thread-safe</strong>. If multiple threads try to add or remove items from a standard <code>List&lt;T&gt;</code> at the same time, the list's internal state (its internal array and count variable) can become corrupted, leading to lost data or exceptions.</p>
+<p>Before concurrent collections were introduced, the only way to solve this was to manually wrap every single access to the shared collection with a <code>lock</code> statement. This can be error-prone and can cause performance bottlenecks if many threads are competing for the same single lock.</p>
 <p>The concurrent collections, found in the <code>System.Collections.Concurrent</code> namespace, are a set of specialized collection classes designed from the ground up to be <strong>thread-safe</strong>. They use highly efficient, low-level synchronization mechanisms (like <strong>fine-grained locks</strong> and lock-free techniques) internally, allowing multiple threads to add and remove items safely and often more performantly than a manually locked collection.</p>
     <h3 id="sec-31-lec-23-intro-to-concurrent-collections-when-to-use">When to Use Them</h3>
 <p>You should use a concurrent collection whenever you have a scenario where multiple threads need to produce or consume items from a single, shared collection.</p>
@@ -1319,9 +1319,9 @@ lock (listLock)
 }</code></pre>
     </div>
   
-<p>This works, but the lock can become a bottleneck if additions are very frequent. The Modern Way: Using a Concurrent Collection We can replace the List&lt;T&gt; and the manual lock with a <strong>thread-safe</strong> collection. A <strong>ConcurrentBag</strong>&lt;T&gt; is an excellent choice for this. It is an unordered collection designed for scenarios where multiple threads are adding items concurrently.</p>
+<p>This works, but the lock can become a bottleneck if additions are very frequent. The Modern Way: Using a Concurrent Collection We can replace the <code>List&lt;T&gt;</code> and the manual lock with a <strong>thread-safe</strong> collection. A <code>ConcurrentBag</code>&lt;T&gt; is an excellent choice for this. It is an unordered collection designed for scenarios where multiple threads are adding items concurrently.</p>
     <h3 id="sec-31-lec-24-csv-with-threads-example">Example</h3>
-<p>This example simulates multiple threads processing data and adding it to a shared collection. Notice how the <strong>ConcurrentBag</strong> removes the need for any explicit locking in our code.</p>
+<p>This example simulates multiple threads processing data and adding it to a shared collection. Notice how the <code>ConcurrentBag</code> removes the need for any explicit locking in our code.</p>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -1355,9 +1355,9 @@ Console.WriteLine($&quot;Total items processed: {processedLines.Count}&quot;);
   
 <p>Other useful concurrent collections include:</p>
     <ul>
-      <li>ConcurrentQueue&lt;T&gt;: A <strong>thread-safe</strong> FIFO queue.</li>
-      <li>ConcurrentStack&lt;T&gt;: A <strong>thread-safe</strong> LIFO stack.</li>
-      <li>ConcurrentDictionary&lt;TKey, TValue&gt;: A <strong>thread-safe</strong> dictionary.</li>
+      <li><code>ConcurrentQueue&lt;T&gt;</code>: A <strong>thread-safe</strong> FIFO queue.</li>
+      <li><code>ConcurrentStack&lt;T&gt;</code>: A <strong>thread-safe</strong> LIFO stack.</li>
+      <li><code>ConcurrentDictionary&lt;TKey, TValue&gt;</code>: A <strong>thread-safe</strong> dictionary.</li>
     </ul>
 
     <h2 id="sec-31-lec-25-semaphore">Lecture 25: Semaphore</h2>
@@ -1367,10 +1367,10 @@ Console.WriteLine($&quot;Total items processed: {processedLines.Count}&quot;);
 <p>The Bouncer Analogy Think of a semaphore like a bouncer at a nightclub that has a maximum capacity of 10 people.</p>
     <ul>
       <li>The semaphore is initialized with a count of 10.</li>
-      <li>When a thread wants to &quot;enter the club&quot; (access the resource), it calls WaitOne() (or Wait() on SemaphoreSlim). This decrements the count.</li>
+      <li>When a thread wants to &quot;enter the club&quot; (access the resource), it calls <code>WaitOne()</code> (or <code>Wait()</code> on SemaphoreSlim). This decrements the count.</li>
       <li>If the count is greater than zero, the thread is allowed in.</li>
       <li>If the count is already zero, the thread must wait outside until someone leaves.</li>
-      <li>When a thread is finished with the resource, it calls Release(), which increments the count and allows one waiting thread to enter.</li>
+      <li>When a thread is finished with the resource, it calls <code>Release()</code>, which increments the count and allows one waiting thread to enter.</li>
     </ul>
     <h3 id="sec-31-lec-25-semaphore-when-to-use-it">When to Use It</h3>
 <p>Use a semaphore to control access to a limited pool of resources.</p>
@@ -1469,7 +1469,7 @@ singleInstanceMutex.ReleaseMutex();</code></pre>
     <ol>
       <li>When you want to run a task, you queue it to the <strong>thread pool</strong> (e.g., using <strong>ThreadPool.QueueUserWorkItem</strong>).</li>
       <li>The pool picks up your task and assigns it to the next available worker thread.</li>
-      <li>When the task is done, the thread is not destroyed. It is returned to the pool, ready to execute the next task. This reuse of threads avoids the expensive creation/destruction overhead. Modern Usage: <strong>Task.Run</strong>() Important Best Practice: In all modern C#, you should never use ThreadPool.QueueUserWorkItem directly. You should use the Task Parallel Library (TPL), specifically Task.Run(). Task.Run(() =&gt;</li>
+      <li>When the task is done, the thread is not destroyed. It is returned to the pool, ready to execute the next task. This reuse of threads avoids the expensive creation/destruction overhead. Modern Usage: <code>Task.Run</code>() Important Best Practice: In all modern C#, you should never use <code>ThreadPool</code>.QueueUserWorkItem directly. You should use the Task Parallel Library (TPL), specifically <code>Task.Run()</code>. <code>Task.Run</code>(() =&gt;</li>
     </ol>
 
     <div class="code-block-container">
@@ -1495,10 +1495,10 @@ singleInstanceMutex.ReleaseMutex();</code></pre>
 <p>A <strong>CountdownEvent</strong> is a <strong>synchronization</strong> primitive used to wait for a specific number of signals to occur. It allows a <strong>main thread</strong> to start multiple parallel operations and then wait for all of them to complete before it proceeds.</p>
     <h3 id="sec-31-lec-28-countdownevent-how-it-works">How It Works</h3>
     <ol>
-      <li>You initialize the <strong>CountdownEvent</strong> with a count, representing the number of tasks you are waiting for. For example, new CountdownEvent(3).</li>
-      <li>The <strong>main thread</strong> calls myEvent.Wait(). This will block the main thread until the event's internal count reaches zero.</li>
-      <li>Multiple worker threads perform their tasks. Each time a worker finishes its task, it calls myEvent.Signal(), which decrements the internal counter by one.</li>
-      <li>When the final worker calls Signal(), the count becomes zero. This automatically releases the <strong>main thread</strong> that was blocked on Wait().</li>
+      <li>You initialize the <strong>CountdownEvent</strong> with a count, representing the number of tasks you are waiting for. For example, new <code>CountdownEvent(3)</code>.</li>
+      <li>The <strong>main thread</strong> calls myEvent.<code>Wait()</code>. This will block the main thread until the event's internal count reaches zero.</li>
+      <li>Multiple worker threads perform their tasks. Each time a worker finishes its task, it calls myEvent.<code>Signal()</code>, which decrements the internal counter by one.</li>
+      <li>When the final worker calls <code>Signal()</code>, the count becomes zero. This automatically releases the <strong>main thread</strong> that was blocked on <code>Wait()</code>.</li>
     </ol>
     <h3 id="sec-31-lec-28-countdownevent-when-to-use-it">When to Use It</h3>
 <p>It is perfect for &quot;<strong>fork-join</strong>&quot; scenarios, where a <strong>main thread</strong> &quot;forks&quot; its work out to multiple workers and then needs to &quot;join&quot; them all back together before continuing.</p>
@@ -1547,11 +1547,11 @@ static void Worker(string id, int sleepTime)
       <div class="callout-content">
         <ul>
       <li>Shared Resources Lead to <strong>Race Conditions</strong>: This is the core problem of multithreading. Unsynchronized access to shared data will lead to corruption.</li>
-      <li>lock is Your Primary Tool for <strong>Mutual Exclusion</strong>: For protecting a critical section of code to prevent race conditions, the lock statement is your standard, safe, and go-to solution.</li>
+      <li>lock is Your Primary Tool for <strong>Mutual Exclusion</strong>: For protecting a critical section of code to prevent race conditions, the <code>lock</code> statement is your standard, safe, and go-to solution.</li>
       <li><strong>Signaling with Events:</strong> Use <strong>ManualResetEvent</strong> to signal a one-time event to many threads simultaneously. Use AutoResetEvent to release waiting threads one by one. Use CountdownEvent to wait for a fixed number of tasks to complete.</li>
-      <li>Use Concurrent Collections for Shared Data: For shared lists, dictionaries, etc., always prefer the <strong>thread-safe</strong> collections in System.Collections.Concurrent (like <strong>ConcurrentBag</strong> or ConcurrentDictionary) over manually locking a standard collection.</li>
+      <li>Use Concurrent Collections for Shared Data: For shared lists, dictionaries, etc., always prefer the <strong>thread-safe</strong> collections in <code>System.Collections.Concurrent</code> (like <code>ConcurrentBag</code> or <code>ConcurrentDictionary</code>) over manually locking a standard collection.</li>
       <li><strong>Mutex</strong> is for <strong>Cross-Process Synchronization</strong>: Remember that Mutex is the special tool needed when you need to synchronize access to a system- wide resource across different applications, not just different threads in the same application.</li>
-      <li><strong>Task.Run</strong> is the Modern Way to Use the <strong>Thread Pool</strong>: In modern C#, always use Task.Run() to execute work on a background thread. It is a higher-level, more powerful, and safer abstraction than using the ThreadPool directly.</li>
+      <li><code>Task.Run</code> is the Modern Way to Use the <strong>Thread Pool</strong>: In modern C#, always use <code>Task.Run()</code> to execute work on a background thread. It is a higher-level, more powerful, and safer abstraction than using the <code>ThreadPool</code> directly.</li>
     </ul>
 
       </div>

@@ -875,6 +875,19 @@ body.sidebar-collapsed .docs-main-container {
   box-sizing: border-box;
 }
 
+.code-block-container.code-block-output {
+  border-left: 3px solid #10b981;
+  background: #09111a;
+}
+
+.code-block-container.code-block-output .code-header {
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.code-block-container.code-block-output .code-lang-label {
+  color: #6ee7b7;
+}
+
 .code-header {
   display: flex;
   align-items: center;
