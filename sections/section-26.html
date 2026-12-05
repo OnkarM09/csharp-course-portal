@@ -525,9 +525,9 @@ string s2 = &quot;Hello World&quot;;</code></pre>
 
     <h2 id="sec-26-lec-4-the-system-string-class">Lecture 3: The System.String class</h2>
     <h3 id="sec-26-lec-4-the-system-string-class-introduction">Introduction</h3>
-<p>The string keyword in C# is not a true primitive type; it is a convenient alias for the System.String class. This is a fundamental concept. Because string is an alias for a class, every string variable you create is a true object, which gives it access to a rich set of powerful instance methods for manipulation and inspection.</p>
+<p>The <code>string</code> keyword in C# is not a true primitive type; it is a convenient alias for the <code>System.String</code> class. This is a fundamental concept. Because string is an alias for a class, every string variable you create is a true object, which gives it access to a rich set of powerful instance methods for manipulation and inspection.</p>
     <h3 id="sec-26-lec-4-the-system-string-class-how-it-works">How It Works</h3>
-<p>When you write string name = &quot;John&quot;;, the compiler treats it exactly as if you had written System.String name = &quot;John&quot;;. This means you can call methods directly on the variable or even on a <strong>string literal</strong>.</p>
+<p>When you write string name = &quot;John&quot;;, the compiler treats it exactly as if you had written <code>System.String</code> name = &quot;John&quot;;. This means you can call methods directly on the variable or even on a <strong>string literal</strong>.</p>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -585,10 +585,10 @@ Console.WriteLine($&quot;Original userInput is still unchanged: {userInput}&quot
 
     <h2 id="sec-26-lec-6-substring">Lecture 5: Substring()</h2>
     <h3 id="sec-26-lec-6-substring-introduction">Introduction</h3>
-<p>The Substring() method allows you to extract a portion of a string, creating a new string from a part of the original. Method Overloads</p>
+<p>The <code>Substring()</code> method allows you to extract a portion of a string, creating a new string from a part of the original. Method Overloads</p>
     <ol>
       <li><strong>string Substring(int startIndex):</strong> Returns a new string that is a substring of the original. The substring starts at the specified startIndex and continues to the end of the string.</li>
-      <li>string Substring(int startIndex, int length): Returns a new string that is a substring of the original. The substring starts at startIndex and has a specified length.</li>
+      <li>string <code>Substring(int startIndex, int length)</code>: Returns a new string that is a substring of the original. The substring starts at startIndex and has a specified length.</li>
     </ol>
     <h3 id="sec-26-lec-6-substring-how-it-works">How It Works</h3>
 <p>Like all string manipulation methods, Substring is <strong>immutable</strong>. It allocates new memory for the new, shorter string and returns a reference to it. The original string remains untouched.</p>
@@ -617,10 +617,10 @@ Console.WriteLine($&quot;Extracted ID: {id}&quot;); // Output: 12345</code></pre
 
     <h2 id="sec-26-lec-7-replace">Lecture 6: Replace()</h2>
     <h3 id="sec-26-lec-7-replace-introduction">Introduction</h3>
-<p>The Replace() method is used to find all occurrences of a specified character or string within the current string and replace them with another character or string. Method Overloads</p>
+<p>The <code>Replace()</code> method is used to find all occurrences of a specified character or string within the current string and replace them with another character or string. Method Overloads</p>
     <ul>
-      <li>string Replace(char oldChar, char newChar): Replaces all occurrences of a character.</li>
-      <li>string Replace(string oldValue, string newValue): Replaces all occurrences of a string.</li>
+      <li>string <code>Replace(char oldChar, char newChar)</code>: Replaces all occurrences of a character.</li>
+      <li>string <code>Replace(string oldValue, string newValue)</code>: Replaces all occurrences of a string.</li>
     </ul>
     <h3 id="sec-26-lec-7-replace-how-it-works">How It Works</h3>
 <p>This method is <strong>case-sensitive</strong>. It returns a new string with the replacements made. If the oldValue is not found in the string, it returns a reference to the original, unchanged string.</p>
@@ -650,7 +650,7 @@ Console.WriteLine($&quot;Web-friendly path: {webPath}&quot;);</code></pre>
 
     <h2 id="sec-26-lec-8-format">Lecture 7: Format()</h2>
     <h3 id="sec-26-lec-8-format-introduction">Introduction</h3>
-<p>String.Format() is a powerful static method that allows you to create a new string by inserting formatted values into placeholders within a template string. This technique is known as <strong>composite formatting</strong>.</p>
+<p><code>String.Format()</code> is a powerful static method that allows you to create a new string by inserting formatted values into placeholders within a template string. This technique is known as <strong>composite formatting</strong>.</p>
     <h3 id="sec-26-lec-8-format-how-it-works">How It Works</h3>
 <p>The method takes a format string containing numbered placeholders (e.g., <code>{0}</code>, <code>{1}</code>) and a list of arguments. It replaces each placeholder with the string representation of the corresponding argument from the list. You can also include <strong>format specifiers</strong> to control how the value is displayed (e.g., formatting a number as currency or a date in a specific style).</p>
 <p><strong>String Interpolation ($) &mdash; The Modern Alternative:</strong> While <code>String.Format</code> is powerful, <strong>string interpolation</strong>, introduced in C# 6.0, is the modern, more readable, and preferred way to format strings. You prefix the string with a <code>$</code> and place the variable names directly inside curly braces <code>{}</code>. The compiler translates this into <code>String.Format</code> or optimized string-handler calls behind the scenes.</p>
@@ -684,11 +684,11 @@ Console.WriteLine(interpolatedString);
 
     <h2 id="sec-26-lec-9-isnullorempty">Lecture 8: IsNullOrEmpty</h2>
     <h3 id="sec-26-lec-9-isnullorempty-introduction">Introduction</h3>
-<p><strong>String.IsNullOrEmpty</strong> is a static utility method that provides a convenient and safe way to check if a string is either null or an empty string (&quot;&quot;). It combines two common checks into a single, highly readable method call.</p>
+<p><code>String.IsNullOrEmpty</code> is a static utility method that provides a convenient and safe way to check if a string is either null or an empty string (&quot;&quot;). It combines two common checks into a single, highly readable method call.</p>
     <h3 id="sec-26-lec-9-isnullorempty-how-it-works">How It Works</h3>
-<p>This method is a simple shortcut for the common condition: if (myString == null || myString == &quot;&quot;). By using IsNullOrEmpty, you first guard against a <strong>NullReferenceException</strong> (by checking for null) and then check if the string has any characters.</p>
+<p>This method is a simple shortcut for the common condition: if (myString == null || myString == &quot;&quot;). By using IsNullOrEmpty, you first guard against a <code>NullReferenceException</code> (by checking for null) and then check if the string has any characters.</p>
     <h3 id="sec-26-lec-9-isnullorempty-when-to-use-it">When to Use It</h3>
-<p>This should be your standard way to check for empty or non-existent string data, especially when validating method parameters or user input. It prevents <strong>NullReferenceException</strong> errors and makes your code's intent clearer than writing out the full || condition.</p>
+<p>This should be your standard way to check for empty or non-existent string data, especially when validating method parameters or user input. It prevents <code>NullReferenceException</code> errors and makes your code's intent clearer than writing out the full || condition.</p>
     <h3 id="sec-26-lec-9-isnullorempty-example">Example</h3>
 
     <div class="code-block-container">
@@ -719,9 +719,9 @@ ProcessUsername(null);      // Output: Username cannot be empty. Process halted.
 
     <h2 id="sec-26-lec-10-split">Lecture 9: Split</h2>
     <h3 id="sec-26-lec-10-split-introduction">Introduction</h3>
-<p>The Split() method is an instance method that breaks a string into an array of <strong>substrings</strong> based on a specified set of delimiters. It is an essential tool for parsing structured string data.</p>
+<p>The <code>Split()</code> method is an instance method that breaks a string into an array of <strong>substrings</strong> based on a specified set of delimiters. It is an essential tool for parsing structured string data.</p>
     <h3 id="sec-26-lec-10-split-how-it-works">How It Works</h3>
-<p>The most common overload takes an array of characters (char[]) to use as <strong>delimiters</strong>. A very useful second parameter is StringSplitOptions.RemoveEmptyEntries, which tells the method to discard any empty strings that result from the split. This is helpful when your data might have multiple delimiters next to each other (e.g., &quot;apple,,banana&quot;).</p>
+<p>The most common overload takes an array of characters (char[]) to use as <strong>delimiters</strong>. A very useful second parameter is <code>StringSplitOptions.RemoveEmptyEntries</code>, which tells the method to discard any empty strings that result from the split. This is helpful when your data might have multiple delimiters next to each other (e.g., &quot;apple,,banana&quot;).</p>
     <h3 id="sec-26-lec-10-split-when-to-use-it">When to Use It</h3>
 <p>Use Split whenever you need to parse a single string that contains multiple pieces of data separated by a consistent character. The most common use case is parsing a line from a comma-separated value (<strong>CSV</strong>) file.</p>
     <h3 id="sec-26-lec-10-split-example">Example</h3>
@@ -757,15 +757,15 @@ Console.WriteLine(&quot;\nClean tags: &quot; + String.Join(&quot;, &quot;, clean
 
     <h2 id="sec-26-lec-11-trim">Lecture 10: Trim</h2>
     <h3 id="sec-26-lec-11-trim-introduction">Introduction</h3>
-<p>The Trim() method is an instance method used to create a new string by removing all <strong>leading and trailing whitespace</strong> characters from the original string.</p>
+<p>The <code>Trim()</code> method is an instance method used to create a new string by removing all <strong>leading and trailing whitespace</strong> characters from the original string.</p>
     <h3 id="sec-26-lec-11-trim-how-it-works">How It Works</h3>
-<p>&quot;Whitespace&quot; includes common characters like spaces, tabs (\t), and newlines (\n). The Trim() method does not affect whitespace within the middle of the string. It has two variations:</p>
+<p>&quot;Whitespace&quot; includes common characters like spaces, tabs (\t), and newlines (\n). The <code>Trim()</code> method does not affect whitespace within the middle of the string. It has two variations:</p>
     <ul>
       <li><strong>TrimStart():</strong> Removes whitespace only from the beginning of the string.</li>
       <li><strong>TrimEnd():</strong> Removes whitespace only from the end of the string. Like all string methods, it is <strong>immutable</strong> and returns a new string.</li>
     </ul>
     <h3 id="sec-26-lec-11-trim-when-to-use-it">When to Use It</h3>
-<p>It is essential for cleaning up user input before processing or saving it. Users frequently add accidental leading or trailing spaces when typing. Trim() ensures that these extra spaces don't cause issues in comparisons, database lookups, or file paths.</p>
+<p>It is essential for cleaning up user input before processing or saving it. Users frequently add accidental leading or trailing spaces when typing. <code>Trim()</code> ensures that these extra spaces don't cause issues in comparisons, database lookups, or file paths.</p>
     <h3 id="sec-26-lec-11-trim-example">Example</h3>
 
     <div class="code-block-container">
@@ -791,7 +791,7 @@ string cleanEnd = messyPath.TrimEnd();     // &quot; 	C:\\MyFiles\\&quot;</code>
 
     <h2 id="sec-26-lec-12-tochararray">Lecture 11: ToCharArray</h2>
     <h3 id="sec-26-lec-12-tochararray-introduction">Introduction</h3>
-<p>The ToCharArray() method is a simple instance method that converts a string into a <strong>character array</strong> (char[]).</p>
+<p>The <code>ToCharArray()</code> method is a simple instance method that converts a string into a <strong>character array</strong> (char[]).</p>
     <h3 id="sec-26-lec-12-tochararray-how-it-works">How It Works</h3>
 <p>It creates a new <strong>character array</strong> where each element of the array is a character from the original string, in the same order.</p>
     <h3 id="sec-26-lec-12-tochararray-when-to-use-it">When to Use It</h3>
@@ -825,10 +825,10 @@ Console.WriteLine($&quot;Reversed: {reversed}&quot;); // Output: olleH</code></p
 <p><strong>The <code>==</code> Operator:</strong> This is a critical interview point. For most reference types, the <code>==</code> operator performs <strong>reference equality</strong> (checking if two variables point to the same object). However, the <code>string</code> type overloads this operator to perform a value equality check, so <code>s1 == s2</code> compares the actual character contents of the strings. The comparison it performs is <strong>case-sensitive</strong> and <strong>culture-aware</strong>.</p>
 <p><strong>The <code>String.Equals()</code> Method &amp; <code>StringComparison</code> Enum:</strong> For more control, use the static <code>String.Equals()</code> method. Its most robust overload is <code>public static bool Equals(string a, string b, StringComparison comparisonType)</code>, where the <code>StringComparison</code> enum specifies how the comparison should be performed:</p>
     <ul>
-      <li><strong>StringComparison</strong>.Ordinal: This performs a fast, <strong>byte-by-byte comparison</strong>. It does not consider <strong>linguistic rules</strong>. It is the best choice for performance and should be used when comparing things that are not for human display, like file paths, API keys, or protocol identifiers.</li>
-      <li><strong>StringComparison</strong>.OrdinalIgnoreCase: Same as Ordinal, but case- insensitive. This is the recommended choice for most <strong>case-insensitive</strong> comparisons.</li>
-      <li><strong>StringComparison</strong>.CurrentCulture: This performs a slower comparison that respects the <strong>linguistic rules</strong> of the user's current operating system culture (e.g., how different cultures sort characters).</li>
-      <li><strong>StringComparison</strong>.CurrentCultureIgnoreCase: Same as CurrentCulture, but <strong>case-insensitive</strong>. Use this when comparing strings for display to an end-user where cultural context matters.</li>
+      <li><code>StringComparison</code>.Ordinal: This performs a fast, <strong>byte-by-byte comparison</strong>. It does not consider <strong>linguistic rules</strong>. It is the best choice for performance and should be used when comparing things that are not for human display, like file paths, API keys, or protocol identifiers.</li>
+      <li><code>StringComparison</code>.OrdinalIgnoreCase: Same as Ordinal, but case- insensitive. This is the recommended choice for most <strong>case-insensitive</strong> comparisons.</li>
+      <li><code>StringComparison</code>.CurrentCulture: This performs a slower comparison that respects the <strong>linguistic rules</strong> of the user's current operating system culture (e.g., how different cultures sort characters).</li>
+      <li><code>StringComparison</code>.CurrentCultureIgnoreCase: Same as CurrentCulture, but <strong>case-insensitive</strong>. Use this when comparing strings for display to an end-user where cultural context matters.</li>
     </ul>
     <h3 id="sec-26-lec-13-equals-example">Example</h3>
 
@@ -855,11 +855,11 @@ Console.WriteLine($&quot;Current Culture comparison: {areEqualCulture}&quot;);</
     </div>
 
     <h2 id="sec-26-lec-14-join-introduction">Lecture 13: Join Introduction</h2>
-<p><strong>String.Join</strong> is a powerful static method that does the opposite of Split. It concatenates the elements of a collection (like an array or List&lt;string&gt;) into a single new string, inserting a specified separator between each element.</p>
+<p><code>String.Join</code> is a powerful static method that does the opposite of Split. It concatenates the elements of a collection (like an array or <code>List&lt;string&gt;</code>) into a single new string, inserting a specified separator between each element.</p>
     <h3 id="sec-26-lec-14-join-introduction-how-it-works">How It Works</h3>
 <p>It takes a separator string and a collection of items. It iterates through the collection, efficiently building a new string by appending each item's string representation and the separator.</p>
     <h3 id="sec-26-lec-14-join-introduction-when-to-use-it">When to Use It</h3>
-<p>Use <strong>String.Join</strong> anytime you need to create a formatted, delimited string from a list of items. It is far more efficient and cleaner than using a loop and manually appending strings with a + operator. Common uses include creating a comma-separated list for display or generating a line for a <strong>CSV</strong> file.</p>
+<p>Use <code>String.Join</code> anytime you need to create a formatted, delimited string from a list of items. It is far more efficient and cleaner than using a loop and manually appending strings with a + operator. Common uses include creating a comma-separated list for display or generating a line for a <strong>CSV</strong> file.</p>
     <h3 id="sec-26-lec-14-join-introduction-example">Example</h3>
 
     <div class="code-block-container">
@@ -883,7 +883,7 @@ Console.WriteLine(fullPath); // Output: C:\Users\JohnDoe\Documents</code></pre>
 
     <h2 id="sec-26-lec-15-compareto">Lecture 14: CompareTo</h2>
     <h3 id="sec-26-lec-15-compareto-introduction">Introduction</h3>
-<p>The CompareTo method is an instance method that compares the current string object to another string to determine their relative position in a sort order. This method is the implementation of the <strong>IComparable</strong> interface for strings, and it's what methods like Array.Sort and List&lt;T&gt;.Sort use under the hood to sort strings alphabetically.</p>
+<p>The CompareTo method is an instance method that compares the current string object to another string to determine their relative position in a sort order. This method is the implementation of the <code>IComparable</code> interface for strings, and it's what methods like <code>Array.Sort</code> and <code>List&lt;T&gt;</code>.Sort use under the hood to sort strings alphabetically.</p>
     <h3 id="sec-26-lec-15-compareto-how-it-works">How It Works</h3>
 <p>The Return Value CompareTo returns an integer with a specific meaning:</p>
     <ul>
@@ -923,7 +923,7 @@ Console.WriteLine($&quot;Comparing '{s1}' to '{s3}': {result3}&quot;); // Output
 <p>These are simple but very useful boolean instance methods for checking if a string begins or ends with a specific substring. How They Work</p>
     <ul>
       <li><strong>bool StartsWith(string value):</strong> Returns true if the string instance begins with the specified substring.</li>
-      <li><strong>bool EndsWith(string value):</strong> Returns true if the string instance ends with the specified substring. By default, these comparisons are <strong>case-sensitive</strong>. However, they have important overloads that accept a <strong>StringComparison</strong> enum value, allowing you to easily perform case-insensitive checks.</li>
+      <li><strong>bool EndsWith(string value):</strong> Returns true if the string instance ends with the specified substring. By default, these comparisons are <strong>case-sensitive</strong>. However, they have important overloads that accept a <code>StringComparison</code> enum value, allowing you to easily perform case-insensitive checks.</li>
     </ul>
     <h3 id="sec-26-lec-16-startswith-and-endswith-example">Example</h3>
 
@@ -958,7 +958,7 @@ if (url.StartsWith(&quot;https://&quot;))
     <h3 id="sec-26-lec-17-contains-introduction">Introduction</h3>
 <p>The Contains method is a boolean instance method that checks if a specified substring exists anywhere within the string.</p>
     <h3 id="sec-26-lec-17-contains-how-it-works">How It Works</h3>
-<p>It returns true if the substring is found, and false otherwise. Like StartsWith and EndsWith, it is <strong>case-sensitive</strong> by default. Modern versions of .NET include an overload that accepts a <strong>StringComparison</strong> enum for case-insensitive checks.</p>
+<p>It returns true if the substring is found, and false otherwise. Like StartsWith and EndsWith, it is <strong>case-sensitive</strong> by default. Modern versions of .NET include an overload that accepts a <code>StringComparison</code> enum for case-insensitive checks.</p>
 
     <div class="callout callout-tip">
       <div class="callout-header">
@@ -1030,7 +1030,7 @@ Console.WriteLine($&quot;Filename is: {filename}&quot;); // Output: MyFile.txt</
 
     <h2 id="sec-26-lec-19-isnullorwhitespace">Lecture 18: IsNullOrWhiteSpace</h2>
     <h3 id="sec-26-lec-19-isnullorwhitespace-introduction">Introduction</h3>
-<p><strong>String.IsNullOrWhiteSpace</strong> is a static utility method that provides a robust check for &quot;empty&quot; strings. It is an enhancement over String.IsNullOrEmpty.</p>
+<p><code>String.IsNullOrWhiteSpace</code> is a static utility method that provides a robust check for &quot;empty&quot; strings. It is an enhancement over <code>String.IsNullOrEmpty</code>.</p>
     <h3 id="sec-26-lec-19-isnullorwhitespace-how-it-works">How It Works</h3>
 <p>This method returns true if a string is:</p>
     <ul>
@@ -1294,7 +1294,7 @@ vowelCount, out int consonantCount)
   
     <h3 id="sec-26-lec-20-strings-with-for-loop-example-8">Example 8: Remove Duplicate Characters</h3>
 <p><strong>Task:</strong> Return a new string with all duplicate characters removed (e.g., &quot;programming&quot; becomes &quot;progamin&quot;).</p>
-<p><strong>Logic:</strong> Iterate through the input string and use a <code>HashSet&lt;char&gt;</code> to track characters you have already seen and added to your result. A <code>HashSet</code> provides an extremely fast O(1) <code>Contains</code> check.</p>
+<p><strong>Logic:</strong> Iterate through the input string and use a <code>HashSet&lt;char&gt;</code> to track characters you have already seen and added to your result. A <code>HashSet</code> provides an extremely fast <code>O(1)</code> <code>Contains</code> check.</p>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -1556,10 +1556,10 @@ public int Atoi(string s)
     <ul>
       <li><strong>Append(value):</strong> Adds text or the string representation of an object to the end of the buffer.</li>
       <li><strong>AppendLine(value):</strong> Adds text followed by a new line character.</li>
-      <li>Insert(index, value): Inserts text at a specific position.</li>
-      <li>Remove(startIndex, length): Removes a specified number of characters.</li>
-      <li>Replace(oldValue, newValue): Replaces all occurrences of a string with another.</li>
-      <li><strong>ToString():</strong> This is the final step. It converts the mutable <strong>StringBuilder</strong> content into a regular, <strong>immutable</strong> string.</li>
+      <li><code>Insert(index, value)</code>: Inserts text at a specific position.</li>
+      <li><code>Remove(startIndex, length)</code>: Removes a specified number of characters.</li>
+      <li><code>Replace(oldValue, newValue)</code>: Replaces all occurrences of a string with another.</li>
+      <li><strong>ToString():</strong> This is the final step. It converts the mutable <code>StringBuilder</code> content into a regular, <strong>immutable</strong> string.</li>
     </ul>
     <h3 id="sec-26-lec-21-stringbuilder-example">Example: Efficient String Concatenation</h3>
 
@@ -1594,18 +1594,18 @@ Console.WriteLine(&quot;Done. The final string is very long.&quot;);
 
     <h2 id="sec-26-lec-22-datetime">Lecture 21: DateTime</h2>
     <h3 id="sec-26-lec-22-datetime-introduction">Introduction</h3>
-<p>The <strong>DateTime</strong> struct is the primary type in .NET for representing a specific moment in time, including both the date and the time of day. As it is a struct, it is a <strong>value type</strong> and cannot be null (though DateTime? can be). Creating DateTime Instances</p>
+<p>The <code>DateTime</code> struct is the primary type in .NET for representing a specific moment in time, including both the date and the time of day. As it is a struct, it is a <strong>value type</strong> and cannot be null (though <code>DateTime</code>? can be). Creating <code>DateTime</code> Instances</p>
     <ul>
       <li>Current Time:</li>
-      <li><strong>DateTime</strong>.Now: Gets a DateTime object set to the current date and time on the local machine, respecting its time zone settings. Use this for display purposes for the user.</li>
-      <li><strong>DateTime</strong>.UtcNow: Gets the current <strong>Coordinated Universal Time</strong>. This is the recommended choice for storing timestamps in a database or logs, as it is unambiguous and not affected by daylight saving changes or server locations.</li>
+      <li><code>DateTime</code>.Now: Gets a <code>DateTime</code> object set to the current date and time on the local machine, respecting its time zone settings. Use this for display purposes for the user.</li>
+      <li><code>DateTime</code>.UtcNow: Gets the current <strong>Coordinated Universal Time</strong>. This is the recommended choice for storing timestamps in a database or logs, as it is unambiguous and not affected by daylight saving changes or server locations.</li>
       <li>Specific Time:</li>
-      <li>You can create a specific date and time using its constructor: new <strong>DateTime</strong>(year, month, day, hour, minute, second) Key Properties Once you have a DateTime object, you can easily access its individual components:</li>
+      <li>You can create a specific date and time using its constructor: new <code>DateTime</code>(year, month, day, hour, minute, second) Key Properties Once you have a <code>DateTime</code> object, you can easily access its individual components:</li>
       <li>.Year, .Month, .Day</li>
       <li>.Hour, .Minute, .Second, .Millisecond</li>
       <li>.DayOfWeek: Returns a DayOfWeek enum value (e.g., DayOfWeek.Saturday).</li>
       <li>.DayOfYear: Returns the day number of the year (1 to 366).</li>
-      <li>.TimeOfDay: Returns a <strong>TimeSpan</strong> representing just the time portion of the date. Formatting for Display The .ToString() method is very powerful and accepts <strong>format specifiers</strong> to control how the date is displayed.</li>
+      <li>.TimeOfDay: Returns a <code>TimeSpan</code> representing just the time portion of the date. Formatting for Display The .<code>ToString()</code> method is very powerful and accepts <strong>format specifiers</strong> to control how the date is displayed.</li>
     </ul>
 
     <div class="code-block-container">
@@ -1630,7 +1630,7 @@ Console.WriteLine($&quot;Custom yyyy-MM-dd: {now.ToString(&quot;yyyy-MM-dd HH:mm
 
     <h2 id="sec-26-lec-23-date-subtraction-and-addition">Lecture 22: Date Subtraction and Addition</h2>
     <h3 id="sec-26-lec-23-date-subtraction-and-addition-introduction">Introduction</h3>
-<p>Performing calculations with <strong>DateTime</strong> objects is a common requirement, such as finding the duration between two events or calculating a future date. Date Subtraction When you subtract one DateTime from another (date2 - date1), the result is not another DateTime. The result is a TimeSpan object, which represents a duration or interval of time. The TimeSpan object has useful properties to get the duration in different units:</p>
+<p>Performing calculations with <code>DateTime</code> objects is a common requirement, such as finding the duration between two events or calculating a future date. Date Subtraction When you subtract one <code>DateTime</code> from another (date2 - date1), the result is not another <code>DateTime</code>. The result is a <code>TimeSpan</code> object, which represents a duration or interval of time. The <code>TimeSpan</code> object has useful properties to get the duration in different units:</p>
     <ul>
       <li>TotalDays</li>
       <li>TotalHours</li>
@@ -1679,25 +1679,25 @@ Console.WriteLine($&quot;One month ago was: {lastMonth:d}&quot;);</code></pre>
 
     <h2 id="sec-26-lec-24-math">Lecture 23: Math</h2>
     <h3 id="sec-26-lec-24-math-introduction">Introduction</h3>
-<p>System.Math is a built-in static class that provides constants and static methods for common trigonometric, logarithmic, and other mathematical functions. You do not create an instance of the Math class; you call its methods directly on the class name. Common Constants and Methods</p>
+<p><code>System.Math</code> is a built-in static class that provides constants and static methods for common trigonometric, logarithmic, and other mathematical functions. You do not create an instance of the Math class; you call its methods directly on the class name. Common Constants and Methods</p>
     <ul>
       <li>Constants:</li>
-      <li>Math.PI: The ratio of the circumference of a circle to its diameter (3.14159...).</li>
-      <li>Math.E: The natural logarithmic base (2.71828...).</li>
+      <li><code>Math.PI</code>: The ratio of the circumference of a circle to its diameter (3.14159...).</li>
+      <li><code>Math.E</code>: The natural logarithmic base (2.71828...).</li>
       <li>Basic Operations:</li>
-      <li>Math.Abs(x): Returns the absolute value of a number. Math.Abs(-5) is 5.</li>
-      <li>Math.Sign(x): Returns -1, 0, or 1 to indicate the sign of a number.</li>
-      <li>Math.Max(x, y): Returns the larger of two numbers.</li>
-      <li>Math.Min(x, y): Returns the smaller of two numbers.</li>
+      <li><code>Math.Abs(x)</code>: Returns the absolute value of a number. <code>Math.Abs(-5)</code> is 5.</li>
+      <li><code>Math.Sign(x)</code>: Returns -1, 0, or 1 to indicate the sign of a number.</li>
+      <li><code>Math.Max(x, y)</code>: Returns the larger of two numbers.</li>
+      <li><code>Math.Min(x, y)</code>: Returns the smaller of two numbers.</li>
       <li>Powers and Roots:</li>
-      <li>Math.Pow(x, y): Returns a specified number raised to the specified power (x^y).</li>
-      <li>Math.Sqrt(x): Returns the square root of a number.</li>
+      <li><code>Math.Pow(x, y)</code>: Returns a specified number raised to the specified power (x^y).</li>
+      <li><code>Math.Sqrt(x)</code>: Returns the square root of a number.</li>
       <li>Rounding:</li>
-      <li>Math.Round(x): Rounds a value to the nearest integral value.</li>
-      <li>Math.Ceiling(x): Always rounds up to the next whole number. Math.Ceiling(9.01) is 10.</li>
-      <li>Math.Floor(x): Always rounds down to the previous whole number. Math.Floor(9.99) is 9. Interview Perspective: <strong>Banker's Rounding</strong> A common interview question relates to Math.Round. By default, it uses a strategy called &quot;Round to Nearest Even,&quot; or Banker's Rounding. This means that if a number is exactly halfway between two integers (like 2.5), it will round to the nearest even integer.</li>
-      <li>Math.Round(2.5) returns 2.</li>
-      <li>Math.Round(3.5) returns 4. This strategy is used to reduce statistical bias in large financial or scientific calculations.</li>
+      <li><code>Math.Round(x)</code>: Rounds a value to the nearest integral value.</li>
+      <li><code>Math.Ceiling(x)</code>: Always rounds up to the next whole number. <code>Math.Ceiling(9.01)</code> is 10.</li>
+      <li><code>Math.Floor(x)</code>: Always rounds down to the previous whole number. <code>Math.Floor(9.99)</code> is 9. Interview Perspective: <strong>Banker's Rounding</strong> A common interview question relates to <code>Math.Round</code>. By default, it uses a strategy called &quot;Round to Nearest Even,&quot; or Banker's Rounding. This means that if a number is exactly halfway between two integers (like 2.5), it will round to the nearest even integer.</li>
+      <li><code>Math.Round(2.5)</code> returns 2.</li>
+      <li><code>Math.Round(3.5)</code> returns 4. This strategy is used to reduce statistical bias in large financial or scientific calculations.</li>
     </ul>
 
     <h2 id="sec-26-lec-25-regular-expressions">Lecture 24: Regular Expressions</h2>

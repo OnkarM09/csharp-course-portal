@@ -584,7 +584,7 @@ Console.WriteLine($&quot;There are {args.Length} arguments.&quot;);</code></pre>
 
     <h2 id="sec-30-lec-4-global-using">Lecture 3: Global Using</h2>
     <h3 id="sec-30-lec-4-global-using-introduction">Introduction</h3>
-<p>The <strong>global using</strong> directive, introduced in C# 10, is a powerful feature that allows you to declare a using directive in one place and have it apply to your entire project.</p>
+<p>The <strong>global using</strong> directive, introduced in C# 10, is a powerful feature that allows you to declare a <code>using</code> directive in one place and have it apply to your entire project.</p>
     <h3 id="sec-30-lec-4-global-using-how-it-works">How It Works</h3>
 <p>You prefix a standard <code>using</code> directive with the <code>global</code> keyword. When the compiler sees this, it treats that <code>using</code> statement as if it were present at the top of every single <code>.cs</code> file in the project.</p>
 <p><strong>Best Practice:</strong> Create a single, dedicated file (e.g., <code>GlobalUsings.cs</code>) to hold all of your <strong>global using</strong> directives for better organization.</p>
@@ -690,7 +690,7 @@ class MyLibrary
 
     <h2 id="sec-30-lec-6-nullable-reference-types">Lecture 5: Nullable Reference Types</h2>
     <h3 id="sec-30-lec-6-nullable-reference-types-introduction">Introduction</h3>
-<p>This is a major language feature (introduced in C# 8, but central to modern C#) that redefines how reference types work in order to help developers prevent <strong>NullReferenceException</strong> errors at compile time.</p>
+<p>This is a major language feature (introduced in C# 8, but central to modern C#) that redefines how reference types work in order to help developers prevent <code>NullReferenceException</code> errors at compile time.</p>
     <h3 id="sec-30-lec-6-nullable-reference-types-how-it-works">How It Works</h3>
 <p>Flipping the Default Assumption When you enable this feature in your project file (&lt;Nullable&gt;enable&lt;/Nullable&gt;), the compiler's default assumption about reference types flips.</p>
     <ul>
@@ -775,7 +775,7 @@ public void PrintName(string firstName, string? middleName, string lastName)
     <h3 id="sec-30-lec-8-target-typed-new-expressions-introduction">Introduction</h3>
 <p>This C# 9 feature provides a more concise syntax for object instantiation. It allows you to omit the type name in a new expression when the compiler can already infer the type from the context (i.e., from the variable declaration or method parameter).</p>
     <h3 id="sec-30-lec-8-target-typed-new-expressions-how-it-works">How It Works</h3>
-<p>If the compiler already knows what type of object needs to be created, you can simply use new() instead of new MyClassName(). Why and When to Use It It reduces code repetition and <strong>boilerplate</strong>, especially when working with long type names or generic types. It's most useful in two common scenarios:</p>
+<p>If the compiler already knows what type of object needs to be created, you can simply use new() instead of new <code>MyClassName()</code>. Why and When to Use It It reduces code repetition and <strong>boilerplate</strong>, especially when working with long type names or generic types. It's most useful in two common scenarios:</p>
     <ol>
       <li><strong>Initializing Fields and Properties:</strong> When declaring a field or property, the type is already specified on the left side.</li>
       <li><strong>Passing Arguments to Methods:</strong> When passing a new object as an argument, the method's parameter type provides the context.</li>
@@ -817,7 +817,7 @@ public class UserManager
 
     <h2 id="sec-30-lec-10-pattern-matching-type-pattern">Lecture 9: Pattern Matching - Type Pattern</h2>
     <h3 id="sec-30-lec-10-pattern-matching-type-pattern-introduction">Introduction</h3>
-<p>The <strong>type pattern</strong> is the most fundamental pattern. It improves upon the old is operator by not only checking the <strong>run-time</strong> type of an object but also, if the check succeeds, assigning that object to a new, strongly-typed variable that is immediately available for use.</p>
+<p>The <strong>type pattern</strong> is the most fundamental pattern. It improves upon the old <code>is</code> operator by not only checking the <strong>run-time</strong> type of an object but also, if the check succeeds, assigning that object to a new, strongly-typed variable that is immediately available for use.</p>
     <h3 id="sec-30-lec-10-pattern-matching-type-pattern-how-it-works">How It Works</h3>
 <p>This pattern avoids the old, clunky two-step process of checking a type and then casting it. The Old Way:</p>
 
@@ -877,12 +877,12 @@ public void ProcessValue(object value)
 
     <h2 id="sec-30-lec-11-pattern-matching-switch-case-pattern">Lecture 10: Pattern Matching - Switch-Case Pattern</h2>
     <h3 id="sec-30-lec-11-pattern-matching-switch-case-pattern-introduction">Introduction</h3>
-<p>Starting in C# 7.0, the traditional switch statement was enhanced to support <strong>pattern matching</strong>, allowing it to switch on the type of an object, not just constant values like integers or strings.</p>
+<p>Starting in C# 7.0, the traditional <code>switch</code> statement was enhanced to support <strong>pattern matching</strong>, allowing it to switch on the type of an object, not just constant values like integers or strings.</p>
     <h3 id="sec-30-lec-11-pattern-matching-switch-case-pattern-how-it-works">How It Works</h3>
 <p>You can use the <strong>type pattern</strong> directly in a case label. This provides a much cleaner and more readable alternative to a long chain of if-else if statements when you need to perform different actions based on an object's runtime type.</p>
     <h3 id="sec-30-lec-11-pattern-matching-switch-case-pattern-syntax">Syntax: case Type variableName:</h3>
     <h3 id="sec-30-lec-11-pattern-matching-switch-case-pattern-example">Example</h3>
-<p>Let's refactor the previous example to use a switch statement, which is often more organized when there are many types to check.</p>
+<p>Let's refactor the previous example to use a <code>switch</code> statement, which is often more organized when there are many types to check.</p>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -918,7 +918,7 @@ public void PrintShapeInfo(Shape shape)
 
     <h2 id="sec-30-lec-12-pattern-matching-when-pattern">Lecture 11: Pattern Matching - when Pattern</h2>
     <h3 id="sec-30-lec-12-pattern-matching-when-pattern-introduction">Introduction</h3>
-<p>The when keyword can be used to add an additional boolean condition, or filter, to a case in a switch statement. This allows you to create much more specific and powerful case labels.</p>
+<p>The <code>when</code> keyword can be used to add an additional boolean condition, or filter, to a case in a <code>switch</code> statement. This allows you to create much more specific and powerful case labels.</p>
     <h3 id="sec-30-lec-12-pattern-matching-when-pattern-how-it-works">How It Works</h3>
 <p>A case with a when clause will only be executed if both the primary pattern (e.g., the <strong>type pattern</strong>) matches and the condition in the when clause evaluates to true.</p>
     <h3 id="sec-30-lec-12-pattern-matching-when-pattern-syntax">Syntax</h3>
@@ -969,13 +969,13 @@ public void ProcessOrder(object order)
 
     <h2 id="sec-30-lec-13-pattern-matching-switch-expression">Lecture 12: Pattern Matching - Switch Expression</h2>
     <h3 id="sec-30-lec-13-pattern-matching-switch-expression-introduction">Introduction</h3>
-<p>A <strong>switch expression</strong>, introduced in C# 8.0 and enhanced in later versions, is a modern, concise, and expression-based alternative to the traditional switch statement. The key difference is that a switch statement performs actions, while a switch expression produces a value.</p>
+<p>A <strong>switch expression</strong>, introduced in C# 8.0 and enhanced in later versions, is a modern, concise, and expression-based alternative to the traditional <code>switch</code> statement. The key difference is that a <code>switch</code> statement performs actions, while a switch expression produces a value.</p>
     <h3 id="sec-30-lec-13-pattern-matching-switch-expression-how-it-works">How It Works: Syntax</h3>
-<p>The syntax is much more compact and functional in style: variableToInspect switch { pattern1 =&gt; result1, pattern2 =&gt; result2, _ =&gt; defaultResult };</p>
+<p>The syntax is much more compact and functional in style: variableToInspect switch <code>{ pattern1 =&gt; result1, pattern2 =&gt; result2, _ =&gt; defaultResult }</code>;</p>
     <ul>
       <li>variable switch { ... }: The variable being checked comes first.</li>
       <li>pattern =&gt; result,: Each line is an &quot;arm.&quot; It consists of a pattern, the =&gt; operator, the result to produce if the pattern matches, and a comma.</li>
-      <li>_: The <strong>discard pattern</strong> acts as the default case and is often required by the compiler to ensure the expression is exhaustive (handles all possible inputs). Why and When to Use It Use a switch expression when you need to get a single value based on a series of pattern matches. It is far cleaner and less error-prone than a traditional switch statement where every case block contains a return statement.</li>
+      <li>_: The <strong>discard pattern</strong> acts as the default case and is often required by the compiler to ensure the expression is exhaustive (handles all possible inputs). Why and When to Use It Use a switch expression when you need to get a single value based on a series of pattern matches. It is far cleaner and less error-prone than a traditional <code>switch</code> statement where every case block contains a return statement.</li>
     </ul>
     <h3 id="sec-30-lec-13-pattern-matching-switch-expression-example">Example</h3>
 <p>Let's refactor our Shape example to a method that returns a descriptive string for each shape type.</p>
@@ -1165,7 +1165,7 @@ public string CheckPoint(Point p) =&gt; p switch
     <h3 id="sec-30-lec-18-pattern-matching-extended-property-pattern-introduction">Introduction</h3>
 <p>The <strong>extended property pattern</strong>, introduced in C# 10, is a simplification that makes it easier to write patterns that check nested properties.</p>
     <h3 id="sec-30-lec-18-pattern-matching-extended-property-pattern-how-it-works">How It Works</h3>
-<p>Instead of nesting property patterns, you can now use a &quot;dot&quot; notation directly within a single set of curly braces. The Old Way (before C# 10): { Customer: { Address: { Country: &quot;USA&quot; } } } The New, Flatter Way (C# 10+): { Customer.Address.Country: &quot;USA&quot; }</p>
+<p>Instead of nesting property patterns, you can now use a &quot;dot&quot; notation directly within a single set of curly braces. The Old Way (before C# 10): { Customer: { Address: <code>{ Country: &quot;USA&quot; }</code> } } The New, Flatter Way (C# 10+): <code>{ Customer.Address.Country: &quot;USA&quot; }</code></p>
     <h3 id="sec-30-lec-18-pattern-matching-extended-property-pattern-example">Example</h3>
 
     <div class="code-block-container">
@@ -1248,7 +1248,7 @@ Point p1 = new Point(10, 20);
 <p>An <strong>init accessor</strong> acts like a set accessor, but with a crucial restriction. You can only assign a value to an init-only property:</p>
     <ul>
       <li>In the object initializer syntax (when you use new { ... }).</li>
-      <li>In the constructor of the class. Once the object's construction is complete, the <strong>init-only</strong> property becomes effectively readonly. Why and When to Use It init solves a major problem with traditional immutable classes. To use the convenient object initializer syntax (new Point { X = 10, Y = 20 }), properties needed to have a public set accessor, which meant they weren't truly immutable. init gives you the best of both worlds: the flexibility of object initializers with the safety of immutability.</li>
+      <li>In the constructor of the class. Once the object's construction is complete, the <strong>init-only</strong> property becomes effectively readonly. Why and When to Use It init solves a major problem with traditional immutable classes. To use the convenient object initializer syntax (new Point <code>{ X = 10, Y = 20 }</code>), properties needed to have a public set accessor, which meant they weren't truly immutable. init gives you the best of both worlds: the flexibility of object initializers with the safety of immutability.</li>
     </ul>
     <h3 id="sec-30-lec-21-init-only-properties-example">Example</h3>
 
@@ -1284,9 +1284,9 @@ can only be assigned in an object initializer...</code></pre>
 
     <h2 id="sec-30-lec-22-readonly-structs">Lecture 21: Readonly Structs</h2>
     <h3 id="sec-30-lec-22-readonly-structs-introduction">Introduction</h3>
-<p>The readonly modifier can be applied to an entire struct declaration to create a fully <strong>immutable</strong> <strong>value type</strong>. This is a powerful feature for creating small, lightweight data containers that are guaranteed to be safe from modification.</p>
+<p>The <code>readonly</code> modifier can be applied to an entire struct declaration to create a fully <strong>immutable</strong> <strong>value type</strong>. This is a powerful feature for creating small, lightweight data containers that are guaranteed to be safe from modification.</p>
     <h3 id="sec-30-lec-22-readonly-structs-how-it-works">How It Works</h3>
-<p>When you add the readonly modifier to a struct declaration (public <strong>readonly struct</strong> Point), the C# compiler enforces two rules:</p>
+<p>When you add the <code>readonly</code> modifier to a struct declaration (public <strong>readonly struct</strong> Point), the C# compiler enforces two rules:</p>
     <ol>
       <li>All instance fields within the struct must also be declared as readonly.</li>
       <li>All instance properties must be read-only (i.e., they can only have a get accessor). This creates a <strong>compile-time</strong> guarantee that once an instance of the struct is created, its state can never change. Why and When to Use It Use a <strong>readonly struct</strong> when you want to represent a &quot;value&quot; that is small and should not change. It's perfect for things like coordinates, colors, or complex numbers. Because they are both immutable and value types (<strong>stack-allocated</strong>), they can lead to very safe and high-performance code, especially in multi- threaded or mathematical applications.</li>
@@ -1325,7 +1325,7 @@ public readonly struct RgbColor
     <h3 id="sec-30-lec-23-parameterless-struct-constructors-how-it-works">How It Works: (C# 10 and later)</h3>
 <p>You can now declare a public, <strong>parameterless constructor</strong> in a struct to provide custom default initialization logic. However, the system's implicit default constructor (which zeroes out memory) still exists and will be used when you create an array of structs, for example.</p>
     <h3 id="sec-30-lec-23-parameterless-struct-constructors-when-to-use-it">When to Use It</h3>
-<p>Use this feature when you want an instance of a struct created with new MyStruct() to have a different, more sensible default state than all zeros.</p>
+<p>Use this feature when you want an instance of a struct created with new <code>MyStruct()</code> to have a different, more sensible default state than all zeros.</p>
     <h3 id="sec-30-lec-23-parameterless-struct-constructors-example">Example</h3>
 <p>Let's create a Point struct where the default new() constructor places it at (1, 1) instead of (0, 0).</p>
 
@@ -1382,7 +1382,7 @@ Console.WriteLine($&quot;p2 is at ({p2.X}, {p2.Y})&quot;); // Output: (0, 0)</co
       <li>Public <strong>init-only</strong> properties for FirstName and LastName.</li>
       <li>A <strong>Deconstruct</strong> method, allowing you to easily unpack the object into variables.</li>
       <li>An overridden <strong>ToString</strong>() method that provides a clean, readable output of the object's state.</li>
-      <li>Overridden Equals() and <strong>GetHashCode</strong>() methods that perform value-based equality, not the default reference equality of classes. This is a major feature.</li>
+      <li>Overridden <code>Equals()</code> and <strong>GetHashCode</strong>() methods that perform value-based equality, not the default reference equality of classes. This is a major feature.</li>
     </ol>
     <h3 id="sec-30-lec-24-intro-and-working-with-records-example">Example</h3>
 
@@ -1452,12 +1452,12 @@ order.PrintShippingLabel();</code></pre>
 <p>Records are designed from the ground up to support <strong>immutability</strong>. This means that once a record object is created, its state should not change. This is primarily achieved through init-only properties and non-destructive mutation.</p>
 <p>However, it is crucial to understand that this <strong>immutability</strong> is shallow by default when reference types are involved. How they are Immutable</p>
     <ol>
-      <li><strong>Init-Only</strong> Properties: When you use the concise positional syntax (public record Person(string Name);), the compiler generates init-only properties. This prevents you from changing the value after the object has been initialized.</li>
-      <li><strong>with Expressions:</strong> As we'll see next, instead of changing a record, you create a new record with modified values using a <strong>with expression</strong>. This is called <strong>non-destructive mutation</strong>. Shallow Immutability: The Important Caveat This is a critical interview point. If a record contains a property that is a mutable <strong>reference type</strong> (like a List&lt;T&gt;), the record itself is only shallowly immutable.</li>
+      <li><strong>Init-Only</strong> Properties: When you use the concise positional syntax (public record <code>Person(string Name)</code>;), the compiler generates init-only properties. This prevents you from changing the value after the object has been initialized.</li>
+      <li><strong>with Expressions:</strong> As we'll see next, instead of changing a record, you create a new record with modified values using a <strong>with expression</strong>. This is called <strong>non-destructive mutation</strong>. Shallow Immutability: The Important Caveat This is a critical interview point. If a record contains a property that is a mutable <strong>reference type</strong> (like a <code>List&lt;T&gt;</code>), the record itself is only shallowly immutable.</li>
     </ol>
     <ul>
       <li>The reference to the list cannot be changed. You cannot assign a completely new list to the property.</li>
-      <li>However, the contents of the list itself can still be modified. You can still call .Add() or .Remove() on the list, which mutates the state of the original record object.</li>
+      <li>However, the contents of the list itself can still be modified. You can still call .<code>Add()</code> or .<code>Remove()</code> on the list, which mutates the state of the original record object.</li>
     </ul>
     <h3 id="sec-30-lec-26-understanding-immutability-of-records-example">Example</h3>
 
@@ -1490,7 +1490,7 @@ Console.WriteLine(post);
     <h3 id="sec-30-lec-27-records-equality-introduction">Introduction</h3>
 <p>One of the most powerful and important features of records is that they exhibit <strong>value-based equality</strong> by default. This is a major departure from classes, which use reference equality by default.</p>
     <h3 id="sec-30-lec-27-records-equality-how-it-works">How It Works</h3>
-<p>The C# compiler automatically overrides the Equals() method and the <code>==</code> and <code>!=</code> operators for record types.</p>
+<p>The C# compiler automatically overrides the <code>Equals()</code> method and the <code>==</code> and <code>!=</code> operators for record types.</p>
     <ul>
       <li><strong>Reference Equality (for classes):</strong> classA == classB is only true if both variables point to the exact same object in memory.</li>
       <li>Value-Based Equality (for records): recordA == recordB is true if the two records are of the same type and the values of all their corresponding public properties are equal. The compiler also generates a matching <strong>GetHashCode</strong>() override based on the values of all public properties, satisfying the rule that equal objects must have equal hash codes.</li>
@@ -1622,7 +1622,7 @@ Console.WriteLine(person);
       <li>A class cannot inherit from a record.</li>
     </ul>
     <h3 id="sec-30-lec-31-records-inheritance-how-it-works">How It Works</h3>
-<p>Inheritance for records follows the standard syntax and rules. The derived record inherits all the properties of the base record. The compiler-generated features like <strong>value-based equality</strong> and ToString() are automatically updated to include the properties from both the base and the derived records.</p>
+<p>Inheritance for records follows the standard syntax and rules. The derived record inherits all the properties of the base record. The compiler-generated features like <strong>value-based equality</strong> and <code>ToString()</code> are automatically updated to include the properties from both the base and the derived records.</p>
     <h3 id="sec-30-lec-31-records-inheritance-example">Example</h3>
 
     <div class="code-block-container">
@@ -1650,7 +1650,7 @@ Console.WriteLine(employee);
 
     <h2 id="sec-30-lec-32-records-sealed-tostring">Lecture 31: Records - sealed ToString</h2>
     <h3 id="sec-30-lec-32-records-sealed-tostring-introduction">Introduction</h3>
-<p>This C# 10 feature gives you control over the <strong>ToString</strong>() behavior in a record inheritance hierarchy. By marking an overridden ToString() method as sealed, you can &quot;lock it down&quot; and prevent any further derived records from generating their own ToString() implementation.</p>
+<p>This C# 10 feature gives you control over the <strong>ToString</strong>() behavior in a record inheritance hierarchy. By marking an overridden <code>ToString()</code> method as sealed, you can &quot;lock it down&quot; and prevent any further derived records from generating their own <code>ToString()</code> implementation.</p>
     <h3 id="sec-30-lec-32-records-sealed-tostring-how-it-works">How It Works</h3>
 <p>If you create a sealed override of <strong>ToString</strong> in a base record, any record that inherits from it will use this &quot;sealed&quot; implementation instead of generating a new one that includes its own properties.</p>
     <h3 id="sec-30-lec-32-records-sealed-tostring-when-to-use-it">When to Use It</h3>
@@ -1724,7 +1724,7 @@ Console.WriteLine(p1); // Output: Point { X = 10, Y = 20 }</code></pre>
     <h3 id="sec-30-lec-34-command-line-arguments-how-it-works">How It Works</h3>
 <p>The args Array The .NET runtime automatically collects any arguments provided after the executable name and makes them available to your program as an array of strings (string[]).</p>
     <ul>
-      <li><strong>In a traditional Main method:</strong> They are passed into the static void Main(string[] args) parameter.</li>
+      <li><strong>In a traditional Main method:</strong> They are passed into the static void <code>Main(string[] args)</code> parameter.</li>
       <li>In modern <strong>Top-Level Statements</strong>: A &quot;magic&quot; variable named args is automatically available in the global scope. Each space-separated value on the command line becomes a separate element in the args array. If an argument contains spaces, it must be enclosed in double quotes.</li>
     </ul>
     <h3 id="sec-30-lec-34-command-line-arguments-real-world-examples">Real-World Examples</h3>
@@ -1805,7 +1805,7 @@ Console.WriteLine($&quot;Output file is: {outputFile}&quot;);</code></pre>
 
     <h2 id="sec-30-lec-36-static-anonymous-functions">Lecture 35: Static Anonymous Functions</h2>
     <h3 id="sec-30-lec-36-static-anonymous-functions-introduction">Introduction</h3>
-<p>This C# 9 feature is a performance optimization that allows you to add the static modifier to a lambda expression or an anonymous method.</p>
+<p>This C# 9 feature is a performance optimization that allows you to add the <code>static</code> modifier to a lambda expression or an anonymous method.</p>
     <h3 id="sec-30-lec-36-static-anonymous-functions-how-it-works">How It Works</h3>
 <p>By declaring a lambda as static, you are making a promise to the compiler that this function will not capture (access) any variables from its containing scope. It cannot access local variables, parameters from the outer method, or the this reference of the class. It can only work with the parameters passed directly to it.</p>
     <h3 id="sec-30-lec-36-static-anonymous-functions-syntax">Syntax: static (x, y) =&gt; x + y</h3>
@@ -1909,7 +1909,7 @@ Console.WriteLine($&quot;Output file is: {outputFile}&quot;);</code></pre>
     <ul>
       <li>^1 is the last element.</li>
       <li>^2 is the second-to-last element.</li>
-      <li>^0 is not the last element. It is equivalent to the collection's Length, so attempting to access myArray[^0] will result in an IndexOutOfRangeException.</li>
+      <li>^0 is not the last element. It is equivalent to the collection's Length, so attempting to access myArray[^0] will result in an <code>IndexOutOfRangeException</code>.</li>
     </ul>
     <h3 id="sec-30-lec-39-index-from-end-operator-introduction-example">Example</h3>
 
@@ -1975,7 +1975,7 @@ Console.WriteLine(&quot;Inner names: &quot; + string.Join(&quot;, &quot;, innerN
       <li>C# is Becoming More Concise: Many modern features like <strong>top-level statements</strong>, file-scoped namespaces, global usings, and expression-bodied members are all about reducing boilerplate and making C# code cleaner and quicker to write.</li>
       <li><strong>Immutability is a Key Theme:</strong> Records, <strong>init-only</strong> properties, and readonly record structs are powerful tools that push developers towards safer, immutable designs. Understanding and advocating for immutability is a sign of a modern developer.</li>
       <li><strong>Pattern Matching</strong> Supercharges Conditional Logic: Modern pattern matching has transformed if and switch into highly expressive tools. You should prefer switch expressions with patterns over long if-else if chains for clarity and power.</li>
-      <li><strong>var</strong> is Static, dynamic is Dynamic: This is a crucial distinction. var is a compile-time convenience for strongly-typed variables. dynamic bypasses the compiler and defers type checking to run-time, which should be used with great caution.</li>
+      <li><code>var</code> is Static, dynamic is Dynamic: This is a crucial distinction. var is a compile-time convenience for strongly-typed variables. dynamic bypasses the compiler and defers type checking to run-time, which should be used with great caution.</li>
       <li><strong>Interfaces are More Powerful:</strong> With default implementations and static members, interfaces can now be used for <strong>API evolution</strong> and to group related utility methods, making them more flexible than ever before.</li>
     </ul>
 

@@ -616,7 +616,7 @@ Console.WriteLine(codeSnippet);</code></pre>
     </ul>
 
     <h2 id="sec-34-lec-3-list-pattern">3. List Pattern</h2>
-<p>C# 11 introduces <strong>List Patterns</strong>, which extend the capabilities of <strong>pattern matching</strong> to allow you to match against elements in a list, array, or any type that implements IEnumerable. This feature provides a concise and expressive way to inspect the structure and contents of sequences, making code that deals with collections more readable and less error-prone. Problem Solved:</p>
+<p>C# 11 introduces <strong>List Patterns</strong>, which extend the capabilities of <strong>pattern matching</strong> to allow you to match against elements in a list, array, or any type that implements <code>IEnumerable</code>. This feature provides a concise and expressive way to inspect the structure and contents of sequences, making code that deals with collections more readable and less error-prone. Problem Solved:</p>
     <h3 id="sec-34-lec-3-list-pattern-before-c-11">Before C# 11</h3>
 <p>Before C# 11, checking the structure of a list often involved multiple conditional statements (<code>if</code> checks) for <code>Count</code> and individual element access (e.g., <code>list[0]</code>, <code>list[1]</code>), followed by more checks on the elements themselves. This could quickly become verbose and difficult to read for complex scenarios.</p>
     <h3 id="sec-34-lec-3-list-pattern-syntax">Syntax and Features</h3>
@@ -853,7 +853,7 @@ if (numbers is [1, 2, 3]) // False, length mismatch
 <p><strong>List patterns</strong> significantly enhance C#'s <strong>pattern matching</strong> capabilities, making code that analyzes and reacts to sequence data more declarative, concise, and easier to understand. They promote a functional style of data decomposition.</p>
 
     <h2 id="sec-34-lec-4-slice-pattern">4. Slice Pattern</h2>
-<p>The <strong>Slice Pattern</strong> (..) is a powerful component primarily used within <strong>List Patterns</strong> (as discussed in the previous section). It allows you to match zero or more elements at a specific position within a sequence (like an array, list, or <strong>ReadOnlySpan</strong>&lt;T&gt;), effectively &quot;slicing&quot; out a portion of the input. Purpose:</p>
+<p>The <strong>Slice Pattern</strong> (..) is a powerful component primarily used within <strong>List Patterns</strong> (as discussed in the previous section). It allows you to match zero or more elements at a specific position within a sequence (like an array, list, or <code>ReadOnlySpan</code>&lt;T&gt;), effectively &quot;slicing&quot; out a portion of the input. Purpose:</p>
     <ul>
       <li>To capture a sub-sequence of elements from the input collection.</li>
       <li>To ignore an arbitrary number of elements within a pattern match.</li>
@@ -864,10 +864,10 @@ if (numbers is [1, 2, 3]) // False, length mismatch
       <li>Matching Zero or More Elements:</li>
       <li>When .. appears by itself (e.g., [1, .., 5]), it matches any number of elements (zero or more) at that position. It's a way to say &quot;anything here, and any amount of it.&quot;</li>
       <li>Capturing a Sub-sequence (.. varName):</li>
-      <li>You can combine .. with a <strong>var pattern</strong> (e.g., [1, .. var middle, 5]). In this case, middle will capture a T[] (for arrays) or List&lt;T&gt; (for lists) containing the elements matched by the <strong>slice pattern</strong>. If the slice matches no elements, middle will be an empty array or list.</li>
+      <li>You can combine .. with a <strong>var pattern</strong> (e.g., [1, .. var middle, 5]). In this case, middle will capture a T[] (for arrays) or <code>List&lt;T&gt;</code> (for lists) containing the elements matched by the <strong>slice pattern</strong>. If the slice matches no elements, middle will be an empty array or list.</li>
       <li>The type of varName will be inferred based on the context of the collection type.</li>
       <li><strong>Placement:</strong> A <strong>list pattern</strong> can contain at most one <strong>slice pattern</strong> (..). You cannot have [.., _, ..] because it would be ambiguous.</li>
-      <li><strong>Supported Types:</strong> Slice patterns work with types that can be &quot;sliced&quot; in a meaningful way, primarily Array, List&lt;T&gt;, <strong>Span</strong>&lt;T&gt;, <strong>ReadOnlySpan</strong>&lt;T&gt;, and types that are &quot;sliceable&quot; by convention for <strong>pattern matching</strong>. Illustrative Examples:</li>
+      <li><strong>Supported Types:</strong> Slice patterns work with types that can be &quot;sliced&quot; in a meaningful way, primarily Array, <code>List&lt;T&gt;</code>, <strong>Span</strong>&lt;T&gt;, <code>ReadOnlySpan</code>&lt;T&gt;, and types that are &quot;sliceable&quot; by convention for <strong>pattern matching</strong>. Illustrative Examples:</li>
     </ul>
     <h3 id="sec-34-lec-4-slice-pattern-example">Example 1: Basic Slice Pattern (Ignoring Middle Elements)</h3>
 
@@ -977,7 +977,7 @@ if (logLine is [var level, var date, var time, .. var messageParts, var ipAddres
     </ul>
 
     <h2 id="sec-34-lec-5-var-pattern">5. Var Pattern</h2>
-<p>The <strong>var pattern</strong> is a relatively small but useful enhancement in C# 11 that allows you to use the var keyword in a <strong>pattern matching</strong> context where it was previously not permitted, specifically within a <strong>property pattern</strong>. Problem Solved / Enhancement: Prior to C# 11, if you wanted to deconstruct an object using a property pattern and assign a property's value to a new variable, you had to explicitly state the type of the property, even if that type was obvious or you didn't strictly need to specify it.</p>
+<p>The <strong>var pattern</strong> is a relatively small but useful enhancement in C# 11 that allows you to use the <code>var</code> keyword in a <strong>pattern matching</strong> context where it was previously not permitted, specifically within a <strong>property pattern</strong>. Problem Solved / Enhancement: Prior to C# 11, if you wanted to deconstruct an object using a property pattern and assign a property's value to a new variable, you had to explicitly state the type of the property, even if that type was obvious or you didn't strictly need to specify it.</p>
     <h3 id="sec-34-lec-5-var-pattern-example">Example: Legacy Approach</h3>
 
     <div class="code-block-container">
@@ -1179,7 +1179,7 @@ file record MyFileLocalRecord { /* ... */ }</code></pre>
     <ul>
       <li><strong>Scope:</strong> A file type is accessible only within the .cs file where it is declared.</li>
       <li><strong>Default Visibility:</strong> If no explicit <strong>access modifier</strong> is given alongside file (e.g., just file class MyType), it behaves like file internal. You cannot specify public, protected, or private with file.</li>
-      <li><strong>Nesting:</strong> <strong>File-local types</strong> can be top-level types or nested within other types. If a file-local type is nested within another type, its visibility is still constrained by the file modifier to the containing file.</li>
+      <li><strong>Nesting:</strong> <strong>File-local types</strong> can be top-level types or nested within other types. If a file-local type is nested within another type, its visibility is still constrained by the <code>file</code> modifier to the containing file.</li>
       <li><strong>Naming Conflicts:</strong> You can have multiple types with the same name across different files, as long as they are declared as file types. This eliminates naming conflicts for local helper types.</li>
       <li><strong>IntelliSense:</strong> file types will not appear in IntelliSense outside their declaring file.</li>
     </ul>
@@ -1291,7 +1291,7 @@ public class AnotherService
       <li><strong>Nullable Reference Types:</strong> While useful, null cannot differentiate between an intentionally null value and a property that was simply forgotten to be initialized. <strong>required members</strong> provide a <strong>compile-time guarantee</strong>, preventing object creation if the required members are not initialized.</li>
     </ul>
     <h3 id="sec-34-lec-7-required-members-syntax">Syntax</h3>
-<p>You mark a property or field with the required keyword:</p>
+<p>You mark a property or field with the <code>required</code> keyword:</p>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -1315,7 +1315,7 @@ public class AnotherService
     </ul>
     <ol>
       <li><strong>Directly in a constructor:</strong> The constructor explicitly assigns a value to the <strong>required member</strong>.</li>
-      <li><strong>Via an object initializer:</strong> When using new MyClass { Name = &quot;...&quot;, Id = ... }, all <strong>required members</strong> must be present in the initializer list.</li>
+      <li><strong>Via an object initializer:</strong> When using new MyClass <code>{ Name = &quot;...&quot;, Id = ... }</code>, all <strong>required members</strong> must be present in the initializer list.</li>
     </ol>
     <ul>
       <li>Compile-Time Enforcement: The compiler enforces this rule. If a <strong>required member</strong> is not initialized in either of these ways, a <strong>compile-time error</strong> occurs (<strong>CS9035</strong>).</li>
@@ -1509,7 +1509,7 @@ public static class RequiredInheritanceDemo
       <li>Automatic <strong>Zero-Initialization</strong>: If a constructor (explicit or implicit) does not explicitly initialize all fields, any uninitialized fields are automatically set to their default value (e.g., 0 for numeric types, false for bool, null for reference types, default for other value types).</li>
     </ul>
     <h3 id="sec-34-lec-8-auto-default-structs-syntax">Syntax and Behavior</h3>
-<p>There's no new keyword; it's a change in how the compiler handles struct initialization.</p>
+<p>There's no <code>new</code> keyword; it's a change in how the compiler handles struct initialization.</p>
     <h3 id="sec-34-lec-8-auto-default-structs-example">Example 1: Parameterless Constructor in Structs (C# 11+)</h3>
 
     <div class="code-block-container">
@@ -1646,13 +1646,13 @@ public static class AutoDefaultAndRequiredStructsDemo
 <p>C# 11 introduces <strong>ref fields</strong> (also known as ref fields in <strong>ref struct</strong> types), allowing fields within ref struct types to be references (ref) to other memory locations. This is a highly advanced feature primarily aimed at scenarios requiring very high performance and low-level memory control, often used in conjunction with <strong>Span</strong>&lt;T&gt; and related types. Background: What are ref structs?</p>
 <p>Before understanding <strong>ref fields</strong>, it's crucial to recall <strong>ref structs</strong> (introduced in C# 7.2):</p>
     <ul>
-      <li><strong>Memory Safety:</strong> <strong>ref struct</strong> types are <strong>stack-only types</strong>. This means they can only be allocated on the stack and cannot be boxed to the heap, used as type arguments for generics (unless the type argument is also a ref struct), or used in async methods. This restriction prevents them from outliving the stack frame they are declared in, which is crucial for memory safety when dealing with references to <strong>stack-allocated memory</strong> (like Span&lt;T&gt;).</li>
+      <li><strong>Memory Safety:</strong> <strong>ref struct</strong> types are <strong>stack-only types</strong>. This means they can only be allocated on the stack and cannot be boxed to the heap, used as type arguments for generics (unless the type argument is also a ref struct), or used in async methods. This restriction prevents them from outliving the stack frame they are declared in, which is crucial for memory safety when dealing with references to <strong>stack-allocated memory</strong> (like <code>Span&lt;T&gt;</code>).</li>
       <li><strong>Performance:</strong> They are designed for high-performance scenarios where allocating on the heap and <strong>garbage collection</strong> overhead need to be avoided. <strong>Span</strong>&lt;T&gt; is the prime example of a <strong>ref struct</strong>. Problem Solved / Enhancement: Prior to C# 11, ref structs could contain regular fields (value types or reference types), but they could not directly contain ref fields. This limited their ability to directly &quot;point&quot; to or hold references to specific memory locations within the ref struct itself, forcing workarounds or more complex patterns. ref fields allow a ref struct to:</li>
       <li>Directly embed references to other stack-allocated data.</li>
       <li>More effectively represent views into unmanaged or <strong>stack-allocated memory</strong> without copying.</li>
     </ul>
     <h3 id="sec-34-lec-9-ref-fields-syntax">Syntax</h3>
-<p>You declare a <strong>ref field</strong> by using the ref keyword before the field's type:</p>
+<p>You declare a <strong>ref field</strong> by using the <code>ref</code> keyword before the field's type:</p>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -1687,7 +1687,7 @@ public static class AutoDefaultAndRequiredStructsDemo
       <li>Pointers vs. References: <strong>ref fields</strong> are <strong>managed references</strong>, not <strong>unmanaged pointers</strong>. They benefit from <strong>garbage collection</strong> safety, but within the strict ref struct context.</li>
     </ol>
     <h3 id="sec-34-lec-9-ref-fields-real-world-example-simplified">Real-World Example (Simplified): Custom Span-like Type</h3>
-<p>This example demonstrates how <strong>ref fields</strong> could be used to build a custom <strong>Span</strong>-like structure. This is simplified and primarily for conceptual understanding, as Span&lt;T&gt; itself is highly optimized.</p>
+<p>This example demonstrates how <strong>ref fields</strong> could be used to build a custom <strong>Span</strong>-like structure. This is simplified and primarily for conceptual understanding, as <code>Span&lt;T&gt;</code> itself is highly optimized.</p>
 
     <div class="code-block-container">
       <div class="code-header">
@@ -1808,7 +1808,7 @@ public static class RefFieldsDemo
       </div>
       <div class="callout-content">
         <ul>
-      <li><strong>Purpose:</strong> Allows <strong>pattern matching</strong> against elements in sequences (arrays, lists, IEnumerable).</li>
+      <li><strong>Purpose:</strong> Allows <strong>pattern matching</strong> against elements in sequences (arrays, lists, <code>IEnumerable</code>).</li>
       <li><strong>Syntax:</strong> Uses square brackets [] to define patterns for elements.</li>
       <li><strong>Key Components:</strong> Can match specific values, use _ (discard) for any single element, and .. (slice) for zero or more elements.</li>
       <li><strong>Remember:</strong> Great for deconstructing and checking the structure of collections in a concise and declarative way.</li>
@@ -1849,7 +1849,7 @@ public static class RefFieldsDemo
       <div class="callout-content">
         <ul>
       <li><strong>Purpose:</strong> Allows using var within <strong>property patterns</strong> to infer the property's type and assign its value to a new variable.</li>
-      <li><strong>Syntax:</strong> MyObject is { PropertyName: var variableName }.</li>
+      <li><strong>Syntax:</strong> MyObject is <code>{ PropertyName: var variableName }</code>.</li>
       <li><strong>Key Benefit:</strong> Reduces boilerplate and improves readability in <strong>property pattern</strong> matching by removing the need for explicit type declarations.</li>
       <li><strong>Remember:</strong> A small but helpful syntactic sugar for more concise <strong>pattern matching</strong>.</li>
     </ul>
@@ -1889,7 +1889,7 @@ public static class RefFieldsDemo
       <div class="callout-content">
         <ul>
       <li><strong>Purpose:</strong> Enforce that specific properties or fields of a class or struct must be initialized during object creation.</li>
-      <li><strong>Syntax:</strong> Use the required keyword (e.g., public required string Name { get; set; }).</li>
+      <li><strong>Syntax:</strong> Use the <code>required</code> keyword (e.g., public required string Name <code>{ get; set; }</code>).</li>
       <li><strong>Key Benefit:</strong> Compile-time safety that prevents uninitialized data, makes API contracts clearer, and reduces runtime errors.</li>
       <li><strong>Remember:</strong> Initialization must happen via a constructor or an <strong>object initializer</strong>. Inherited requirements are also enforced.</li>
     </ul>
@@ -1962,7 +1962,7 @@ public static class RefFieldsDemo
     <div class="table-responsive">
       <table>
         <thead><tr><th>Aspect</th><th>Managed References (ref / ref struct)</th><th>Unmanaged Pointers (* in unsafe)</th></tr></thead>
-        <tbody><tr><td>Safety & Verification</td><td>100% memory safe. Verified by C# Roslyn compiler and CLR type safety.</td><td>Unsafe. Disables CLR memory safety checks. Can cause memory corruption and crashes.</td></tr><tr><td>GC Tracking</td><td>CLR GC tracks interior pointers accurately during compaction and relocation.</td><td>GC has no knowledge of pointer addresses; object may be collected or moved unless pinned.</td></tr><tr><td>Keyword & Context</td><td>Safe code: <code>ref</code>, <code>in</code>, <code>out</code>, <code>ref struct</code> (no unsafe keyword needed).</td><td>Requires <code>unsafe</code> compiler flag and <code>unsafe</code> block or method.</td></tr><tr><td>Lifetime Rules</td><td>Escape analysis enforced by compiler: cannot outlive target object or stack frame.</td><td>No lifetime tracking. Susceptible to dangling pointers, buffer overflows, and memory leaks.</td></tr><tr><td>Use Cases</td><td>High-performance zero-allocation parsing with <code>Span&lt;T&gt;</code> and <code>ReadOnlySpan&lt;T&gt;</code>.</td><td>Direct OS memory-mapped I/O, C/C++ interop (P/Invoke), hardware driver buffers.</td></tr></tbody>
+        <tbody><tr><td>Safety & Verification</td><td>100% memory safe. Verified by C# Roslyn compiler and CLR type safety.</td><td>Unsafe. Disables CLR memory safety checks. Can cause memory corruption and crashes.</td></tr><tr><td>GC Tracking</td><td>CLR GC tracks interior pointers accurately during compaction and relocation.</td><td>GC has no knowledge of pointer addresses; object may be collected or moved unless pinned.</td></tr><tr><td>Keyword & Context</td><td>Safe code: <code>ref</code>, <code>in</code>, <code>out</code>, <code>ref struct</code> (no <code>unsafe</code> keyword needed).</td><td>Requires <code>unsafe</code> compiler flag and <code>unsafe</code> block or method.</td></tr><tr><td>Lifetime Rules</td><td>Escape analysis enforced by compiler: cannot outlive target object or stack frame.</td><td>No lifetime tracking. Susceptible to dangling pointers, buffer overflows, and memory leaks.</td></tr><tr><td>Use Cases</td><td>High-performance zero-allocation parsing with <code>Span&lt;T&gt;</code> and <code>ReadOnlySpan&lt;T&gt;</code>.</td><td>Direct OS memory-mapped I/O, C/C++ interop (P/Invoke), hardware driver buffers.</td></tr></tbody>
       </table>
     </div>
   
