@@ -418,5 +418,10 @@
 
     window.addEventListener('scroll', onScrollUpdate, { passive: true });
     onScrollUpdate();
+
+    // Enable smooth CSS transitions strictly after first paint to eliminate FOUC sweep
+    requestAnimationFrame(() => {
+      document.documentElement.classList.add('theme-ready');
+    });
   });
 })();
